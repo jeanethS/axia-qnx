@@ -80,3 +80,14 @@ def test_ablation_keeps_other_lessons_without_bullets():
     assert "revisar" not in out["checklist.md"] and "sigue L07" not in out["checklist.md"]
     assert out["price_rules.md"] == files["price_rules.md"]
     assert all(len(out[k]) == len(files[k]) for k in files)
+
+
+def test_ablation_neutralizes_nested_bullets_of_the_lesson():
+    files = {"prompt.md": "- [L07] Revisar faro:\n  - reportar Cracked siempre\n  * y revisar reflejos\n- [L09] precio\n  - usar tabla\n",
+             "checklist.md": "x [L07]", "price_rules.md": "y [L09]"}
+    validate_generated(files, [{"id": "L07"}, {"id": "L09"}])
+    out = ablate_files(files, "L07")["prompt.md"]
+
+    assert "reportar Cracked siempre" not in out and "revisar reflejos" not in out
+    assert "- [L09] precio\n  - usar tabla\n" in out
+    assert len(out) == len(files["prompt.md"])
