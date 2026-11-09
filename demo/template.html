@@ -122,6 +122,9 @@ window.SUMMARY = null;
 
   const V = S.versions;
   const first = V[0], last = V[V.length - 1];
+  const B = S.baseline;
+  const R = B ? [B, ...V] : V; // filas: la base constante va primero, como referencia
+  const name = (v) => (v === B ? "base" : esc(v.version));
   const when = new Date(S.generated_at);
   const stamp = isNaN(when) ? esc(S.generated_at) : when.toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   let html = `
@@ -132,10 +135,10 @@ window.SUMMARY = null;
     </header>`;
 
   // Detección: v1 → última versión
-  const bars = V.map((v) => {
+  const bars = R.map((v) => {
     const m = v.macro_f1;
     return `<div class="bar-row">
-      <div class="bar-label">${esc(v.version)}</div>
+      <div class="bar-label">${name(v)}</div>
       <div class="track"><div class="fill ${v === last ? "latest" : ""}" style="width:${m.mean * 100}%"></div>
         ${m.max > m.min ? `<div class="whisker" style="left:${m.min * 100}%;width:${(m.max - m.min) * 100}%"></div>` : ""}</div>
       <div class="bar-value num"><b>${f2(m.mean)}</b> <span class="range">${f2(m.min)}–${f2(m.max)}</span></div>
@@ -147,6 +150,7 @@ window.SUMMARY = null;
       <div>
         <div class="big num">${f2(last.macro_f1.mean)}<small>${esc(last.version)}</small></div>
         ${gain == null ? "" : `<div class="delta num"><span class="${gain >= 0 ? "up" : "down"}">${signed(gain)}</span> frente a ${esc(first.version)} (${f2(first.macro_f1.mean)})</div>`}
+        ${B ? `<div class="delta num"><span class="${last.macro_f1.mean >= B.macro_f1.mean ? "up" : "down"}">${signed(last.macro_f1.mean - B.macro_f1.mean)}</span> frente a la base constante (${f2(B.macro_f1.mean)})</div>` : ""}
       </div>
       <div class="bars">${bars}</div>
     </div></section>`;
@@ -161,14 +165,16 @@ window.SUMMARY = null;
       ${showSpread ? `<th class="r">Variación del descuento</th>` : ""}
       ${showPrice ? `<th class="r">Error de precio</th>` : ""}
       <th class="r">Costo por imagen</th><th class="r">Tokens por imagen</th></tr></thead><tbody>
-    ${V.map((v) => `<tr><td><b>${esc(v.version)}</b></td>
+    ${R.map((v) => `<tr><td><b>${name(v)}</b></td>
       <td class="r">${f2(v.macro_f1.mean)} <span class="range">${f2(v.macro_f1.min)}–${f2(v.macro_f1.max)}</span></td>
       <td class="r">${pct(v.success_rate && v.success_rate.mean)}</td>
       ${showFlip ? `<td class="r">${pct(v.flip_rate)}</td>` : ""}
       ${showSpread ? `<td class="r">${mxn(v.discount_spread_mxn)}</td>` : ""}
       ${showPrice ? `<td class="r">${mxn(v.price_mae_mxn)}</td>` : ""}
       <td class="r">${usd(v.cost_usd_per_image)}</td><td class="r">${int(v.tokens_per_image)}</td></tr>`).join("")}
-    </tbody></table></div></section>`;
+    </tbody></table>
+    ${B ? `<p class="none">Base constante: responde siempre ${esc((S.baseline_labels || []).join(", "))}, sin ver la imagen. Medida en las mismas ${B.images} imágenes.</p>` : ""}
+    </div></section>`;
 
   // Caso
   const C = S.demo_case;
@@ -209,15 +215,15 @@ window.SUMMARY = null;
   }
 
   // Recall por clase
-  const classes = [...new Set(V.flatMap((v) => Object.keys(v.recall_by_class || {})))].sort();
+  const classes = [...new Set(R.flatMap((v) => Object.keys(v.recall_by_class || {})))].sort();
   if (classes.length) {
     const cell = (v, c) => {
       const r = v.recall_by_class && v.recall_by_class[c];
       return r == null ? `<td class="none">—</td>` : `<td><div class="mini"><div class="track"><div class="fill ${v === last ? "latest" : ""}" style="width:${r * 100}%"></div></div><span class="num">${pct(r)}</span></div></td>`;
     };
     html += `<section><h2>Recall por clase de daño</h2><div class="card scroll"><table>
-      <thead><tr><th>Clase</th>${V.map((v) => `<th>${esc(v.version)}</th>`).join("")}</tr></thead><tbody>
-      ${classes.map((c) => `<tr><td>${esc(c)}</td>${V.map((v) => cell(v, c)).join("")}</tr>`).join("")}
+      <thead><tr><th>Clase</th>${R.map((v) => `<th>${name(v)}</th>`).join("")}</tr></thead><tbody>
+      ${classes.map((c) => `<tr><td>${esc(c)}</td>${R.map((v) => cell(v, c)).join("")}</tr>`).join("")}
       </tbody></table></div></section>`;
   }
 

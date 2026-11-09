@@ -17,6 +17,7 @@ from statistics import mean
 
 HERE = Path(__file__).resolve().parent
 THRESHOLD = 0.6
+BASELINE = "baseline"  # version de runs/baseline-constante.jsonl
 PLACEHOLDER = "window.SUMMARY = null;\n"
 
 
@@ -157,7 +158,10 @@ def _demo_case(full_test, versions):
 def build_summary(runs_dir, standard_path):
     lines, skipped_lines = _load_lines(runs_dir)
     test = [r for r in lines if r.get("split") == "test"]
-    full_test = [r for r in test if not r.get("ablation")]
+    full_test = [r for r in test if not r.get("ablation") and r.get("version") != BASELINE]
+    # La base se mide en las mismas imágenes que corrieron las versiones.
+    ran = {r["task_id"] for r in full_test}
+    base_rows = [r for r in test if r.get("version") == BASELINE and (not ran or r["task_id"] in ran)]
 
     per_version = defaultdict(list)
     for r in full_test:
@@ -189,6 +193,8 @@ def build_summary(runs_dir, standard_path):
         "test_images": len({r["task_id"] for r in full_test}),
         "dev_lines": sum(1 for r in lines if r.get("split") == "dev"),
         "versions": stats,
+        "baseline": _version_stats(BASELINE, base_rows) if base_rows else None,
+        "baseline_labels": sorted({c for r in base_rows for c in r.get("predicted", [])}),
         "ablations": ablations,
         "demo_case": _demo_case(full_test, versions),
         "lessons": _load_lessons(standard_path),
