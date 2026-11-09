@@ -404,8 +404,8 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
     var p = d.progress, integrated = p.states.INTEGRATED || 0;
     var pct = document.getElementById("pct"); pct.innerHTML = ""; pct.appendChild(document.createTextNode(String(p.done))); pct.appendChild(h("small", { text: "%" }));
     var sub = document.getElementById("pctsub"); sub.innerHTML = "";
-    sub.appendChild(h("b", { text: integrated + " of " + p.total + " tasks integrated." }));
-    sub.appendChild(document.createTextNode(" " + p.weighted + "% counting the work in review and in progress."));
+    sub.appendChild(h("b", { text: "Registro formal: " + integrated + "/" + p.total }));
+    sub.appendChild(h("div", { text: "PR principal en main: " + Object.keys(d.main_implementations || {}).length + "/" + p.total }));
     var bar = document.getElementById("bar"), legend = document.getElementById("legend"); bar.innerHTML = ""; legend.innerHTML = "";
     bar.setAttribute("aria-label", BAR.map(function (s) { return LABEL[s] + " " + (p.states[s] || 0); }).join(", "));
     BAR.forEach(function (s) {
@@ -460,7 +460,7 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
     });
     d.tasks.filter(function (t) { return t.stalled; }).forEach(function (t) {
       rows.push(h("div", { "class": "att-row" }, [h("span", { "class": "ico crit" }, [icon(I.pause)]),
-        h("div", { "class": "what" }, [h("div", {}, [tid(t.id), " has not moved in " + t.stalled + " min", h("span", { "class": "muted", text: " · " + (t.owner || "") })]), h("div", { "class": "muted", style: "font-size:12.5px", text: t.progress || t.title })]),
+        h("div", { "class": "what" }, [h("div", {}, [tid(t.id), (d.main_implementations && d.main_implementations[t.id] ? " · registro formal sin movimiento " : " has not moved in ") + t.stalled + " min", h("span", { "class": "muted", text: " · " + (t.owner || "") })]), h("div", { "class": "muted", style: "font-size:12.5px", text: t.progress || t.title })]),
         h("span", { "class": "when", text: t.away ? "owner away" : "" })]));
     });
     d.queue.filter(function (q) { return q.state === "HUMAN" || q.reason; }).forEach(function (q) {
@@ -500,10 +500,12 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
   }
   function card(t, s) {
     var prog = t.progress ? t.progress.replace(/ · at \d+$/, "") : "";
+    var proof = (D.main_implementations || {})[t.id];
     return h("article", { "class": "card" }, [
       h("div", { "class": "card-h" }, [tid(t.id), t.priority ? h("span", { "class": "tag" + (t.priority === "P0" ? " info" : ""), text: t.priority }) : null,
         t.stalled ? h("span", { "class": "tag crit", text: "stalled " + t.stalled + " min" }) : null, t.away ? h("span", { "class": "tag", text: "owner away" }) : null]),
       h("div", { "class": "title", text: t.title || t.paths, title: t.title || t.paths }),
+      proof ? h("a", { "class": "tag", href: proof.url, target: "_blank", rel: "noopener", text: "PR #" + proof.pr + " en main" + (s !== "INTEGRATED" ? "; registro pendiente" : "") }) : null,
       h("div", { "class": "card-f" }, [t.owner && s !== "AVAILABLE" ? who(t.owner) : h("span", { "class": "muted", text: t.depends && t.depends !== "None" ? "after " + t.depends : "free to claim" }), s !== "AVAILABLE" ? prLink(t) : null]),
       prog && s !== "INTEGRATED" ? h("div", { "class": "prog", text: prog, title: prog }) : null]);
   }

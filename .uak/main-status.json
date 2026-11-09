@@ -1,0 +1,61 @@
+{
+  "repo": "G10hdz/deus-ex-machina",
+  "verified_at": "2026-11-09T23:15:21.867406+00:00",
+  "implementations": {
+    "HACK-001": {
+      "pr": 3,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/3",
+      "sha": "14d0de2c8fd941acf3d26804456c52d1443f1c33"
+    },
+    "HACK-002": {
+      "pr": 4,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/4",
+      "sha": "02112457df425aba8398b53334024b94f0d273b7"
+    },
+    "HACK-003": {
+      "pr": 7,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/7",
+      "sha": "fabcec52fcce6854ac784febcd24d25064fb61f6"
+    },
+    "HACK-004": {
+      "pr": 14,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/14",
+      "sha": "dc051d0cac240b0758bf23406d0b235309fa75e2"
+    },
+    "HACK-005": {
+      "pr": 16,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/16",
+      "sha": "a79e1545309fa3e883d53af813a1c830cbd3e504"
+    },
+    "HACK-006": {
+      "pr": 13,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/13",
+      "sha": "42d9f30b7e8cbd433e6e615d7150a19fe3f12556"
+    },
+    "HACK-007": {
+      "pr": 17,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/17",
+      "sha": "147a37d79d546f4361e210bf2eb2fce39ceafd86"
+    },
+    "HACK-008": {
+      "pr": 18,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/18",
+      "sha": "51906be4501bd68e43ae37b57df3e690623c7c70"
+    },
+    "HACK-009": {
+      "pr": 21,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/21",
+      "sha": "2ee58818b0fd0d947874d2ad66668717f0c3f201"
+    },
+    "HACK-010": {
+      "pr": 15,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/15",
+      "sha": "e2990a75d83846a248ab673c5ee4f4369e7a4c01"
+    },
+    "HACK-012": {
+      "pr": 22,
+      "url": "https://github.com/G10hdz/deus-ex-machina/pull/22",
+      "sha": "09cff77fd0fa1326a5c7da83d97e9abbd9ddfb10"
+    }
+  }
+}

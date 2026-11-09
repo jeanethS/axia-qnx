@@ -120,7 +120,29 @@ def human_of(name, humans):
     return humans.get(name) or base
 
 
-def build(c, backlog_text, repo):
+def main_implementations(root, manifest):
+    try:
+        data = json.loads(manifest)
+        entries = data["implementations"]
+        if not isinstance(entries, dict) or not data.get("repo") or not data.get("verified_at"):
+            raise ValueError("invalid metadata")
+        accepted = {}
+        for task, entry in entries.items():
+            sha, url, pr = entry["sha"], entry["url"], entry["pr"]
+            if (re.fullmatch(r"[0-9a-f]{40}", sha) and isinstance(pr, int) and pr > 0
+                    and url == f"https://github.com/{data['repo']}/pull/{pr}"
+                    and subprocess.run(["git", "merge-base", "--is-ancestor", sha, "refs/uak/dash-base"],
+                                       cwd=root, capture_output=True).returncode == 0):
+                accepted[task] = entry
+            else:
+                print(f"DASH_WARNING: invalid main evidence for {task}", file=sys.stderr)
+        return accepted
+    except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+        print("DASH_WARNING: main evidence missing or invalid", file=sys.stderr)
+        return {}
+
+
+def build(c, backlog_text, repo, implementations=None):
     now = int(time.time()) if not os.environ.get("UAK_NOW") else int(os.environ["UAK_NOW"])
     cfg = fields(read(c / "meta/config.md"))
     presence = num(cfg.get("Presence-Seconds"), PRESENCE)
@@ -285,7 +307,8 @@ def build(c, backlog_text, repo):
     return {"repo": repo, "generated": now, "mode": cfg.get("Mode", ""), "freeze": freeze, "progress": progress,
             "tasks": sorted(tasks.values(), key=lambda t: t["id"]), "agents": agents, "messages": msgs[-600:],
             "reviews": reviews, "locks": locks, "queue": queue, "offers": offers, "blackbox": bb[-400:], "usage": usage,
-            "decisions": decisions[-60:], "lessons": lessons[-60:], "tokens": tokens}
+            "decisions": decisions[-60:], "lessons": lessons[-60:], "tokens": tokens,
+            "main_implementations": {k: v for k, v in (implementations or {}).items() if k in tasks and tasks[k]["state"] != "CANCELLED"}}
 
 
 def main():
@@ -309,7 +332,8 @@ def main():
         try:
             c, backlog = snapshot(root, a.claims)
             tmp = None if a.claims else c
-            data = build(Path(c), backlog, repo)
+            manifest = git("show", "refs/uak/dash-base:.uak/main-status.json", cwd=root, check=False).decode("utf-8", "replace") if not a.claims else ""
+            data = build(Path(c), backlog, repo, main_implementations(root, manifest))
             data["refresh"] = refresh
             body = "window.UAK_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
             (out / "data.js.tmp").write_text(body, encoding="utf-8")
