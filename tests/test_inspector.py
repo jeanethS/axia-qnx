@@ -139,3 +139,40 @@ def test_model_params_use_the_token_parameter_each_model_accepts():
     assert model_params("qwen3-vl:8b", 1500) == {"max_tokens": 1500}
     for model in ("gpt-5.4-mini", "gpt-5.5", "gpt-5", "o3"):
         assert model_params(model, 1500) == {"max_completion_tokens": 1500}
+
+
+class _Scripted:
+    def __init__(self, error=None):
+        self.error, self.calls = error, 0
+
+    def inspect(self, image_id):
+        self.calls += 1
+        if self.error:
+            raise self.error
+        return InspectionResult(image_id=image_id, findings=[], discount_mxn=0)
+
+
+def test_chain_answers_with_the_first_model_that_works():
+    from inspector.run import FallbackClient
+
+    local, cloud = _Scripted(), _Scripted()
+    chain = FallbackClient([("local", local), ("nube", cloud)])
+    assert chain.inspect("foto.jpg").image_id == "foto.jpg"
+    assert chain.answered_by == "local" and cloud.calls == 0
+
+
+def test_chain_falls_back_when_the_local_model_fails():
+    from inspector.run import FallbackClient
+
+    local, cloud = _Scripted(error=ConnectionError("ollama apagado")), _Scripted()
+    chain = FallbackClient([("local", local), ("nube", cloud)])
+    chain.inspect("foto.jpg")
+    assert chain.answered_by == "nube" and local.calls == 1 and cloud.calls == 1
+
+
+def test_chain_raises_the_last_error_when_every_model_fails():
+    from inspector.run import FallbackClient
+
+    chain = FallbackClient([("local", _Scripted(error=ConnectionError("a"))), ("nube", _Scripted(error=TimeoutError("b")))])
+    with pytest.raises(TimeoutError):
+        chain.inspect("foto.jpg")
