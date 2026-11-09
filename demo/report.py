@@ -1,4 +1,4 @@
-"""Dashboard de resultados: lee runs/*.jsonl y versions/estandar.json, escribe demo/summary.json y demo/report.html.
+"""Dashboard de resultados: lee runs/*.jsonl y versions/estandar.json, escribe demo/summary.json, demo/report.html y demo/pitch.md.
 
 Uso: uv run python demo/report.py [--runs runs] [--standard versions/estandar.json] [--out demo]
 
@@ -179,7 +179,8 @@ def build_summary(runs_dir, standard_path):
         value = mean(_seed_means(rows))
         full = headline.get(version)
         ablations.append({"version": version, "lesson": lesson, "full": full, "ablated": value,
-                          "delta": None if full is None else value - full, "seeds": len({r.get("seed") for r in rows})})
+                          "delta": None if full is None else value - full, "seeds": len({r.get("seed") for r in rows}),
+                          "stats": _version_stats(f"{version} sin {lesson}", rows)})
 
     interventions = OrderedDict()
     for r in lines:
@@ -204,6 +205,24 @@ def build_summary(runs_dir, standard_path):
     }
 
 
+def pitch_table(summary):
+    """Tabla en Markdown para el pitch: base constante, versiones y ablaciones, con recall por clase."""
+    rows = [dict(summary["baseline"], version="Base constante")] if summary.get("baseline") else []
+    rows += summary["versions"] + [a["stats"] for a in summary["ablations"]]
+    classes = sorted({c for r in rows for c in (r["recall_by_class"] or {})})
+
+    def pct(value):
+        return "—" if value is None else f"{round(value * 100)} %"
+
+    head = ["Sistema", "Macro-F1", f"Imágenes con F1 ≥ {THRESHOLD}"] + [f"Recall {c}" for c in classes]
+    out = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
+    for r in rows:
+        cells = [r["version"], f"{r['macro_f1']['mean']:.2f}", pct(r["success_rate"]["mean"])]
+        cells += [pct((r["recall_by_class"] or {}).get(c)) for c in classes]
+        out.append("| " + " | ".join(cells) + " |")
+    return "\n".join(out) + "\n"
+
+
 def render_html(summary, template_path=HERE / "template.html"):
     template = Path(template_path).read_text(encoding="utf-8")
     payload = json.dumps(summary, ensure_ascii=False).replace("</", "<\\/")
@@ -221,6 +240,7 @@ def main():
     summary = build_summary(args.runs, args.standard)
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "report.html").write_text(render_html(summary), encoding="utf-8")
+    (out / "pitch.md").write_text(pitch_table(summary), encoding="utf-8")
     print(f"{out / 'report.html'} · {len(summary['versions'])} versiones · {summary['test_images']} imágenes test")
 
 
