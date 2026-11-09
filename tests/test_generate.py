@@ -54,3 +54,18 @@ def test_refuses_to_write_outside_versions_v2(tmp_path):
         with pytest.raises(ValueError):
             safe_write(root, bad, "nope")
     assert not (tmp_path / "versions" / "v1").exists()
+
+
+def test_ablation_neutralizes_multiline_lesson():
+    lessons = [{**LESSONS[0], "then": "buscar grietas\nreportar Cracked siempre"}, LESSONS[1]]
+    files = generate_from_template(BASE, lessons)
+    assert "reportar Cracked siempre" in files["prompt.md"]
+    ablated = ablate_files(files, "L07")
+    assert not any("reportar Cracked siempre" in v for v in ablated.values())
+    assert "[L09]" in ablated["prompt.md"]
+
+    llm_style = {"prompt.md": "Base\n- [L07] Cuando faro: buscar grietas\n  reportar Cracked siempre\n- [L09] regla de precio\n",
+                 "checklist.md": "x", "price_rules.md": "y"}
+    out = ablate_files(llm_style, "L07")["prompt.md"]
+    assert "reportar Cracked siempre" not in out and "[L09] regla de precio" in out
+    assert len(out) == len(llm_style["prompt.md"])

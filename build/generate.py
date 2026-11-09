@@ -33,8 +33,12 @@ Cada renglón que venga de una lección empieza con su id entre corchetes, por e
 No agregues reglas que no vengan de una lección. No menciones ids de imágenes."""
 
 
+def _one_line(text):
+    return " ".join(str(text).split())
+
+
 def lesson_line(lesson):
-    return f"- [{lesson['id']}] Cuando {lesson['when']}: {lesson['then']}"
+    return f"- [{lesson['id']}] Cuando {_one_line(lesson['when'])}: {_one_line(lesson['then'])}"
 
 
 def generate_from_template(base_prompt, lessons):
@@ -66,8 +70,16 @@ def ablate_files(files, lesson_id):
     tag = f"[{lesson_id}]"
     if not any(tag in content for content in files.values()):
         raise ValueError(f"{lesson_id} no aparece en la versión generada")
-    return {name: "\n".join(_neutral(len(line)) if tag in line else line for line in content.split("\n"))
-            for name, content in files.items()}
+    out = {}
+    for name, content in files.items():
+        lines, inside = [], False
+        for line in content.split("\n"):
+            # Un renglón que cita la lección y sus continuaciones (texto que no abre otro renglón, título o tabla).
+            starts_new = line.lstrip().startswith(("-", "#", "|")) or not line.strip()
+            inside = tag in line or (inside and not starts_new)
+            lines.append(_neutral(len(line)) if inside else line)
+        out[name] = "\n".join(lines)
+    return out
 
 
 def safe_write(root, relpath, content):
