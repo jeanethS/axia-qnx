@@ -179,6 +179,9 @@ def build_summary(runs_dir, standard_path):
         versions = sorted(groups, key=_version_key)
         # Comparaciones solo con pares imagen/seed presentes en todas las versiones.
         pairs = set.intersection(*({(r["task_id"], r.get("seed")) for r in rows} for rows in groups.values())) if len(groups) > 1 else {(r["task_id"], r.get("seed")) for r in next(iter(groups.values()))}
+        baseline_ids = {r["task_id"] for r in test if r.get("version") == BASELINE}
+        if baseline_ids:
+            pairs = {(task, seed) for task, seed in pairs if task in baseline_ids}
         paired = {v: [r for r in rows if (r["task_id"], r.get("seed")) in pairs] for v, rows in groups.items()}
         for version in versions:
             rows = paired[version] or groups[version]
