@@ -171,7 +171,7 @@ window.SUMMARY = null;
       ${showFlip ? `<td class="r">${pct(v.flip_rate)}</td>` : ""}
       ${showSpread ? `<td class="r">${mxn(v.discount_spread_mxn)}</td>` : ""}
       ${showPrice ? `<td class="r">${mxn(v.price_mae_mxn)}</td>` : ""}
-      <td class="r">${usd(v.cost_usd_per_image)}</td><td class="r">${int(v.tokens_per_image)}</td></tr>`).join("")}
+      <td class="r">${v.cost_usd_per_image == null ? "no medido" : usd(v.cost_usd_per_image)}</td><td class="r">${v.tokens_per_image == null ? "no medido" : int(v.tokens_per_image)}</td></tr>`).join("")}
     </tbody></table>
     <p class="none">Las comparaciones usan las imágenes y corridas compartidas dentro de cada etiqueta. La base constante se mide en esas imágenes y no depende de la seed.</p>
     ${B ? `<p class="none">Base constante: responde siempre ${esc((S.baseline_labels || []).join(", "))}, sin ver la imagen. Medida en las mismas ${B.images} imágenes.</p>` : ""}

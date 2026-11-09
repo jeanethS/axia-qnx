@@ -115,6 +115,9 @@ def _version_stats(version, rows):
     prices = [r["price_mae_mxn"] for r in rows if r.get("price_mae_mxn") is not None]
     costs = [r["cost_usd"] for r in rows if r.get("cost_usd") is not None]
     tokens = [r["tokens"] for r in rows if r.get("tokens") is not None]
+    # loop.py escribe 0 cuando no instrumenta costo ni tokens: todo en cero es "no medido", no gratis.
+    costs = costs if any(costs) else []
+    tokens = tokens if any(tokens) else []
     success = defaultdict(list)
     for r in rows:
         success[r.get("seed")].append(1.0 if r["macro_f1"] >= THRESHOLD else 0.0)
