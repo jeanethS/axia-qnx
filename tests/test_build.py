@@ -79,3 +79,11 @@ def test_build_writes_labels_and_keeps_existing_split(tmp_path):
     (out / "split.json").write_text(json.dumps(frozen), encoding="utf-8")
     build.build(root, out)
     assert json.loads((out / "split.json").read_text(encoding="utf-8")) == frozen
+
+
+def test_rejects_same_image_name_in_two_folders(tmp_path):
+    root = make_dataset(tmp_path / "ds", {"a.jpg": ["Dent"]})
+    (root / "File2" / "ann").mkdir(parents=True)
+    (root / "File2" / "ann" / "a.jpg.json").write_text(json.dumps({"objects": []}), encoding="utf-8")
+    with pytest.raises(ValueError, match="a.jpg"):
+        build.load_labels(root)
