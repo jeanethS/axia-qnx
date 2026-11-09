@@ -155,3 +155,18 @@ def test_skips_malformed_jsonl_line(tmp_path, capsys):
     assert summary["skipped_lines"] == [f"{path.name}:3"]
     assert by_version(summary, "v1")["images"] == 2
     assert f"{path.name}:3" in capsys.readouterr().err
+
+
+def test_missing_human_intervention_is_not_reported_as_none(tmp_path):
+    no_key = line("img_b", "v1", 0, 0.7)
+    del no_key["human_intervention"]
+    summary = report.build_summary(write_runs(tmp_path, [line("img_a", "v1", 0, 0.5), no_key]), tmp_path / "none.json")
+
+    assert summary["interventions"] == []
+    assert summary["interventions_missing"] == 1
+    html = report.render_html(summary)
+    assert "Sin dato de intervención" in html
+    # con la llave presente en todas las líneas el conteo es 0
+    (tmp_path / "ok").mkdir()
+    clean = report.build_summary(write_runs(tmp_path / "ok", [line("img_a", "v1", 0, 0.5)]), tmp_path / "none.json")
+    assert clean["interventions_missing"] == 0
