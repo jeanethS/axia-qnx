@@ -220,3 +220,22 @@ def test_baseline_is_a_reference_row_not_a_version(tmp_path):
 def test_no_baseline_run_leaves_baseline_empty(tmp_path):
     summary = report.build_summary(write_runs(tmp_path, [line("img_a", "v1", 0, 0.5)]), tmp_path / "none.json")
     assert summary["baseline"] is None
+
+
+def test_pitch_table_has_baseline_versions_and_ablation(tmp_path):
+    rows = [line("img_a", "baseline", 0, 0.5, expected=["Dent"], predicted=["Dent", "Scratch"])]
+    rows += [
+        line("img_a", "v1", 0, 0.0, expected=["Dent"], predicted=[]),
+        line("img_a", "v2", 0, 1.0, expected=["Dent"], predicted=["Dent"]),
+        line("img_a", "v2", 0, 0.0, ablation="L07", expected=["Dent"], predicted=[]),
+    ]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+    table = report.pitch_table(summary).splitlines()
+
+    assert table[0] == "| Sistema | Macro-F1 | Imágenes con F1 ≥ 0.6 | Recall Dent |"
+    assert table[2:] == [
+        "| Base constante | 0.50 | 0 % | 100 % |",
+        "| v1 | 0.00 | 0 % | 0 % |",
+        "| v2 | 1.00 | 100 % | 100 % |",
+        "| v2 sin L07 | 0.00 | 0 % | 0 % |",
+    ]
