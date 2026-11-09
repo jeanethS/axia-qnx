@@ -239,3 +239,19 @@ def test_pitch_table_has_baseline_versions_and_ablation(tmp_path):
         "| v2 | 1.00 | 100 % | 100 % |",
         "| v2 sin L07 | 0.00 | 0 % | 0 % |",
     ]
+
+
+def test_separates_v2_tags_and_pairs_ablations(tmp_path):
+    rows = []
+    for tag, score in [("oai-tpl", 0.8), ("oai-llm", 0.4)]:
+        for version, ablation, value in [("v1", None, 0.5), ("v2", None, score), ("v2", "L07", score - 0.1)]:
+            row = line("img_a", version, 0, value, ablation=ablation)
+            row["run_id"] = f"{tag}-{version}" + (f"-abl-{ablation}" if ablation else "") + "-test"
+            rows.append(row)
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+    assert len(summary["versions"]) == 4
+    versions = {(v["tag"], v["version"]): v for v in summary["versions"]}
+    assert versions[("oai-tpl", "v2")]["macro_f1"]["mean"] == pytest.approx(0.8)
+    assert versions[("oai-llm", "v2")]["macro_f1"]["mean"] == pytest.approx(0.4)
+    assert {a["tag"] for a in summary["ablations"]} == {"oai-tpl", "oai-llm"}
+    assert all(a["delta"] == pytest.approx(-0.1) for a in summary["ablations"])
