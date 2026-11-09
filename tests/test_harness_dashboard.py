@@ -27,3 +27,34 @@ def test_agent_profiles_show_live_summary_without_creating_claims(tmp_path):
         assert agent["tasks"] == []
     assert result["agent-4"]["summary"] == {}
     assert result["agent-4"]["tasks"] == []
+
+
+def test_main_evidence_preserves_formal_states(tmp_path):
+    import json
+    import subprocess
+
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=tmp_path, check=True, capture_output=True, text=True).stdout.strip()
+
+    git('init', '-q')
+    git('config', 'user.email', 'test@example.com')
+    git('config', 'user.name', 'Test')
+    (tmp_path / 'file').write_text('base')
+    git('add', 'file')
+    git('commit', '-qm', 'base')
+    sha = git('rev-parse', 'HEAD')
+    git('update-ref', 'refs/uak/dash-base', sha)
+    (tmp_path / 'tasks').mkdir()
+    (tmp_path / 'tasks/HACK-004.md').write_text('ID: HACK-004\nState: CLAIMED\n')
+    backlog = '## HACK-004 Task\n## HACK-009 Task\n'
+    manifest = {'repo': 'owner/repo', 'verified_at': '2026-11-09', 'implementations': {
+        'HACK-004': {'pr': 14, 'url': 'https://github.com/owner/repo/pull/14', 'sha': sha},
+        'HACK-009': {'pr': 21, 'url': 'https://github.com/owner/repo/pull/21', 'sha': '0' * 40},
+    }}
+    result = dash.build(tmp_path, backlog, 'repo', dash.main_implementations(tmp_path, json.dumps(manifest)))
+    tasks = {task['id']: task for task in result['tasks']}
+    assert tasks['HACK-004']['state'] == 'CLAIMED'
+    assert tasks['HACK-009']['state'] == 'AVAILABLE'
+    assert set(result['main_implementations']) == {'HACK-004'}
+    assert result['main_implementations']['HACK-004']['pr'] == 14
+    assert dash.main_implementations(tmp_path, '') == {}

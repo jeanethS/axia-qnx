@@ -1,7 +1,7 @@
 """Inspector: foto → hallazgos (pieza, daño, confianza), precio por renglón y descuento total.
 
 Uso: uv run python inspector/run.py --version v1 --image FOTO [--standard versions/estandar.json]
-     [--model MODELO] [--max-tokens N]
+     [--model MODELO] [--max-tokens N] [--local-first]
 
 El modelo solo detecta y propone precio; el precio de tabla y el descuento los pone el código (pricing.py), y solo
 con las filas dev de data/precios.csv.
@@ -56,11 +56,11 @@ def openai_client_args():
 class StrandsVisionClient:
     """Inspector como strands.Agent con OpenAIModel y salida estructurada InspectionResult."""
 
-    def __init__(self, prompt, image_path_for, model_id, max_tokens):
+    def __init__(self, prompt, image_path_for, model_id, max_tokens, client_args=None):
         from strands import Agent
         from strands.models.openai import OpenAIModel
 
-        model = OpenAIModel(client_args=openai_client_args(), model_id=model_id,
+        model = OpenAIModel(client_args=client_args or openai_client_args(), model_id=model_id,
                             params=model_params(model_id, max_tokens))
         self.agent = Agent(model=model, system_prompt=prompt, callback_handler=None)
         self.image_path_for = image_path_for
@@ -81,6 +81,26 @@ class StrandsVisionClient:
         return result.model_copy(update={"image_id": image_id})
 
 
+class FallbackClient:
+    """Cadena de modelos solo para el demo: responde el primero que no falle. No se usa en las corridas de eval/,
+    donde el modelo es fijo. ponytail: salta por error, no por calidad; la confianza del modelo no está calibrada."""
+
+    def __init__(self, clients):
+        self.clients, self.answered_by = clients, None
+
+    def inspect(self, image_id):
+        for name, client in self.clients:
+            try:
+                result = client.inspect(image_id)
+            except Exception as exc:
+                error = exc
+                print(f"[cadena] {name} falló: {type(exc).__name__}: {exc}", file=sys.stderr)
+                continue
+            self.answered_by = name
+            return result
+        raise error
+
+
 def inspect_image(image_id, client, view):
     result = InspectionResult.model_validate(client.inspect(image_id).model_dump())
     return apply_prices(result, dev_view(view))
@@ -96,13 +116,22 @@ def main():
     parser.add_argument("--standard", default=None)
     parser.add_argument("--model", default=os.environ.get("INSPECTOR_MODEL", "gpt-4.1-mini"))
     parser.add_argument("--max-tokens", type=int, default=int(os.environ.get("INSPECTOR_MAX_TOKENS", "1500")))
+    parser.add_argument("--local-first", action="store_true",
+                        help="demo: intenta primero el modelo local (LOCAL_MODEL en LOCAL_BASE_URL) y, si falla, --model")
     args = parser.parse_args()
 
     image = Path(args.image)
     prompt = build_prompt(ROOT / "versions" / args.version, args.standard)
     client = StrandsVisionClient(prompt, lambda _id: image, args.model, args.max_tokens)
+    if args.local_first:
+        local_model = os.environ.get("LOCAL_MODEL", "qwen3-vl:2b-instruct")
+        local_args = {"api_key": "local", "base_url": os.environ.get("LOCAL_BASE_URL", "http://localhost:11434/v1")}
+        local = StrandsVisionClient(prompt, lambda _id: image, local_model, args.max_tokens, client_args=local_args)
+        client = FallbackClient([(f"local {local_model}", local), (f"nube {args.model}", client)])
     view = dev_view(load_prices(ROOT / "data" / "precios.csv"))
     print(inspect_image(image.name, client, view).model_dump_json(indent=2))
+    if args.local_first:
+        print(f"[cadena] respondió: {client.answered_by}", file=sys.stderr)
 
 
 if __name__ == "__main__":
