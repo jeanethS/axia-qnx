@@ -71,7 +71,7 @@ def test_price_mae_ignores_dev_rows():
 
 
 def test_constant_baseline_picks_best_set_on_dev():
-    golds = [{"Dent", "Scratch"}, {"Dent", "Scratch"}, {"Corrosion"}]
+    golds = [{"Dent", "Scratch"}, {"Dent", "Scratch"}, {"Dent", "Scratch", "Flaking"}, {"Corrosion"}]
     chosen = score.constant_baseline(golds)
     assert chosen == {"Dent", "Scratch"}
 
