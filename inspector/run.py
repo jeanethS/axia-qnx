@@ -39,6 +39,14 @@ def build_prompt(version_dir, standard_path):
     return prompt
 
 
+def openai_client_args():
+    """Key de OpenAI, o un modelo local compatible con OPENAI_BASE_URL (Ollama no pide key)."""
+    args = {"api_key": os.environ.get("OPENAI_API_KEY") or "local"}
+    if os.environ.get("OPENAI_BASE_URL"):
+        args["base_url"] = os.environ["OPENAI_BASE_URL"]
+    return args
+
+
 class StrandsVisionClient:
     """Inspector como strands.Agent con OpenAIModel y salida estructurada InspectionResult."""
 
@@ -46,10 +54,7 @@ class StrandsVisionClient:
         from strands import Agent
         from strands.models.openai import OpenAIModel
 
-        client_args = {"api_key": os.environ.get("OPENAI_API_KEY", "local")}
-        if os.environ.get("OPENAI_BASE_URL"):
-            client_args["base_url"] = os.environ["OPENAI_BASE_URL"]
-        model = OpenAIModel(client_args=client_args, model_id=model_id,
+        model = OpenAIModel(client_args=openai_client_args(), model_id=model_id,
                             params={"max_tokens": max_tokens})
         self.agent = Agent(model=model, system_prompt=prompt, callback_handler=None)
         self.image_path_for = image_path_for
