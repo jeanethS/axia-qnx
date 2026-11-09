@@ -1,0 +1,133 @@
+{
+  "as_of": "2026-11-09",
+  "test_images": 20,
+  "protocol": {
+    "MODEL": "gpt-4.1-mini",
+    "IMAGE_MAX_SIDE": 1024,
+    "MAX_TOKENS": 1500,
+    "SEEDS": [
+      0,
+      1,
+      2
+    ],
+    "SUCCESS_F1": 0.6
+  },
+  "files": {
+    "baseline": {
+      "path": "runs/baseline-constante.jsonl",
+      "sha256": "a4a1830a786b4d8e8381ad32808f7d7f11a32eefc2aef85bb00b7b7a180e091f"
+    },
+    "config": {
+      "path": "eval/config.py",
+      "sha256": "6827a15f4f297d10888f37bb862820e770b714389c5abf8cddf3d0b893b3eb88"
+    },
+    "split": {
+      "path": "data/split.json",
+      "sha256": "dd20b60fa7c4400138cb4b5156a326b74bd9033849ac4aa951abb9040f2301e9"
+    },
+    "labels": {
+      "path": "data/labels.jsonl",
+      "sha256": "03a4e3a6c4e930d683f52567b95b0116fca0bbb3740d5ece0d4586f7e16a82f3"
+    },
+    "prompt_v1": {
+      "path": "versions/v1/prompt.md",
+      "sha256": "bdfd01812191fe12c984438e3134c2b060b8d7173ead85491997a3244cc3e60a"
+    },
+    "prompt_v2": {
+      "path": "versions/v2/prompt.md",
+      "sha256": null
+    },
+    "standard_tpl": {
+      "path": "versions/estandar-oai-tpl.json",
+      "sha256": "27a0b4dc5d23b7bbefa9bf7544781b24c2e56d8d69d38986aec7991c6bbd4da7"
+    },
+    "standard_llm": {
+      "path": "versions/estandar-oai-llm.json",
+      "sha256": "27c259e33d4847682ccbfebed1cb6bbd3779e04f4bbd1b423d710d8f24abddcd"
+    },
+    "report": {
+      "path": "demo/report.py",
+      "sha256": "a28d6c6c9a487fa435bf07fb8a2554625a6e0db8c88a39995126b3c90742b04c"
+    },
+    "template": {
+      "path": "demo/template.html",
+      "sha256": "6765c1e4ca60bcf3952356f8df3c9306ba10e09002a6a59057d065ecc09455e2"
+    },
+    "score": {
+      "path": "eval/score.py",
+      "sha256": "21847c6b793dfff1ca3129f34d3701c486940d11c493cab251c370f65fc5c3f7"
+    },
+    "oai-tpl-v1-test": {
+      "path": "runs/oai-tpl-v1-test.jsonl",
+      "sha256": "2dce91937a50e1e07c386c8c8709ae374e00205ec6724bb1bfac5a69237742df"
+    },
+    "oai-tpl-v2-test": {
+      "path": "runs/oai-tpl-v2-test.jsonl",
+      "sha256": "7a3ca08c1e24e063f32a08f2394982556f0b48e2178cdcfcc4c76074ff77b456"
+    },
+    "oai-tpl-v2-abl-L12-test": {
+      "path": "runs/oai-tpl-v2-abl-L12-test.jsonl",
+      "sha256": "9a4895ae8cdfc5bfc5a539c22a421d82f8fe10f01eed6172971bc2f09d34a97b"
+    },
+    "oai-llm-v1-test": {
+      "path": "runs/oai-llm-v1-test.jsonl",
+      "sha256": "217642da1d8d31c294b519846cf94f8701f8d5ee08c9b5a5cc18320ba9debbf5"
+    },
+    "oai-llm-v2-test": {
+      "path": "runs/oai-llm-v2-test.jsonl",
+      "sha256": "8a93cbda55fed4251ac5151814392c130928c81cb21cac53a5c096fbe9456301"
+    },
+    "oai-llm-v2-abl-L3-test": {
+      "path": "runs/oai-llm-v2-abl-L3-test.jsonl",
+      "sha256": "ee3a234b02b1933c97cb84e7759c35943b9ff6b96552edc37cf826bd964cbeee"
+    }
+  },
+  "experiments": [
+    {
+      "tag": "oai-tpl",
+      "runs": [
+        {
+          "file": "oai-tpl-v1-test",
+          "run_id": "oai-tpl-v1-test",
+          "version": "v1",
+          "ablation": null
+        },
+        {
+          "file": "oai-tpl-v2-test",
+          "run_id": "oai-tpl-v2-test",
+          "version": "v2",
+          "ablation": null
+        },
+        {
+          "file": "oai-tpl-v2-abl-L12-test",
+          "run_id": "oai-tpl-v2-abl-L12-test",
+          "version": "v2",
+          "ablation": "L12"
+        }
+      ]
+    },
+    {
+      "tag": "oai-llm",
+      "runs": [
+        {
+          "file": "oai-llm-v1-test",
+          "run_id": "oai-llm-v1-test",
+          "version": "v1",
+          "ablation": null
+        },
+        {
+          "file": "oai-llm-v2-test",
+          "run_id": "oai-llm-v2-test",
+          "version": "v2",
+          "ablation": null
+        },
+        {
+          "file": "oai-llm-v2-abl-L3-test",
+          "run_id": "oai-llm-v2-abl-L3-test",
+          "version": "v2",
+          "ablation": "L3"
+        }
+      ]
+    }
+  ]
+}
