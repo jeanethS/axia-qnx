@@ -183,3 +183,15 @@ def test_threshold_column_uses_macro_f1(tmp_path):
     summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
 
     assert by_version(summary, "v1")["success_rate"]["mean"] == pytest.approx(0.75)
+
+
+def test_escapes_script_tag_in_payload(tmp_path):
+    standard = tmp_path / "estandar.json"
+    lesson = {"id": "L01", "when": "x", "then": "cerrar </script><b>x</b>", "evidence": [], "round": 1, "kind": "detect"}
+    standard.write_text(json.dumps({"lessons": [lesson]}), encoding="utf-8")
+    summary = report.build_summary(write_runs(tmp_path, [line("img_a", "v1", 0, 0.5)]), standard)
+    html = report.render_html(summary)
+
+    payload = html.split("window.SUMMARY = ", 1)[1].split(";\n", 1)[0]
+    assert "<\\/script>" in payload and "</script>" not in payload
+    assert json.loads(payload)["lessons"][0]["then"] == lesson["then"]
