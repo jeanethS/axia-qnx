@@ -9,6 +9,7 @@ discount_mxn, image_path.
 import argparse
 import json
 import re
+import sys
 from collections import OrderedDict, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -23,13 +24,22 @@ def _version_key(version):
 
 
 def _load_lines(runs_dir):
-    lines = []
+    lines, skipped = [], []
     for path in sorted(Path(runs_dir).glob("*.jsonl")):
-        for raw in path.read_text(encoding="utf-8").splitlines():
+        for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             raw = raw.strip()
-            if raw:
-                lines.append(json.loads(raw))
-    return lines
+            if not raw:
+                continue
+            try:
+                row = json.loads(raw)
+                if not isinstance(row, dict):
+                    raise ValueError("no es un objeto")
+            except ValueError:
+                skipped.append(f"{path.name}:{n}")
+                print(f"aviso: línea omitida por JSON roto: {path.name}:{n}", file=sys.stderr)
+                continue
+            lines.append(row)
+    return lines, skipped
 
 
 def _load_lessons(standard_path):
@@ -144,7 +154,7 @@ def _demo_case(full_test, versions):
 
 
 def build_summary(runs_dir, standard_path):
-    lines = _load_lines(runs_dir)
+    lines, skipped_lines = _load_lines(runs_dir)
     test = [r for r in lines if r.get("split") == "test"]
     full_test = [r for r in test if not r.get("ablation")]
 
@@ -181,6 +191,7 @@ def build_summary(runs_dir, standard_path):
         "ablations": ablations,
         "demo_case": _demo_case(full_test, versions),
         "lessons": _load_lessons(standard_path),
+        "skipped_lines": skipped_lines,
         "interventions": [{"version": v, "run_id": run, "what": what, "lines": n} for (v, run, what), n in interventions.items()],
     }
 
