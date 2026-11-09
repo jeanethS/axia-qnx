@@ -61,7 +61,7 @@ class StrandsVisionClient:
 
 def inspect_image(image_id, client, view):
     result = InspectionResult.model_validate(client.inspect(image_id).model_dump())
-    return apply_prices(result, view)
+    return apply_prices(result, dev_view(view))
 
 
 def main():
