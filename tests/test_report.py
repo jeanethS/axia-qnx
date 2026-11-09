@@ -170,3 +170,16 @@ def test_missing_human_intervention_is_not_reported_as_none(tmp_path):
     (tmp_path / "ok").mkdir()
     clean = report.build_summary(write_runs(tmp_path / "ok", [line("img_a", "v1", 0, 0.5)]), tmp_path / "none.json")
     assert clean["interventions_missing"] == 0
+
+
+def test_threshold_column_uses_macro_f1(tmp_path):
+    # success viene contradictorio a propósito: la columna se calcula de macro_f1 >= 0.6
+    rows = [
+        line("img_a", "v1", 0, 0.9, success=False),
+        line("img_b", "v1", 0, 0.5, success=True),
+        line("img_c", "v1", 0, 0.6, success=False),
+        line("img_d", "v1", 0, 0.8, success=False),
+    ]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    assert by_version(summary, "v1")["success_rate"]["mean"] == pytest.approx(0.75)
