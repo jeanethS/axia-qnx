@@ -272,3 +272,41 @@ def test_local_first_cli_emits_safe_metadata(monkeypatch, capsys):
     assert metadata["effective_model"] == metadata["attempted_models"][1]
     assert metadata["fallback_reason"]["error_type"] == "TimeoutError"
     assert "private secret" not in output.err
+
+
+def test_seed_reaches_model_params():
+    from inspector.run import StrandsVisionClient, model_params
+
+    assert model_params("gpt-4.1-mini", 1500, seed=2) == {"max_tokens": 1500, "seed": 2}
+    assert model_params("gpt-5.4-mini", 1500, seed=0) == {"max_completion_tokens": 1500, "seed": 0}
+    configs = []
+    client = object.__new__(StrandsVisionClient)
+    client.model_id, client.max_tokens = "gpt-4.1-mini", 1500
+    client.agent = SimpleNamespace(model=SimpleNamespace(update_config=lambda **kw: configs.append(kw)))
+    client.set_seed(2)
+    assert configs == [{"params": {"max_tokens": 1500, "seed": 2}}]
+
+
+def test_tokens_recorded_from_usage():
+    import asyncio
+
+    from inspector.run import count_tokens
+
+    seen = []
+
+    async def parse(**kwargs):
+        return SimpleNamespace(usage=SimpleNamespace(total_tokens=42), kwargs=kwargs)
+
+    async def parse_without_usage(**kwargs):
+        return SimpleNamespace(usage=None)
+
+    response = asyncio.run(count_tokens(parse, seen.append)(model="m"))
+    asyncio.run(count_tokens(parse_without_usage, seen.append)(model="m"))
+    assert seen == [42, 0] and response.kwargs == {"model": "m"}
+
+
+def test_inspect_resets_tokens_between_images(tmp_path):
+    client = _client_with(_TruncatingAgent(failures=0), tmp_path)
+    client.last_tokens = 99
+    client.inspect("foto.jpg")
+    assert client.last_tokens == 0
