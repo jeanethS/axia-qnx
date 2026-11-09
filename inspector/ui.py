@@ -111,10 +111,15 @@ def run_inspector(path, version):
     from inspector.video import inspect_video
     return {'video_damage_frequency': inspect_video(path, client)}
 
+def report_path():
+    generated = ROOT/'demo'/'report.html'
+    return generated if generated.is_file() else ROOT/'demo'/'resultados'/'test20.html'
+
+
 def state():
     p = ROOT/'versions'/'estandar.json'
     lessons = json.loads(p.read_text()).get('lessons', []) if p.exists() else []
-    return {'versions': sorted(x.name for x in (ROOT/'versions').glob('v*') if valid_version(x.name)), 'lessons': lessons, 'report': (ROOT/'demo'/'report.html').exists()}
+    return {'versions': sorted(x.name for x in (ROOT/'versions').glob('v*') if valid_version(x.name)), 'lessons': lessons, 'report': report_path().is_file()}
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self, status, value, cookie=None):
@@ -131,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == '/api/state': return self.respond(200, state())
         if self.path in ('/', '/report'):
-            path = ROOT/'demo'/('inspect.html' if self.path == '/' else 'report.html')
+            path = ROOT/'demo'/'inspect.html' if self.path == '/' else report_path()
             if not path.exists(): return self.respond(404, {'error':'Reporte aún no generado'})
             body = path.read_bytes()
             self.send_response(200)
