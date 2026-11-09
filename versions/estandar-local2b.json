@@ -1,0 +1,266 @@
+{
+  "lessons": [
+    {
+      "id": "L01",
+      "when": "dudas si hay Flaking",
+      "then": "reportar Flaking solo si es claramente visible",
+      "evidence": [
+        "Car damages 101.png",
+        "Car damages 1062.png",
+        "Car damages 1065.png",
+        "Car damages 107.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L02",
+      "when": "dudas si hay Paint chip",
+      "then": "reportar Paint chip solo si es claramente visible",
+      "evidence": [
+        "Car damages 101.png",
+        "Car damages 1067.jpg",
+        "Car damages 1070.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L03",
+      "when": "el daño es Dent en Front-door",
+      "then": "proponer un precio cercano a 3000 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 101.png",
+        "Car damages 107.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L04",
+      "when": "la foto puede mostrar Broken part",
+      "then": "revisar de forma explícita si hay Broken part antes de descartarlo",
+      "evidence": [
+        "Car damages 106.png",
+        "Car damages 1061.png",
+        "Car damages 1063.png",
+        "Car damages 1067.jpg"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L05",
+      "when": "la foto puede mostrar Paint chip",
+      "then": "revisar de forma explícita si hay Paint chip antes de descartarlo",
+      "evidence": [
+        "Car damages 106.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L06",
+      "when": "la foto puede mostrar Scratch",
+      "then": "revisar de forma explícita si hay Scratch antes de descartarlo",
+      "evidence": [
+        "Car damages 106.png",
+        "Car damages 1061.png",
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L07",
+      "when": "la foto puede mostrar Dent",
+      "then": "revisar de forma explícita si hay Dent antes de descartarlo",
+      "evidence": [
+        "Car damages 1061.png",
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L08",
+      "when": "la foto puede mostrar Corrosion",
+      "then": "revisar de forma explícita si hay Corrosion antes de descartarlo",
+      "evidence": [
+        "Car damages 1062.png",
+        "Car damages 1064.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L09",
+      "when": "el daño es Flaking en Front-door",
+      "then": "proponer un precio cercano a 3800 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1062.png",
+        "Car damages 1065.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L10",
+      "when": "la foto puede mostrar Missing part",
+      "then": "revisar de forma explícita si hay Missing part antes de descartarlo",
+      "evidence": [
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L11",
+      "when": "dudas si hay Cracked",
+      "then": "reportar Cracked solo si es claramente visible",
+      "evidence": [
+        "Car damages 1064.png",
+        "Car damages 1065.png",
+        "Car damages 1067.jpg",
+        "Car damages 107.png",
+        "Car damages 1070.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L12",
+      "when": "dudas si hay Missing part",
+      "then": "reportar Missing part solo si es claramente visible",
+      "evidence": [
+        "Car damages 1064.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L13",
+      "when": "dudas si hay Scratch",
+      "then": "reportar Scratch solo si es claramente visible",
+      "evidence": [
+        "Car damages 1064.png",
+        "Car damages 1070.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L14",
+      "when": "el daño es Dent en Hood",
+      "then": "proponer un precio cercano a 3500 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1064.png",
+        "Car damages 1067.jpg",
+        "Car damages 107.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L15",
+      "when": "el daño es Dent en Trunk",
+      "then": "proponer un precio cercano a 3000 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1064.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L16",
+      "when": "el daño es Cracked en Grille",
+      "then": "proponer un precio cercano a 2500 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1064.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L17",
+      "when": "el daño es Dent en Rocker-panel",
+      "then": "proponer un precio cercano a 2800 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1064.png",
+        "Car damages 1070.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L18",
+      "when": "el daño es Dent en Quarter-panel",
+      "then": "proponer un precio cercano a 3800 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1064.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L19",
+      "when": "el daño es Cracked en Front-bumper",
+      "then": "proponer un precio cercano a 3200 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1065.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L20",
+      "when": "el daño es Scratch en Hood",
+      "then": "proponer un precio cercano a 2500 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1065.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L21",
+      "when": "la foto puede mostrar Flaking",
+      "then": "revisar de forma explícita si hay Flaking antes de descartarlo",
+      "evidence": [
+        "Car damages 1067.jpg"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L22",
+      "when": "el daño es Cracked en Windshield",
+      "then": "proponer un precio cercano a 6500 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1067.jpg"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L23",
+      "when": "el daño es Paint chip en Front-door",
+      "then": "proponer un precio cercano a 800 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1067.jpg"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L24",
+      "when": "dudas si hay Dent",
+      "then": "reportar Dent solo si es claramente visible",
+      "evidence": [
+        "Car damages 107.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    }
+  ]
+}

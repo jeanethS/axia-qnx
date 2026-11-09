@@ -1,0 +1,104 @@
+{
+  "lessons": [
+    {
+      "id": "L1",
+      "when": "When the damage consists of scratches on any visible car part.",
+      "then": "The inspector must ensure the proposed repair price aligns with the standardized price table, avoiding underpriced estimates.",
+      "evidence": [
+        "Car damages 101.png",
+        "Car damages 106.png",
+        "Car damages 1063.png",
+        "Car damages 1065.png",
+        "Car damages 107.png",
+        "Car damages 1072.png",
+        "Car damages 1075.png",
+        "Car damages 1077.png",
+        "Car damages 1081.png",
+        "Car damages 1083.png",
+        "Car damages 1086.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L2",
+      "when": "When dents are visible on any car body part in the photo.",
+      "then": "The inspector must propose prices according to the standardized price table and avoid overestimations.",
+      "evidence": [
+        "Car damages 1061.png",
+        "Car damages 1062.png",
+        "Car damages 1065.png",
+        "Car damages 1070.png",
+        "Car damages 1080.png",
+        "Car damages 1081.png",
+        "Car damages 1085.png",
+        "Car damages 1086.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L3",
+      "when": "When there are broken parts visible on the vehicle in the photo.",
+      "then": "The inspector must carefully detect all broken parts and not miss any, ensuring full documentation of damages.",
+      "evidence": [
+        "Car damages 106.png",
+        "Car damages 1061.png",
+        "Car damages 1064.png",
+        "Car damages 1067.jpg",
+        "Car damages 1070.png",
+        "Car damages 1072.png",
+        "Car damages 1073.png",
+        "Car damages 1075.png",
+        "Car damages 108.png",
+        "Car damages 1080.png",
+        "Car damages 1081.png",
+        "Car damages 1083.png",
+        "Car damages 1086.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L4",
+      "when": "When there are corrosion or flaking damages visible on car surfaces.",
+      "then": "The inspector must detect all corrosion and flaking damages present and not overlook them.",
+      "evidence": [
+        "Car damages 1062.png",
+        "Car damages 1064.png",
+        "Car damages 1075.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L5",
+      "when": "When paint chips are visible on any car part.",
+      "then": "The inspector should detect all paint chip damages and price them according to the standardized price table without overestimation.",
+      "evidence": [
+        "Car damages 1061.png",
+        "Car damages 1072.png",
+        "Car damages 1073.png",
+        "Car damages 1075.png",
+        "Car damages 1083.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L6",
+      "when": "When parts are missing on the vehicle visible in the photo.",
+      "then": "The inspector must detect all missing parts and avoid marking missing parts that are actually present.",
+      "evidence": [
+        "Car damages 1063.png",
+        "Car damages 1070.png",
+        "Car damages 1072.png",
+        "Car damages 1080.png",
+        "Car damages 1083.png",
+        "Car damages 1086.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    }
+  ]
+}

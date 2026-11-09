@@ -1,0 +1,95 @@
+{
+  "lessons": [
+    {
+      "id": "L01",
+      "when": "la foto puede mostrar Broken part",
+      "then": "revisar de forma explícita si hay Broken part antes de descartarlo",
+      "evidence": [
+        "Car damages 106.png",
+        "Car damages 1061.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L02",
+      "when": "la foto puede mostrar Paint chip",
+      "then": "revisar de forma explícita si hay Paint chip antes de descartarlo",
+      "evidence": [
+        "Car damages 106.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L03",
+      "when": "dudas si hay Missing part",
+      "then": "reportar Missing part solo si es claramente visible",
+      "evidence": [
+        "Car damages 1061.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L04",
+      "when": "el daño es Scratch en Quarter-panel",
+      "then": "proponer un precio cercano a 2400 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1061.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L05",
+      "when": "la foto puede mostrar Corrosion",
+      "then": "revisar de forma explícita si hay Corrosion antes de descartarlo",
+      "evidence": [
+        "Car damages 1062.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L06",
+      "when": "la foto puede mostrar Dent",
+      "then": "revisar de forma explícita si hay Dent antes de descartarlo",
+      "evidence": [
+        "Car damages 1062.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L07",
+      "when": "la foto puede mostrar Missing part",
+      "then": "revisar de forma explícita si hay Missing part antes de descartarlo",
+      "evidence": [
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "detect"
+    },
+    {
+      "id": "L08",
+      "when": "el daño es Dent en Front-door",
+      "then": "proponer un precio cercano a 3000 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    },
+    {
+      "id": "L09",
+      "when": "el daño es Scratch en Back-door",
+      "then": "proponer un precio cercano a 2200 MXN, el costo de la tabla",
+      "evidence": [
+        "Car damages 1063.png"
+      ],
+      "round": 1,
+      "kind": "price"
+    }
+  ]
+}
