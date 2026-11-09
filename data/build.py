@@ -38,6 +38,8 @@ def load_labels(root):
         unknown = set(found) - set(DAMAGES)
         if unknown:
             raise ValueError(f"{ann}: clases fuera de la taxonomía {sorted(unknown)}")
+        if name in labels:  # image_id es el nombre: dos carpetas con el mismo se pisarían en silencio
+            raise ValueError(f"{ann}: nombre de imagen repetido, ya está en {labels[name]['image']}")
         labels[name] = {"image": str(ann.parent.parent / "img" / name), "labels": found}
     return labels
 
