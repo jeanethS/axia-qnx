@@ -1,6 +1,6 @@
 import pytest
 
-from inspector.ui import depth_flags, inspect_upload, run_log_path, valid_version, validate_media
+from inspector.ui import ChatStore, depth_flags, inspect_upload, run_log_path, valid_version, validate_media
 
 
 def test_rejects_invalid_media_before_inference():
@@ -59,3 +59,24 @@ def test_http_upload_rejects_invalid_media():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_chat_requires_session_result():
+    store = ChatStore()
+    with pytest.raises(ValueError, match="inspección"):
+        store.ask("missing", "¿Qué daño tiene?", lambda result, question: "respuesta")
+
+
+def test_chat_uses_only_own_inspection():
+    store = ChatStore()
+    first = store.create({"findings": [{"part": "Hood"}]})
+    second = store.create({"findings": [{"part": "Door"}]})
+    answer = store.ask(first, "¿Qué pieza?", lambda result, question: result["findings"][0]["part"])
+    assert answer == "Hood" and first != second
+
+
+def test_chat_rejects_oversized_question():
+    store = ChatStore()
+    token = store.create({"findings": []})
+    with pytest.raises(ValueError, match="larga"):
+        store.ask(token, "x" * 1001, lambda result, question: "respuesta")
