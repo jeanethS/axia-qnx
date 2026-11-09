@@ -49,3 +49,13 @@ Se corrió después de ver los resultados de 20, para bajar el ruido de v1 contr
 - Fallos que cuentan como predicción vacía y siguen en el denominador: `oai-llm` v2, `Car damages 1066.png` seed 2 (ValidationError); `oai-cal` v1 en dev, `Car damages 1062.png` seed 2 (ValidationError).
 - Intervenciones humanas: ninguna dentro de las corridas. Las corridas de 60 se reiniciaron una vez desde cero al cambiar a la key del hackathon; los archivos parciales se borraron sin mirar sus resultados, y la key inválida no produjo predicciones.
 - gpt-5.4-mini (#47) es exploratorio y no está en main.
+
+## Exploración: autos sin daño
+
+Preregistrada antes de bajar las fotos (`artifacts/limpios/`). 20 autos sin daño, gpt-4.1-mini, 1 seed. Porcentaje de fotos donde el inspector inventa al menos un daño:
+
+| Control sin ver la foto | v1 | v2-template | v2-LLM | v2-calibrado |
+|---|---|---|---|---|
+| 100 % | 55 % | 40 % | 55 % | 35 % |
+
+El daño inventado casi siempre es Scratch. El control falla en todas: por eso su 65 % de success en el set principal no significa que vea. v1 inventa rayones en la mitad de los autos limpios. Las diferencias entre versiones son de 3 a 4 fotos con 1 seed, dentro del ruido.
