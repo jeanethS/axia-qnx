@@ -1,0 +1,1 @@
+{"run_id":"2026-11-09T15:10-v2-s2","task_id":"dmg_0412","split":"test","version":"v2","ablation":null,"seed":2,"macro_f1":0.67,"success":true,"price_mae_mxn":null,"tokens":2100,"cost_usd":0.004,"duration_s":3.1,"human_intervention":null}
