@@ -2,6 +2,15 @@
 
 Estado: propuesta del 9 de noviembre de 2026. Lo que ya corre y lo que falta está marcado abajo.
 
+## Dos usuarios
+
+El producto tiene dos usuarios y este documento cubre al primero.
+
+- El dueño del auto, una persona sin conocimientos de mecánica: estima antes de ir a la inspección.
+- El mecánico o inspector de Kavak: confirma y corrige en la inspección. Ver `journey-mecanico.md`.
+
+El dueño pone las fotos y la expectativa; el mecánico pone la verdad. Lo que el inspector aprende sale de comparar las dos.
+
 ## Quién es y qué quiere
 
 Una persona que quiere vender su auto a Kavak, o pedir un préstamo con el auto como garantía. No sabe de mecánica. Quiere saber cuánto le van a dar antes de invertir una tarde en la inspección.
