@@ -64,6 +64,54 @@ def template_writer(errors, standard, round_):
     return lessons
 
 
+MAX_PRICE_LESSONS = 3
+
+
+def calibrated_writer(errors, standard, round_):
+    """Lecciones sin modelo, calibradas con los conteos de dev.
+
+    Por clase queda una sola dirección: si se omitió más de lo que se inventó, la regla pide reportarla; si se
+    inventó más, pide evidencia clara; con empate no hay regla. Si en total faltan muchos más daños de los que
+    sobran, la primera lección pide recorrer las 8 clases. Las lecciones de precio se limitan a las
+    MAX_PRICE_LESSONS combinaciones con más evidencia, para no llenar el prompt.
+    """
+    missed, invented, price = defaultdict(set), defaultdict(set), defaultdict(list)
+    for e in errors:
+        if e["kind"] == "price":
+            price[(e["part"], e["damage"])].append(e)
+        elif e["type"] == "missed":
+            missed[e["damage"]].add(e["image_id"])
+        else:
+            invented[e["damage"]].add(e["image_id"])
+    lessons = []
+
+    def add(kind, when, then, ids):
+        lessons.append({"id": "", "when": when, "then": then, "evidence": sorted(ids), "round": round_, "kind": kind})
+
+    total_missed = sum(len(v) for v in missed.values())
+    total_invented = sum(len(v) for v in invented.values())
+    if total_missed >= 3 and total_missed > 1.5 * total_invented:
+        add("detect", "terminas de revisar la foto",
+            f"recorrer las 8 clases de daño una por una antes de responder: una foto suele tener varios tipos a la vez "
+            f"y en dev faltaron {total_missed} daños contra {total_invented} de sobra",
+            set().union(*missed.values()))
+    classes = sorted(set(missed) | set(invented), key=lambda c: (-abs(len(missed[c]) - len(invented[c])), c))
+    for c in classes:
+        m, i = len(missed[c]), len(invented[c])
+        if m > i:
+            add("detect", f"hay cualquier indicio de {c}, aunque sea pequeño o parcial",
+                f"reportar {c} con la confianza que tengas: en dev se omitió en {m} fotos y sobró en {i}", missed[c])
+        elif i > m:
+            add("detect", f"dudas si hay {c}",
+                f"reportar {c} solo si se ve con claridad: en dev sobró en {i} fotos y faltó en {m}", invented[c])
+    top = sorted(price.items(), key=lambda kv: (-len({e["image_id"] for e in kv[1]}), kv[0]))[:MAX_PRICE_LESSONS]
+    for (part, damage), items in top:
+        add("price", f"el daño es {damage} en {part}",
+            f"proponer un precio cercano a {items[0]['table']} MXN, el costo de la tabla",
+            {e["image_id"] for e in items})
+    return lessons
+
+
 class LessonBatch(BaseModel):
     lessons: list[Lesson]
 

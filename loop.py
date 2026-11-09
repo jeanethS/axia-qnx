@@ -23,7 +23,8 @@ from data.prices import dev_view, load_prices, test_rows  # noqa: E402
 from eval import score  # noqa: E402
 from inspector.pricing import apply_prices  # noqa: E402
 from inspector.run import build_prompt  # noqa: E402
-from learn.audit import audit, llm_writer, load_standard, save_standard, template_writer  # noqa: E402
+from learn.audit import (audit, calibrated_writer, llm_writer, load_standard, save_standard,  # noqa: E402
+                         template_writer)
 
 
 @dataclass
@@ -130,7 +131,9 @@ def real_client_factory(model, max_tokens, image_paths):
 
 
 def pick_writer(name, model, max_tokens):
-    return llm_writer(model, max_tokens) if name == "llm" else template_writer
+    if name == "llm":
+        return llm_writer(model, max_tokens)
+    return calibrated_writer if name == "calibrated" else template_writer
 
 
 def main():
@@ -146,7 +149,7 @@ def main():
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--model", default=os.environ.get("INSPECTOR_MODEL", MODEL))
     parser.add_argument("--tag", default=time.strftime("%H%M"))
-    parser.add_argument("--writer", choices=["template", "llm"], default="template",
+    parser.add_argument("--writer", choices=["template", "calibrated", "llm"], default="template",
                         help="quién escribe las lecciones del auditor")
     args = parser.parse_args()
 
