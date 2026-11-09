@@ -13,3 +13,5 @@ node_modules/
 dist/
 .uak-shots/
 data/raw/
+finetune/data/
+hitl/
