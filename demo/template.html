@@ -144,13 +144,13 @@ window.SUMMARY = null;
       <div class="bar-value num"><b>${f2(m.mean)}</b> <span class="range">${f2(m.min)}–${f2(m.max)}</span></div>
     </div>`;
   }).join("");
-  const gain = V.length > 1 && first.tag === last.tag && first.comparable && last.comparable ? last.macro_f1.mean - first.macro_f1.mean : null;
+  const gain = V.length > 1 && new Set(V.map((v) => v.tag)).size === 1 && first.comparable && last.comparable && first.macro_f1_kind === last.macro_f1_kind ? last.macro_f1.mean - first.macro_f1.mean : null;
   html += `<section><h2>Detección de daños · macro-F1 ${last.macro_f1_kind === "lote" ? "del lote" : "promedio por imagen"}</h2>
     <div class="card hero">
       <div>
         <div class="big num">${f2(last.macro_f1.mean)}<small>${esc(last.label || last.version)}</small></div>
         ${gain == null ? "" : `<div class="delta num"><span class="${gain >= 0 ? "up" : "down"}">${signed(gain)}</span> frente a ${esc(first.label || first.version)} (${f2(first.macro_f1.mean)})</div>`}
-        ${B ? `<div class="delta num"><span class="${last.macro_f1.mean >= B.macro_f1.mean ? "up" : "down"}">${signed(last.macro_f1.mean - B.macro_f1.mean)}</span> frente a la base constante (${f2(B.macro_f1.mean)})</div>` : ""}
+        ${B && last.comparable && B.macro_f1_kind === last.macro_f1_kind ? `<div class="delta num"><span class="${last.macro_f1.mean >= B.macro_f1.mean ? "up" : "down"}">${signed(last.macro_f1.mean - B.macro_f1.mean)}</span> frente a la base constante (${f2(B.macro_f1.mean)})</div>` : ""}
       </div>
       <div class="bars">${bars}</div>
     </div></section>`;

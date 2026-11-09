@@ -299,13 +299,14 @@ def test_v2_labels_identify_the_writer(tmp_path):
     assert {v["label"] for v in summary["versions"]} == {"v2-template · oai-tpl", "v2-LLM · oai-llm"}
 
 
-def test_hero_omits_delta_for_different_metrics(tmp_path):
+@pytest.mark.parametrize("second_tag", ["oai-tpl", "oai-llm"])
+def test_hero_omits_delta_for_different_metrics(tmp_path, second_tag):
     import subprocess
 
     rows = [line("shared", "v1", 0, 0.5),
             line("shared", "v2", 0, 1.0, expected=["Dent"], predicted=["Dent"])]
-    for row in rows:
-        row["run_id"] = f"oai-tpl-{row['version']}-test"
+    for row, tag in zip(rows, ("oai-tpl", second_tag)):
+        row["run_id"] = f"{tag}-{row['version']}-test"
     summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
     script = (ROOT / "demo" / "template.html").read_text().split('<script>')[-1].split('</script>')[0]
     js = 'const window = {SUMMARY: ' + json.dumps(summary) + '}; const app = {}; const document = {getElementById: () => app};\n' + script + '\nprocess.stdout.write(app.innerHTML);'

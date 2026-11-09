@@ -45,6 +45,9 @@ def _load_lines(runs_dir):
                 skipped.append(f"{path.name}:{n}")
                 print(f"aviso: línea omitida por JSON roto: {path.name}:{n}", file=sys.stderr)
                 continue
+            source_tag = _tag(row, path.stem)
+            if source_tag is not None:
+                row["_source_tag"] = source_tag
             lines.append(row)
     return lines, skipped
 
@@ -169,10 +172,17 @@ def _demo_case(full_test, versions):
     return best
 
 
-def _tag(row):
-    run = row.get("run_id", "")
+def _tag(row, run=None):
+    if run is None and "_source_tag" in row:
+        return row["_source_tag"]
+    run = row.get("run_id", "") if run is None else run
     match = re.match(r"^(.*)-" + re.escape(str(row.get("version", ""))) + r"(?:-abl-.*)?-(?:dev|test)$", run)
     return match.group(1) if match else None
+
+
+def _label(version, tag):
+    name = {"oai-tpl": "v2-template", "oai-llm": "v2-LLM"}.get(tag, version) if version == "v2" else version
+    return f"{name} · {tag}" if tag else name
 
 
 def build_summary(runs_dir, standard_path):
@@ -201,7 +211,7 @@ def build_summary(runs_dir, standard_path):
             rows = paired[version] or groups[version]
             if rows:
                 item = _version_stats(version, rows)
-                item.update(tag=tag, comparable=bool(paired[version]), label=(f"{version} · {tag}" if tag else version) + (" (sin pares)" if not paired[version] else ""))
+                item.update(tag=tag, comparable=bool(paired[version]), label=_label(version, tag) + (" (sin pares)" if not paired[version] else ""))
                 stats.append(item)
         ids = {task for task, seed in pairs}
         cohort_base = [r for r in test if r.get("version") == BASELINE and r["task_id"] in ids]
@@ -219,8 +229,8 @@ def build_summary(runs_dir, standard_path):
                 rows = [r for r in rows if (r["task_id"], r.get("seed")) in common]
             full_rows = [r for r in paired.get(version, []) if (r["task_id"], r.get("seed")) in common]
             value = mean(_seed_means(rows))
-            full = mean(_seed_means(full_rows)) if full_rows else None
-            label = f"{version} · {tag} sin {lesson}" if tag else f"{version} sin {lesson}"
+            full = mean(_seed_means(full_rows)) if full_rows and _has_labels(full_rows) == _has_labels(rows) else None
+            label = f"{_label(version, tag)} sin {lesson}" + (" (sin pares)" if not common else " (métricas distintas)" if full is None else "")
             ablations.append({"tag": tag, "version": version, "label": label, "lesson": lesson, "full": full, "ablated": value,
                               "delta": value - full if full is not None else None, "seeds": len({r.get("seed") for r in rows}),
                               "stats": dict(_version_stats(label, rows), label=label)})
