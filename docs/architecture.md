@@ -42,7 +42,17 @@ fotos --> inspector/run.py  --> {hallazgos: [(pieza, daño, confianza)], descuen
 | `versions/v1/`, `versions/v2/` | Prompt, checklist y reglas de cada versión | v1 a mano, v2 generado |
 | `demo/` | Lee `runs/` y muestra caso, lección, antes/después, ablación | Equipo |
 
-Python. OpenAI por SDK oficial, key en `.env`.
+Python. Key de OpenAI en `.env`.
+
+## Framework de agentes: Strands Agents
+
+Inspector, auditor y builder son agentes de [Strands Agents](https://strandsagents.com) (open source, Apache 2.0, de AWS), con el proveedor de OpenAI.
+
+- Instalación: `strands-agents[openai]`. Requiere Python 3.10 o más.
+- Modelo: `OpenAIModel(model_id=..., params={"max_tokens": ...})` desde `strands.models.openai`. `model_id` y `max_tokens` salen de `eval/config.py`, así que todas las versiones usan el mismo presupuesto.
+- Salida: `agent.structured_output(Modelo, prompt)` con los modelos Pydantic de `core/schemas.py`. Si el JSON no valida, Strands lanza `StructuredOutputException` y la imagen cuenta como fallo, no se reintenta.
+- Herramientas: funciones con `@tool`. El builder solo escribe con una herramienta que rechaza rutas fuera de `versions/v2/`.
+- Por confirmar: cómo pasarle imágenes al agente. La documentación menciona contenido multimedia pero no muestra código. Si no sale rápido, el inspector llama al SDK de OpenAI directo detrás de la misma interfaz y auditor y builder siguen en Strands.
 
 ## Contratos
 
