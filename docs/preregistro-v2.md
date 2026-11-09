@@ -23,3 +23,12 @@ Fecha: 2026-11-09. A diferencia de los anteriores, esta corrida se agregó despu
 ## Agregado: corridas de 60 imágenes de test
 
 Fecha: 2026-11-09. `oai-tpl60` y `oai-llm60` se corrieron después de ver las de 20, para medir con menos ruido la diferencia entre v1 y la base. Son exploración posterior: no reemplazan a la comparación principal de 20 imágenes y se muestran completas.
+
+## Agregado: falsas alarmas en autos sin daño (exploratoria)
+
+Fecha: 2026-11-09, 17:25, antes de bajar o ver las fotos. El dataset principal no trae autos sin daño, así que adivinar "todo dañado" sale barato: la base constante saca 65 % de success sin ver la foto. Esta prueba mide lo contrario: si el inspector inventa daños donde no hay.
+
+- Fotos: las primeras 20 de `F_Normal/` (frente de autos sin daño) de `DrBimmer/comprehensive-car-damage` en Hugging Face, en el orden en que las lista el repo. La tarjeta dice MIT pero no dice de dónde salen las fotos, así que no se suben al repo: solo nombres y sha256.
+- Versiones: v1 y los v2 de `oai-tpl`, `oai-llm` y `oai-cal`, regenerados desde `versions/estandar-<tag>.json`. Mismo modelo y config que la corrida principal (gpt-4.1-mini, `eval/config.py`), 1 seed.
+- Métrica: porcentaje de fotos donde reporta al menos un daño (falsa alarma). Un error del modelo cuenta como fallo. La base constante da 100 % por definición.
+- Se presenta completa, gane quien gane. No cambia `eval/`, etiquetas ni split, y no reemplaza la comparación principal.
