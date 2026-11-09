@@ -68,9 +68,16 @@ Orden de prioridad de la nota del equipo:
 
 Registrar en `docs/codex.md` cada momento en que Codex construyó o arregló algo: qué se le pidió, qué entregó, qué corregimos. Una línea por momento.
 
+## Después del loop de fotos
+
+Solo cuando el loop de fotos esté cerrado (v1, lección, v2, ablación):
+
+1. **Video**: `ffmpeg` saca 1 cuadro por segundo, se descartan los borrosos y cada cuadro pasa por el mismo inspector. Como el mismo daño aparece en varios cuadros, mide consistencia entre tomas sin etiquetas.
+2. **LiDAR**: cuando el estándar aprende que una abolladura dudosa necesita profundidad, v2 pide una toma con iPhone Pro (Scaniverse o Polycam). Es extra de demo, sin eval, porque no hay dataset LiDAR de daños etiquetado.
+
 ## Fuera de alcance
 
-- Hardware de captura, video, escaneo 3D, WiFi.
+- WiFi, CT, hardware propio de captura.
 - Modelo de crédito. El descuento total es la salida; cómo lo usa crédito se cuenta en el pitch.
 - Entrenar o ajustar un modelo de visión. Todo es prompt, estándar y reglas.
 

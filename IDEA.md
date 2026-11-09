@@ -27,6 +27,8 @@ Una imagen de dev donde v1 no ve un daño (por ejemplo, faro estrellado). El aud
 | 4 | Corre v2 | **Wow:** v2 encuentra el daño y le pone precio | `versions/v2/` | P0 |
 | 5 | Compara | v1 vs v2 en test, 3 corridas, macro-F1, consistencia, costo | `demo/` | P0 |
 | 6 | Apaga la lección | La falla regresa (ablación) | `eval/score.py --ablate L07` | P1 |
+| 7 | Sube un video de la vuelta a un auto | Reporte armado desde cuadros nítidos; mismo daño visto en varios cuadros, con su consistencia | `inspector/video.py` | P1 |
+| 8 | Escanea con iPhone Pro el auto que v2 marcó con "pedir profundidad" | La malla LiDAR muestra la abolladura | Scaniverse / Polycam, sin API | P2 |
 
 - Wow: el sistema escribió su propia regla y la siguiente versión ya no comete el error · segundos hasta el wow: 45. Plan B: corridas pregrabadas en `runs/`.
 
@@ -58,7 +60,7 @@ Una imagen de dev donde v1 no ve un daño (por ejemplo, faro estrellado). El aud
 | Demo | 25 | Pasos 2-6 en vivo, con ablación |
 
 ## 9. Scope
-Out: hardware, video, escaneo 3D, modelo de crédito, fine-tuning · Simulado: tabla de precios · UI language: español · Datos: solo públicos, nada de datos de Kavak en git.
+Out: hardware propio, WiFi, CT, modelo de crédito, fine-tuning · Video (paso 7) y LiDAR (paso 8) solo después de cerrar el loop de fotos; LiDAR sin eval · Simulado: tabla de precios · UI language: español · Datos: solo públicos, nada de datos de Kavak en git.
 
 ## 10. Citable facts
 | Fact | Source URL |
