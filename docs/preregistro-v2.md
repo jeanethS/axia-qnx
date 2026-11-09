@@ -41,3 +41,5 @@ Fecha: 2026-11-09, 17:37, antes de entrenar. Pregunta: cuánto da reentrenar el 
 - Evaluación: las mismas 20 fotos de test y 3 seeds de la comparación principal. Se comparan gpt-4.1-mini base y el fine-tuneado con ese mismo prompt corto, macro-F1 del lote con `eval.score.macro_f1`, más el control sin ver la foto.
 - v1 y v2 usan otro prompt (`InspectionResult` con piezas y precios), así que la comparación contra ellos es indirecta y se dice así.
 - Si el entrenamiento no termina antes del cierre, se reporta como no medido. Se presenta gane quien gane.
+
+Resultado del intento (17:40): la API respondió 403, "OpenAI is winding down the fine-tuning platform and your organization is no longer able to create new fine-tuning training jobs". No se entrenó nada: el fine-tuning queda no medido. `finetune/openai_ft.py` arma el dataset (solo dev) y lanza el job por si se reabre o para otro proveedor.
