@@ -16,6 +16,11 @@ from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from eval import score  # noqa: E402
 THRESHOLD = 0.6
 BASELINE = "baseline"  # version de runs/baseline-constante.jsonl
 PLACEHOLDER = "window.SUMMARY = null;\n"
@@ -56,23 +61,34 @@ def _spread(values):
     return {"mean": mean(values), "min": min(values), "max": max(values)} if values else None
 
 
-def _seed_means(rows):
+def _has_labels(rows):
+    return bool(rows) and all(r.get("expected") is not None and r.get("predicted") is not None for r in rows)
+
+
+def _by_seed(rows):
     per_seed = defaultdict(list)
     for r in rows:
-        per_seed[r.get("seed")].append(r["macro_f1"])
-    return [mean(v) for v in per_seed.values()]
+        per_seed[r.get("seed")].append(r)
+    return per_seed
+
+
+def _pairs(rows):
+    return [(set(r["predicted"]), set(r["expected"])) for r in rows]
+
+
+def _seed_means(rows):
+    """Macro-F1 del lote por semilla con eval.score.macro_f1; sin etiquetas en las líneas, el promedio del F1 por imagen."""
+    if _has_labels(rows):
+        return [score.macro_f1(_pairs(items))[0] for items in _by_seed(rows).values()]
+    return [mean(r["macro_f1"] for r in items) for items in _by_seed(rows).values()]
 
 
 def _recall_by_class(rows):
-    hit, total = defaultdict(int), defaultdict(int)
-    for r in rows:
-        if "expected" not in r or "predicted" not in r:
-            continue
-        predicted = set(r["predicted"])
-        for cls in r["expected"]:
-            total[cls] += 1
-            hit[cls] += cls in predicted
-    return {cls: hit[cls] / total[cls] for cls in sorted(total)} or None
+    if not _has_labels(rows):
+        return None
+    per_seed = [score.macro_f1(_pairs(items))[1] for items in _by_seed(rows).values()]
+    classes = sorted({c for per_class in per_seed for c, v in per_class.items() if v["support"]})
+    return {c: mean(p[c]["recall"] for p in per_seed if c in p and p[c]["support"]) for c in classes} or None
 
 
 def _consistency(rows):
@@ -83,11 +99,8 @@ def _consistency(rows):
     for items in by_image.values():
         if len(items) < 2:
             continue
-        if all("predicted" in r for r in items):
-            sets = [set(r["predicted"]) for r in items]
-            union = set().union(*sets)
-            changed = [c for c in union if not all(c in s for s in sets)]
-            flips.append(len(changed) / len(union) if union else 0.0)
+        if all(r.get("predicted") is not None for r in items):
+            flips.append(score.flip_rate([set(r["predicted"]) for r in items]))
         discounts = [r["discount_mxn"] for r in items if r.get("discount_mxn") is not None]
         if len(discounts) > 1:
             spreads.append(max(discounts) - min(discounts))
@@ -107,6 +120,7 @@ def _version_stats(version, rows):
         "images": len({r["task_id"] for r in rows}),
         "seeds": len({r.get("seed") for r in rows}),
         "macro_f1": _spread(_seed_means(rows)),
+        "macro_f1_kind": "lote" if _has_labels(rows) else "promedio por imagen",
         "success_rate": _spread([mean(v) for v in success.values()]),
         "recall_by_class": _recall_by_class(rows),
         "flip_rate": flip_rate,

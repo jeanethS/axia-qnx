@@ -255,3 +255,20 @@ def test_separates_v2_tags_and_pairs_ablations(tmp_path):
     assert versions[("oai-llm", "v2")]["macro_f1"]["mean"] == pytest.approx(0.4)
     assert {a["tag"] for a in summary["ablations"]} == {"oai-tpl", "oai-llm"}
     assert all(a["delta"] == pytest.approx(-0.1) for a in summary["ablations"])
+def test_uses_eval_batch_macro_f1_and_flip_rate_when_labels_present(tmp_path):
+    from eval import score
+
+    rows = []
+    preds = {0: ["Dent"], 1: ["Dent", "Scratch"], 2: ["Dent"]}
+    for seed, pred in preds.items():
+        rows += [line("img_a", "v1", seed, 0.0, expected=["Dent", "Scratch"], predicted=pred),
+                 line("img_b", "v1", seed, 0.0, expected=["Cracked"], predicted=[])]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    v1 = by_version(summary, "v1")
+    expected = [score.macro_f1([(set(p), {"Dent", "Scratch"}), (set(), {"Cracked"})])[0] for p in preds.values()]
+    assert v1["macro_f1"]["mean"] == pytest.approx(sum(expected) / 3)
+    assert v1["macro_f1_kind"] == "lote"
+    # img_a: Scratch cambia entre corridas (1 de 8 clases); img_b: nada cambia
+    assert v1["flip_rate"] == pytest.approx((1 / 8 + 0) / 2)
+    assert v1["recall_by_class"]["Cracked"] == pytest.approx(0.0)
