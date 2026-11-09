@@ -1,6 +1,6 @@
 # 0001. Escaneo con fotos y eval con quejas públicas
 
-Estado: propuesta
+Estado: reemplazada por 0002
 
 ## Contexto
 

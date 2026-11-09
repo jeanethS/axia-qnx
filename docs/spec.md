@@ -1,99 +1,91 @@
-# Spec: Escaneo de auto para KAVAKPRÉSTAMO
+# Spec: Inspector de autos por fotos que aprende
 
-Estado: propuesta, 9 nov 2026.
-
-## Producto objetivo
-
-KAVAKPRÉSTAMO (kavak.com/mx/obten-un-credito): préstamo con tu propio auto como garantía, sin venderlo. Según la página: "hasta el 65% del valor de tu auto", hasta $600,000, tasa desde 21.99%, plazo hasta 60 meses. Requisitos del auto: modelo 2012 o posterior, menos de 160,000 km, libre de adeudos. El flujo hoy es: datos del auto, pre-oferta, solicitud. La página no dice cómo se ajusta el % por estado mecánico.
-
-Ahí entramos: hoy el tope es 65% parejo. Nosotros proponemos que el % salga del riesgo mecánico de *ese* auto, que es la garantía.
+Estado: propuesta, 9 nov 2026. Reemplaza la versión de predicción por ficha (ver `docs/adr/0002-inspeccion-por-fotos.md`).
 
 ## Problema
 
-Kavak vende autos usados que fallan a las pocas semanas de la compra. Internamente les dicen "autos cangrejo": se venden, se devuelven y vuelven a salir a la venta. Las quejas públicas (Profeco, Reclame Aqui, reclamos.cl, X) repiten lo mismo: luz de aceite, suspensión, frenos, motor que se apaga, transmisión. Después vienen reparaciones de 30 a 60 días mientras el cliente sigue pagando el crédito. Entre 60 y 65% de las ventas de Kavak van financiadas, así que una falla temprana también le pega a la cartera.
-
-Una inspección genérica revisa lo mismo en todos los autos. Pero cada modelo y año falla en sitios distintos: una CVT de cierta generación, el airbag de otra. Para un préstamo con garantía esto importa doble: si el auto falla, el cliente gasta en taller en vez de pagar la mensualidad, y la garantía vale menos si hay que recuperarla. Si Kavak supiera qué tan probable es que ese auto falle y en qué, prestaría distinto sobre él.
+Para comprar un auto, dar crédito o aceptar un trade-in, Kavak necesita saber en qué estado está. Hoy un mecánico toma fotos, llena un checklist y deja evidencia. El resultado depende de quién inspecciona y de qué día es: el estándar de calidad no es consistente. Las quejas públicas (autos con fallas a las pocas semanas, los "autos cangrejo") muestran lo que pasa cuando la inspección deja pasar cosas.
 
 ## Qué construimos
 
-El cliente escanea su auto en el paso de pre-oferta y el sistema regresa qué porcentaje de su valor se le puede prestar (loan-to-value, LTV), con 65% como tope.
+Un inspector por fotos que detecta daños, les pone precio y aprende de lo que se le pasa.
 
-1. **Escaneo**: fotos con el celular (frente, placa o VIN, tablero con odómetro, motor). Un modelo de visión saca marca, modelo, año, km y daños visibles. Si el auto es anterior a 2012 o pasa de 160,000 km, se rechaza ahí mismo.
-2. **Riesgo**: un agente predice los 5 componentes con más probabilidad de fallar y arma un checklist de inspección dirigida.
-3. **Préstamo**: una política fija convierte ese riesgo en LTV. Monto = LTV x valor del auto, con tope de $600,000. Ejemplo: "te prestamos hasta 58% del valor, $87,000". El valor del auto lo da el avalúo de Kavak; no lo calculamos.
+```
+inspector de Kavak toma fotos
+  -> agente inspector: lista de (pieza, daño)
+  -> precio por renglón: tabla precios.csv, o propuesta del agente si la combinación no existe
+  -> descuento total en MXN
+  -> auditor compara contra etiquetas (solo dev): qué se le pasó, qué inventó, qué precio erró
+  -> lección guardada en estandar.json
+  -> builder genera el sucesor (v2) a partir del estándar
+  -> v2 corre en test; ablación: quitar una lección y ver que la falla regresa
+```
 
-El sistema aprende de sus propias corridas y, con lo aprendido, genera un sistema nuevo. Lo que mejora es el paso 2; el paso 3 es una fórmula fija para que nadie la pueda acomodar.
+Orden de prioridad de la nota del equipo:
 
-Cómo se ve cada entregable del brief:
+1. Que identifique el estado del auto de forma consistente. Es el núcleo.
+2. Que ese estado sirva para decidir crédito o descuento. Lo cubre el precio.
+3. Mejor hardware de captura. Fuera de alcance hoy.
 
-1. **Sistema funcionando**: escaneo de un auto real en vivo, agente v1 que regresa top 5 componentes en riesgo, checklist y LTV.
-2. **Evidencia de aprendizaje**: tras cada ronda sobre tareas dev, un reflector compara predicción contra realidad y escribe lecciones en un playbook. Mostramos la curva de recall en test por ronda, con varias corridas, contra v1 sin memoria.
-3. **Sistema nuevo**: un builder lee el playbook y la tabla de errores y genera v2: un scorer determinista más un generador de checklist por modelo, sin LLM en el camino caliente. Lo comparamos con v1 en las mismas tareas test y con el mismo presupuesto.
+## Los tres entregables
+
+1. **Sistema funcionando**: alguien de Kavak (o nosotros) sube fotos de un auto y el inspector regresa daños, precio por renglón y descuento total.
+2. **Evidencia de aprendizaje**: el auditor convierte cada error en dev en una lección. Mostramos v1 contra v2 en test, varias corridas, y una ablación por lección.
+3. **Sistema nuevo**: el builder escribe el prompt, checklist por zona y reglas de precio de v2 a partir de `estandar.json`. v2 es un archivo generado y versionado, no una edición a mano.
 
 ## Datos
 
-- **Verdad de referencia**: quejas de NHTSA por vehículo (`api.nhtsa.gov/complaints/complaintsByVehicle`). Son públicas, traen el componente que falló y cubren muchos modelos que se venden en México (Versa, Sentra, Jetta, Aveo, Mazda 3, CR-V, etc.). Por auto calculamos la distribución de quejas por componente.
-- **Taxonomía cerrada**: los componentes top-level de NHTSA (ENGINE, POWER TRAIN, BRAKES, SUSPENSION, ELECTRICAL SYSTEM, AIR BAGS, STEERING, ...). El agente solo elige de esa lista.
-- **Contexto de negocio**: las quejas de clientes de Kavak (Gemini, Grok, El CEO, Profeco) sirven para el pitch y para priorizar componentes. No entran al eval.
+- **Imágenes con daño etiquetado**: dataset público "Car parts and car damages" de Humans in the Loop, licencia CC0. 814 imágenes de daño con polígonos en 8 clases: Dent, Cracked, Scratch, Flaking, Broken part, Paint chip, Missing part, Corrosion. Las imágenes de daño no traen la pieza. Espejo en Kaggle: `humansintheloop/car-parts-and-car-damages` (bajar con la CLI de Kaggle).
+- **Piezas**: la lista cerrada de 21 piezas del mismo dataset (Windshield, Headlight, Front-bumper, Hood, Mirror, ...). El agente nombra la pieza de esa lista. La pieza no se califica contra etiquetas porque no las hay; sí entra a la medición de consistencia.
+- **Tabla de precios** `data/precios.csv`: `pieza, daño, costo_mxn, fuente`. La armamos hoy con costos aproximados de reparación en México, unas 60 filas. Es sintética: mide si el agente estima consistente con la tabla, no precisión comercial. Lo decimos así en el pitch y no afirmamos ahorros reales.
 
-Por qué no datos de Kavak: no los tenemos hoy. Por qué no escaneo físico: ver `docs/adr/0001-datos-publicos-no-sensores.md`.
+## Split
 
-## Tarea y métrica
+- Imágenes: 60% dev, 40% test, por hash del nombre de archivo, fijado en `data/split.json` antes de la primera corrida.
+- Precios: 70% de las filas de la tabla son dev (el agente las ve como tabla), 30% son test (escondidas; el agente tiene que proponer precio sin verlas).
+- El auditor y el builder solo reciben dev.
 
-- Tarea: `(marca, modelo, año, km)` y el agente regresa 5 componentes ordenados.
-- Métrica principal: **recall@5 ponderado**, la suma de la fracción de quejas que caen en los 5 componentes predichos. Va de 0 a 1.
-- Secundarias: costo en tokens/USD por tarea y duración.
-- Derivada: **error de LTV**, diferencia absoluta entre el LTV que sale de la predicción y el LTV que sale de la distribución real de quejas, con la misma política.
-- `success` en el log es `recall@5 >= 0.6` (umbral fijo, decidido antes de correr).
+## Métricas
 
-### Política de LTV
+| Qué | Métrica | Dónde |
+|---|---|---|
+| Detectar | Macro-F1 multietiqueta por imagen sobre las 8 clases de daño (presencia sacada de los polígonos); recall por clase aparte, porque lo caro es lo que se pasa | test |
+| Valuar | Error absoluto medio en MXN sobre filas de precio escondidas | test |
+| Consistencia | Misma imagen corrida 3 veces: fracción de etiquetas cuya presencia cambia entre corridas, y dispersión del descuento total. Se reporta junto al macro-F1: equivocarse siempre igual también es consistente | test |
+| Costo | Tokens y USD por imagen | todas |
 
-`riesgo = suma(prob_componente * severidad_componente)` sobre el top 5, con severidad de una tabla fija (ENGINE y POWER TRAIN altas, AIR BAGS y BRAKES medias, ELECTRICAL SYSTEM baja, etc.). `LTV = clamp(LTV_BASE - K * riesgo, LTV_MIN, LTV_MAX)`. Tabla y constantes viven en `eval/config.py`. `LTV_MAX = 65%` sale de la página de Kavak. `LTV_MIN` y `K` son placeholder (por ejemplo 35% y 40 puntos) hasta hablar con el equipo de Kavak.
-
-El escaneo no entra al eval: las tareas eval ya traen marca, modelo, año y km. Lo que se mide es el razonamiento de riesgo, que es lo que aprende.
+`success` en el log: F1 de la imagen >= 0.6.
 
 ## Reglas de evaluación
 
-- Split dev/test por hash de `(marca, modelo, año)`, fijado en un archivo versionado antes de la primera corrida. El reflector y el builder solo ven dev.
-- Mismo modelo de lenguaje y mismo tope de tokens por tarea para v1, v1+playbook y v2. El playbook tiene tope de tamaño (2k tokens) para que la memoria no compre ventaja con contexto ilimitado.
-- Al menos 3 corridas por versión con semillas distintas. Reportamos media y rango, no la mejor.
-- El evaluador (`eval/`) y sus tests quedan fuera de lo que los agentes pueden escribir. Ver arquitectura.
-- Cada tarea corrida va a `runs/` como JSONL.
+- Mismo modelo, misma resolución de imagen y mismo tope de tokens por imagen para v1 y v2. `estandar.json` tiene tope de 2k tokens.
+- 3 corridas por versión; se reporta media y rango.
+- El evaluador (`eval/`) y sus tests no los puede escribir ningún agente.
+- Cada imagen evaluada va a `runs/` como JSONL.
+- Ablación: v2 completa contra v2 con una lección cambiada por texto neutro del mismo largo (así no se confunde con tener menos contexto), mismo lote test, mismas corridas.
 
-## Ciclo de RSI que se muestra en vivo
+## Uso de Codex (criterio de la rúbrica)
 
-1. Reset: playbook vacío.
-2. v1 corre en test. Línea base.
-3. Rondas en dev: predecir, evaluar, reflexionar, actualizar playbook. Tras cada ronda, checkpoint en test (solo medir, nunca aprender de ahí).
-4. El builder genera v2 desde el playbook final.
-5. v2 corre en test con el mismo presupuesto. Comparamos.
+Registrar en `docs/codex.md` cada momento en que Codex construyó o arregló algo: qué se le pidió, qué entregó, qué corregimos. Una línea por momento.
 
 ## Fuera de alcance
 
-- Escaneo 3D, WiFi CSI y LiDAR. El escaneo es con fotos de celular. Jetson solo si sobra tiempo, para correr el paso de visión local.
-- Modelo financiero real (tasa, plazo, historial del cliente). El LTV sale solo del riesgo mecánico.
-- UI de producto. La demo es una página que lee `runs/`.
+- Hardware de captura, video, escaneo 3D, WiFi.
+- Modelo de crédito. El descuento total es la salida; cómo lo usa crédito se cuenta en el pitch.
+- Entrenar o ajustar un modelo de visión. Todo es prompt, estándar y reglas.
 
 ## Anti-metas
 
-Cosas que hacen fallar el proyecto aunque el código funcione:
+- Mejora que solo aparece en dev o en una corrida.
+- Lecciones que mencionan imágenes de test.
+- v2 que gana por usar más tokens o mejor resolución.
+- Precio "aprendido" que en realidad es la fila de test copiada.
 
-- Mejora que solo aparece en dev o en una sola corrida.
-- v2 que gana porque usó más tokens o más llamadas.
-- Lecciones del playbook que mencionan vehículos del split test.
-
-## Riesgos y qué recortar
+## Riesgos
 
 | Riesgo | Plan B |
 |---|---|
-| La API de NHTSA es lenta o limita | Bajar una vez a `data/raw/` al arrancar; si falla, usar el flat file de quejas |
-| Pocas quejas por vehículo, la métrica hace ruido | Filtrar autos con al menos 30 quejas |
-| El builder genera código que no corre | v2 queda como v1 + playbook congelado, y el builder solo genera el checklist |
-| La visión lee mal placa u odómetro | En la demo se corrige a mano el campo; el eval no depende de esto |
-| Vamos tarde | Recortar en este orden: checklist bonito, página de demo (usar tabla en terminal), número de rondas. El escaneo en vivo es lo último que se corta |
-
-## Preguntas abiertas para el equipo
-
-- Lista final de ~60 vehículos (priorizar los más vendidos por Kavak MX).
-- Qué modelo de OpenAI y cuántos créditos tenemos.
-- Piso de LTV y cuánto castigar por riesgo. Preguntar en el evento al equipo de Kavak.
+| Kaggle no deja bajar | Formulario de Humans in the Loop, o copia en Hugging Face (dice MIT, revisar) |
+| El modelo de visión ya detecta casi todo en v1 y no hay curva | Enfocar el aprendizaje en clases que confunde (Flaking vs Paint chip, Dent vs Scratch) y en precio |
+| Costo de API con 3 corridas x 2 versiones | Muestra fija de 60 imágenes test, mismas para todos |
+| Tabla de precios inventada | Fuente por fila; cuando un mentor de Kavak dé números, se cambian y se re-corre |
