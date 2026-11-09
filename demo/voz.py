@@ -133,6 +133,19 @@ def elevenlabs_mp3(text, key, voice_id=None):
                  {"text": text, "model_id": "eleven_multilingual_v2"})
 
 
+def speak(text, out, play=False):
+    """mp3 con ElevenLabs si hay ELEVENLABS_API_KEY; si no, la voz del sistema."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        print("aviso: sin ELEVENLABS_API_KEY, uso la voz del sistema y no escribo mp3", file=sys.stderr)
+        subprocess.run(["say", "-v", "Paulina", text], check=False)
+        return
+    Path(out).write_bytes(elevenlabs_mp3(text, key, os.environ.get("ELEVENLABS_VOICE_ID")))
+    print(f"audio: {out}", file=sys.stderr)
+    if play:
+        subprocess.run(["afplay", out], check=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--json", default=None, help="archivo con el InspectionResult; por defecto, stdin")
@@ -170,15 +183,7 @@ def main():
     else:
         text = dictamen_text(result)
     print(text)
-
-    if not key:
-        print("aviso: sin ELEVENLABS_API_KEY, uso la voz del sistema y no escribo mp3", file=sys.stderr)
-        subprocess.run(["say", "-v", "Paulina", text], check=False)
-        return
-    Path(args.out).write_bytes(elevenlabs_mp3(text, key, os.environ.get("ELEVENLABS_VOICE_ID")))
-    print(f"audio: {args.out}", file=sys.stderr)
-    if args.play:
-        subprocess.run(["afplay", args.out], check=False)
+    speak(text, args.out, args.play)
 
 
 if __name__ == "__main__":
