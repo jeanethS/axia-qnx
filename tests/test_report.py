@@ -195,3 +195,28 @@ def test_escapes_script_tag_in_payload(tmp_path):
     payload = html.split("window.SUMMARY = ", 1)[1].split(";\n", 1)[0]
     assert "<\\/script>" in payload and "</script>" not in payload
     assert json.loads(payload)["lessons"][0]["then"] == lesson["then"]
+
+
+def test_baseline_is_a_reference_row_not_a_version(tmp_path):
+    rows = [line("img_extra", "baseline", 0, 0.9, expected=["Dent"], predicted=["Dent"])]
+    for seed in range(2):
+        rows += [
+            line("img_a", "v1", seed, 0.0, expected=["Dent"], predicted=[]),
+            line("img_a", "v2", seed, 1.0, expected=["Dent"], predicted=["Dent"]),
+        ]
+    rows.append(line("img_a", "baseline", 0, 0.5, expected=["Dent"], predicted=["Dent", "Scratch"]))
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    assert [v["version"] for v in summary["versions"]] == ["v1", "v2"]
+    assert summary["test_images"] == 1
+    assert summary["demo_case"]["before"]["version"] == "v1"
+    # la base se mide en las mismas imágenes que corrieron las versiones
+    base = summary["baseline"]
+    assert base["images"] == 1
+    assert base["macro_f1"]["mean"] == pytest.approx(0.5)
+    assert base["recall_by_class"] == {"Dent": pytest.approx(1.0)}
+
+
+def test_no_baseline_run_leaves_baseline_empty(tmp_path):
+    summary = report.build_summary(write_runs(tmp_path, [line("img_a", "v1", 0, 0.5)]), tmp_path / "none.json")
+    assert summary["baseline"] is None
