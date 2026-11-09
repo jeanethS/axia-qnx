@@ -48,17 +48,18 @@ def build(root, out_dir):
     labels = load_labels(root)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    with open(out / "labels.jsonl", "w", encoding="utf-8") as fh:
-        for name in sorted(labels):
-            fh.write(json.dumps({"image_id": name, **labels[name]}, ensure_ascii=False) + "\n")
     split_path = out / "split.json"
     if split_path.exists():
         split = json.loads(split_path.read_text(encoding="utf-8"))
-        if set(split["dev"]) & set(split["test"]):
-            raise ValueError(f"{split_path} tiene imágenes en dev y test a la vez")
+        names = split["dev"] + split["test"]
+        if len(names) != len(set(names)) or set(names) != set(labels):
+            raise ValueError(f"{split_path} no contiene cada imagen etiquetada exactamente una vez")
     else:
         split = make_split(labels)
         split_path.write_text(json.dumps(split, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with open(out / "labels.jsonl", "w", encoding="utf-8") as fh:
+        for name in sorted(labels):
+            fh.write(json.dumps({"image_id": name, **labels[name]}, ensure_ascii=False) + "\n")
     return {"images": len(labels), "dev": len(split["dev"]), "test": len(split["test"])}
 
 
