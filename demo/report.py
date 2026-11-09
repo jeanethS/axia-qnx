@@ -184,7 +184,7 @@ def _tag(row, run=None):
 
 
 def _label(version, tag):
-    name = {"oai-tpl": "v2-template", "oai-llm": "v2-LLM"}.get(tag, version) if version == "v2" else version
+    name = {"oai-tpl": "v2-template", "oai-llm": "v2-LLM", "oai-cal": "v2-calibrado"}.get(tag, version) if version == "v2" else version
     return f"{name} · {tag}" if tag else name
 
 
