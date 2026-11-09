@@ -15,3 +15,4 @@ An owner is not a prerequisite for everyone: consumers work on published contrac
 | eval/ | HACK-004 |
 | versions/estandar.json | HACK-007 |
 | .uak/PROJECT.md | HACK-001 |
+| demo/summary.json | HACK-010 |

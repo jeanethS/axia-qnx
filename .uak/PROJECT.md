@@ -11,7 +11,7 @@
   - give v1 and v2 the same compute budget;
   - report several runs, not the best one;
   - the evaluator and its tests live outside what the agent can edit.
-- Log every run to `runs/` as JSONL (task id, split, version, success, cost, duration). The demo reads from there.
+- Log every run to `runs/` as JSONL (task id, split, version, success, cost, duration, human_intervention). The demo reads from there.
 - Four people work in parallel today: small commits on your task branch, push right away, pull before you start.
 - Commits in Spanish, with no signatures, `Co-Authored-By` lines or mentions of AI tools.
 - Keep secrets out of git. API keys go in `.env`, which is ignored.
@@ -57,7 +57,7 @@ you isolate the effect of the change? What would make the last version fail?
 | Topic | Confirmed rule | Source |
 |---|---|---|
 | Venue and hours | Capital Reforma, Paseo de la Reforma 250, Col. Juárez, CDMX · event 10:00–20:00 · teams of 2 to 4 | official guide |
-| AI use / prior code | AI agents allowed (Codex workshop at kickoff); everything built today. Anything brought in (e.g. this kit) is declared in the demo: what was brought vs built today | kickoff talk (KICKOFF.md) · official guide |
+| AI use / prior code | AI agents allowed (Codex workshop at kickoff); everything built today | kickoff talk (KICKOFF.md) · official guide |
 | Datasets | None provided: use public, synthetic or own data | official guide |
 | Mentors | OpenAI mentors and Kavak experts rotate stand-up style, no appointment, limited time: bring concrete questions (architecture, approach review, criteria) | official guide |
 | OpenAI's role | Provides API access and technical mentors, and sits on the judging panel | T&C §4 |

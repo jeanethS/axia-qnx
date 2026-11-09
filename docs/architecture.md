@@ -40,7 +40,7 @@ fotos --> inspector/run.py  --> {hallazgos: [(pieza, daño, confianza)], descuen
 | `learn/audit.py` | Auditor: con predicción y etiquetas dev, escribe lecciones (`cuando`, `entonces`, `evidencia`) | El LLM solo produce JSON; el código lo guarda |
 | `build/generate.py` | Builder: con `estandar.json` genera `versions/v2/` | El LLM solo produce archivos dentro de `versions/v2/` |
 | `versions/v1/`, `versions/v2/` | Prompt, checklist y reglas de cada versión | v1 a mano, v2 generado |
-| `demo/` | Lee `runs/` y muestra caso, lección, antes/después, ablación | Equipo |
+| `demo/` | `report.py` lee `runs/` y escribe `summary.json`; `report.html` muestra caso, lección, antes/después, ablación; `index.html` es la landing | Syd |
 
 Python. Key de OpenAI en `.env`.
 
@@ -78,14 +78,14 @@ Línea de `runs/`:
 ```json
 {"run_id": "2026-11-09T15:10-v2-s2", "task_id": "dmg_0412", "split": "test", "version": "v2",
  "ablation": null, "seed": 2, "macro_f1": 0.67, "success": true, "price_mae_mxn": null,
- "tokens": 2100, "cost_usd": 0.004, "duration_s": 3.1}
+ "tokens": 2100, "cost_usd": 0.004, "duration_s": 3.1, "human_intervention": null}
 ```
 
-`ablation` trae el id de la lección neutralizada, o `null`.
+`ablation` trae el id de la lección neutralizada, o `null`. `human_intervention` es `null` si todo lo hizo el sistema, o qué hizo el equipo y en qué paso (la rúbrica pide distinguirlo).
 
 ## Aislamiento del evaluador
 
 - Ningún LLM ejecuta shell ni escribe fuera de `estandar.json` y `versions/v2/`. Lo que regresa lo guarda nuestro código.
 - `labels.jsonl` de test y las filas de precio de test solo las abre `eval/score.py`.
-- `eval/test_score.py` fija las métricas con casos a mano.
+- `tests/test_score.py` fija las métricas con casos a mano que escribe o aprueba Gio.
 - Si cambian `split.json`, `labels.jsonl` o `eval/`, se repiten todas las corridas.

@@ -41,7 +41,7 @@ Orden de prioridad de la nota del equipo:
 
 ## Split
 
-- Imágenes: 60% dev, 40% test, por hash del nombre de archivo, fijado en `data/split.json` antes de la primera corrida.
+- Imágenes: 60% dev, 40% test, por hash del nombre de archivo (`sha256(nombre)[:8] % 100 < 60` → dev, la misma regla que `finetune/export_dataset.py`), fijado en `data/split.json` antes de la primera corrida.
 - Precios: 70% de las filas de la tabla son dev (el agente las ve como tabla), 30% son test (escondidas; el agente tiene que proponer precio sin verlas).
 - El auditor y el builder solo reciben dev.
 
@@ -61,7 +61,7 @@ Orden de prioridad de la nota del equipo:
 - Mismo modelo, misma resolución de imagen y mismo tope de tokens por imagen para v1 y v2. `estandar.json` tiene tope de 2k tokens.
 - 3 corridas por versión; se reporta media y rango.
 - El evaluador (`eval/`) y sus tests no los puede escribir ningún agente.
-- Cada imagen evaluada va a `runs/` como JSONL.
+- Cada imagen evaluada va a `runs/` como JSONL, con `human_intervention` (null si todo lo hizo el sistema).
 - Ablación: v2 completa contra v2 con una lección cambiada por texto neutro del mismo largo (así no se confunde con tener menos contexto), mismo lote test, mismas corridas.
 
 ## Uso de Codex (criterio de la rúbrica)
@@ -79,7 +79,7 @@ Solo cuando el loop de fotos esté cerrado (v1, lección, v2, ablación):
 
 - WiFi, CT, hardware propio de captura.
 - Modelo de crédito. El descuento total es la salida; cómo lo usa crédito se cuenta en el pitch.
-- Entrenar o ajustar un modelo de visión. Todo es prompt, estándar y reglas.
+- Entrenar o ajustar un modelo de visión **dentro de la comparación v1/v2**: ahí todo es prompt, estándar y reglas. El LoRA de Qwen3-VL-2B de Gio (`finetune/`, HACK-014) es un extra que se reporta aparte.
 
 ## Anti-metas
 
