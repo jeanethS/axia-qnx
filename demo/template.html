@@ -123,8 +123,8 @@ window.SUMMARY = null;
   const V = S.versions;
   const first = V[0], last = V[V.length - 1];
   const B = S.baseline;
-  const R = B ? [B, ...V] : V; // filas: la base constante va primero, como referencia
-  const name = (v) => (v === B ? "base" : esc(v.version));
+  const R = B ? [B, ...V] : [...(S.baselines || []), ...V]; // filas: la base constante va primero, como referencia
+  const name = (v) => (v === B ? "base" : esc(v.label || v.version));
   const when = new Date(S.generated_at);
   const stamp = isNaN(when) ? esc(S.generated_at) : when.toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   let html = `
@@ -144,12 +144,12 @@ window.SUMMARY = null;
       <div class="bar-value num"><b>${f2(m.mean)}</b> <span class="range">${f2(m.min)}–${f2(m.max)}</span></div>
     </div>`;
   }).join("");
-  const gain = V.length > 1 ? last.macro_f1.mean - first.macro_f1.mean : null;
+  const gain = V.length > 1 && first.tag === last.tag && first.comparable && last.comparable ? last.macro_f1.mean - first.macro_f1.mean : null;
   html += `<section><h2>Detección de daños · macro-F1</h2>
     <div class="card hero">
       <div>
-        <div class="big num">${f2(last.macro_f1.mean)}<small>${esc(last.version)}</small></div>
-        ${gain == null ? "" : `<div class="delta num"><span class="${gain >= 0 ? "up" : "down"}">${signed(gain)}</span> frente a ${esc(first.version)} (${f2(first.macro_f1.mean)})</div>`}
+        <div class="big num">${f2(last.macro_f1.mean)}<small>${esc(last.label || last.version)}</small></div>
+        ${gain == null ? "" : `<div class="delta num"><span class="${gain >= 0 ? "up" : "down"}">${signed(gain)}</span> frente a ${esc(first.label || first.version)} (${f2(first.macro_f1.mean)})</div>`}
         ${B ? `<div class="delta num"><span class="${last.macro_f1.mean >= B.macro_f1.mean ? "up" : "down"}">${signed(last.macro_f1.mean - B.macro_f1.mean)}</span> frente a la base constante (${f2(B.macro_f1.mean)})</div>` : ""}
       </div>
       <div class="bars">${bars}</div>
@@ -208,7 +208,7 @@ window.SUMMARY = null;
   if (S.ablations && S.ablations.length) {
     html += `<section><h2>Ablación · quitar una lección</h2><div class="card scroll"><table class="num">
       <thead><tr><th>Lección</th><th>Versión</th><th class="r">Con la lección</th><th class="r">Sin la lección</th><th class="r">Cambio</th></tr></thead><tbody>
-      ${S.ablations.map((a) => `<tr><td><b>${esc(a.lesson)}</b></td><td>${esc(a.version)}</td>
+      ${S.ablations.map((a) => `<tr><td><b>${esc(a.lesson)}</b></td><td>${esc(a.label || a.version)}</td>
         <td class="r">${f2(a.full)}</td><td class="r">${f2(a.ablated)}</td>
         <td class="r">${a.delta == null ? "—" : `<span class="${a.delta < 0 ? "down" : "up"}">${signed(a.delta)}</span>`}</td></tr>`).join("")}
       </tbody></table></div></section>`;

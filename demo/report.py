@@ -155,6 +155,12 @@ def _demo_case(full_test, versions):
     return best
 
 
+def _tag(row):
+    run = row.get("run_id", "")
+    match = re.match(r"^(.*)-" + re.escape(str(row.get("version", ""))) + r"(?:-abl-.*)?-(?:dev|test)$", run)
+    return match.group(1) if match else None
+
+
 def build_summary(runs_dir, standard_path):
     lines, skipped_lines = _load_lines(runs_dir)
     test = [r for r in lines if r.get("split") == "test"]
@@ -165,22 +171,43 @@ def build_summary(runs_dir, standard_path):
 
     per_version = defaultdict(list)
     for r in full_test:
-        per_version[r["version"]].append(r)
-    versions = sorted(per_version, key=_version_key)
-    stats = [_version_stats(v, per_version[v]) for v in versions]
-    headline = {s["version"]: s["macro_f1"]["mean"] for s in stats}
-
-    ablated = defaultdict(list)
-    for r in test:
-        if r.get("ablation"):
-            ablated[(r["version"], r["ablation"])].append(r)
-    ablations = []
-    for (version, lesson), rows in sorted(ablated.items(), key=lambda kv: (_version_key(kv[0][0]), kv[0][1])):
-        value = mean(_seed_means(rows))
-        full = headline.get(version)
-        ablations.append({"version": version, "lesson": lesson, "full": full, "ablated": value,
-                          "delta": None if full is None else value - full, "seeds": len({r.get("seed") for r in rows}),
-                          "stats": _version_stats(f"{version} sin {lesson}", rows)})
+        per_version[(_tag(r), r["version"])].append(r)
+    tagged = any(tag is not None for tag, _ in per_version)
+    stats, ablations, baselines = [], [], []
+    for tag in sorted({key[0] for key in per_version}, key=lambda x: x or ""):
+        groups = {v: rows for (t, v), rows in per_version.items() if t == tag}
+        versions = sorted(groups, key=_version_key)
+        # Comparaciones solo con pares imagen/seed presentes en todas las versiones.
+        pairs = set.intersection(*({(r["task_id"], r.get("seed")) for r in rows} for rows in groups.values())) if len(groups) > 1 else {(r["task_id"], r.get("seed")) for r in next(iter(groups.values()))}
+        paired = {v: [r for r in rows if (r["task_id"], r.get("seed")) in pairs] for v, rows in groups.items()}
+        for version in versions:
+            rows = paired[version] or groups[version]
+            if rows:
+                item = _version_stats(version, rows)
+                item.update(tag=tag, comparable=bool(paired[version]), label=(f"{version} · {tag}" if tag else version) + (" (sin pares)" if not paired[version] else ""))
+                stats.append(item)
+        ids = {task for task, seed in pairs}
+        cohort_base = [r for r in test if r.get("version") == BASELINE and r["task_id"] in ids]
+        if cohort_base and tagged:
+            item = _version_stats(BASELINE, cohort_base)
+            item.update(tag=tag, label=f"Base · {tag}" if tag else "Base")
+            baselines.append(item)
+        grouped_ablations = defaultdict(list)
+        for r in test:
+            if r.get("ablation") and _tag(r) == tag:
+                grouped_ablations[(r["version"], r["ablation"])].append(r)
+        for (version, lesson), rows in sorted(grouped_ablations.items()):
+            common = {(r["task_id"], r.get("seed")) for r in rows} & {(r["task_id"], r.get("seed")) for r in paired.get(version, [])}
+            if common:
+                rows = [r for r in rows if (r["task_id"], r.get("seed")) in common]
+            full_rows = [r for r in paired.get(version, []) if (r["task_id"], r.get("seed")) in common]
+            value = mean(_seed_means(rows))
+            full = mean(_seed_means(full_rows)) if full_rows else None
+            label = f"{version} · {tag} sin {lesson}" if tag else f"{version} sin {lesson}"
+            ablations.append({"tag": tag, "version": version, "label": label, "lesson": lesson, "full": full, "ablated": value,
+                              "delta": value - full if full is not None else None, "seeds": len({r.get("seed") for r in rows}),
+                              "stats": dict(_version_stats(label, rows), label=label)})
+    versions = sorted({r["version"] for r in full_test}, key=_version_key)
 
     interventions = OrderedDict()
     for r in lines:
@@ -194,10 +221,11 @@ def build_summary(runs_dir, standard_path):
         "test_images": len({r["task_id"] for r in full_test}),
         "dev_lines": sum(1 for r in lines if r.get("split") == "dev"),
         "versions": stats,
-        "baseline": _version_stats(BASELINE, base_rows) if base_rows else None,
+        "baseline": _version_stats(BASELINE, base_rows) if base_rows and not tagged else None,
+        "baselines": baselines,
         "baseline_labels": sorted({c for r in base_rows for c in r.get("predicted", [])}),
         "ablations": ablations,
-        "demo_case": _demo_case(full_test, versions),
+        "demo_case": _demo_case(full_test, versions) if not tagged else None,
         "lessons": _load_lessons(standard_path),
         "skipped_lines": skipped_lines,
         "interventions_missing": sum(1 for r in lines if "human_intervention" not in r),
@@ -208,7 +236,7 @@ def build_summary(runs_dir, standard_path):
 def pitch_table(summary):
     """Tabla en Markdown para el pitch: base constante, versiones y ablaciones, con recall por clase."""
     rows = [dict(summary["baseline"], version="Base constante")] if summary.get("baseline") else []
-    rows += summary["versions"] + [a["stats"] for a in summary["ablations"]]
+    rows += summary.get("baselines", []) + summary["versions"] + [a["stats"] for a in summary["ablations"]]
     classes = sorted({c for r in rows for c in (r["recall_by_class"] or {})})
 
     def pct(value):
@@ -217,7 +245,7 @@ def pitch_table(summary):
     head = ["Sistema", "Macro-F1", f"Imágenes con F1 ≥ {THRESHOLD}"] + [f"Recall {c}" for c in classes]
     out = ["| " + " | ".join(head) + " |", "|" + " --- |" * len(head)]
     for r in rows:
-        cells = [r["version"], f"{r['macro_f1']['mean']:.2f}", pct(r["success_rate"]["mean"])]
+        cells = [r.get("label", r["version"]), f"{r['macro_f1']['mean']:.2f}", pct(r["success_rate"]["mean"])]
         cells += [pct((r["recall_by_class"] or {}).get(c)) for c in classes]
         out.append("| " + " | ".join(cells) + " |")
     return "\n".join(out) + "\n"
