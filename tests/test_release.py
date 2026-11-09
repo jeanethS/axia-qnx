@@ -37,8 +37,13 @@ def test_complete_inputs_are_repeatable_and_missing_rows_fail(tmp_path):
         out = tmp_path / name
         result = subprocess.run([sys.executable, str(ROOT / 'scripts/release.py'), '--manifest', str(path), '--out', str(out)], capture_output=True, text=True)
         assert result.returncode == 0, result.stderr
-        outputs.append({f.name: f.read_bytes() for f in out.iterdir()})
+        outputs.append({str(f.relative_to(out)): f.read_bytes() for f in out.rglob('*') if f.is_file()})
     assert outputs[0] == outputs[1]
+    evidence = json.loads(outputs[0]['evidencia.json'])
+    assert evidence['experiments']['oai-tpl']['artifacts'] == []
+    assert evidence['experiments']['oai-llm']['artifacts'] == []
+    assert 'g54_prompt' in evidence['experiments']['g54mini-cal']['artifacts']
+    assert all(f'{tag}/report.html' in outputs[0] for tag in ('oai-tpl', 'oai-llm', 'g54mini-cal'))
     spec = manifest['files'][manifest['experiments'][0]['runs'][0]['file']]
     run = tmp_path / spec['path']
     run.write_text('\n'.join(run.read_text().splitlines()[1:]) + '\n')

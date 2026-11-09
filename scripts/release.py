@@ -27,11 +27,17 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name in ('summary.json', 'report.html', 'pitch.md'):
         (out / name).unlink(missing_ok=True)
-    evidence = {'script_sha256': digest(Path(__file__)), 'inputs': {}, 'counts': {}, 'failures': [], 'limitations': ['Recorded runs do not contain model or inference configuration metadata; current configuration cannot prove historical settings.']}
+    evidence = {'script_sha256': digest(Path(__file__)), 'inputs': {}, 'counts': {}, 'failures': [], 'limitations': ['Historical oai-tpl and oai-llm runs lack recorded model and prompt provenance; current configuration cannot prove historical inference settings.', 'Preserved successor artifacts and recorded results verify archived evidence, not reproducibility of inference.']}
     try:
         evidence['git_version'] = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip()
         evidence['manifest_sha256'] = digest(manifest_path)
         manifest = json.loads(manifest_path.read_text())
+        tags = [exp['tag'] for exp in manifest.get('experiments', [])]
+        if tags and tags != ['oai-tpl', 'oai-llm', 'g54mini-cal']:
+            raise ValueError('unexpected experiment selection')
+        for tag in tags:
+            for name in ('summary.json', 'report.html', 'pitch.md'):
+                (out / tag / name).unlink(missing_ok=True)
         files = {}
         for name, spec in manifest['files'].items():
             path = manifest_path.parent / spec['path']
@@ -55,8 +61,14 @@ def main():
         cohorts = []
         gold = {}
         staged = {}
+        evidence['experiments'] = {}
         for exp in manifest['experiments']:
             groups = []
+            staged[exp['tag']] = {}
+            evidence['experiments'][exp['tag']] = {'provenance': exp['provenance'], 'standard': exp['standard'], 'artifacts': exp.get('artifacts', [])}
+            for name in [exp['standard'], *exp.get('artifacts', [])]:
+                if name not in files:
+                    raise ValueError(f'artifact missing: {name}')
             for entry in exp['runs']:
                 rows = [json.loads(line) for line in files[entry['file']].read_text().splitlines()]
                 pairs = set()
@@ -72,14 +84,14 @@ def main():
                 if len(ids) != manifest['test_images'] or pairs != {(task, seed) for task in ids for seed in config['SEEDS']}:
                     raise ValueError(f'incomplete rows: {entry["file"]}')
                 groups.append(pairs)
-                staged[entry['run_id'] + '.jsonl'] = rows
+                staged[exp['tag']][entry['run_id'] + '.jsonl'] = rows
                 evidence['counts'][entry['file']] = len(rows)
             if len(groups) != 3 or any(group != groups[0] for group in groups[1:]):
                 raise ValueError(f'cohort mismatch: {exp["tag"]}')
             cohorts.append(groups[0])
-        if len(cohorts) != 2 or cohorts[0] != cohorts[1]:
+        if len(cohorts) != 3 or cohorts[0] != cohorts[1]:
             raise ValueError('experiment cohorts differ')
-        ids = sorted({task for task, seed in cohorts[0]})
+        ids = sorted({task for cohort in cohorts for task, seed in cohort})
         base = [json.loads(line) for line in files['baseline'].read_text().splitlines()]
         selected = [row for row in base if row['task_id'] in ids]
         if len(selected) != len(ids) or {row['task_id'] for row in selected} != set(ids):
@@ -87,18 +99,23 @@ def main():
         for row in selected:
             if row['split'] != 'test' or row['version'] != 'baseline' or row['ablation'] is not None or sorted(row['expected']) != gold[row['task_id']]:
                 raise ValueError('baseline gold or split mismatch')
-        staged['baseline-constante.jsonl'] = selected
+        for exp, cohort in zip(manifest['experiments'], cohorts):
+            cohort_ids = {task for task, seed in cohort}
+            staged[exp['tag']]['baseline-constante.jsonl'] = [row for row in selected if row['task_id'] in cohort_ids]
         evidence['counts']['baseline'] = len(selected)
         evidence['task_ids'] = ids
-        with tempfile.TemporaryDirectory() as directory:
-            for name, rows in staged.items():
-                rows.sort(key=lambda row: (row['task_id'], row['seed']))
-                (Path(directory) / name).write_text(''.join(json.dumps(row, ensure_ascii=False, sort_keys=True) + '\n' for row in rows))
-            summary = build_summary(directory, files['standard_tpl'])
-            summary['generated_at'] = manifest['as_of']
-            (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
-            (out / 'report.html').write_text(render_html(summary))
-            (out / 'pitch.md').write_text(pitch_table(summary))
+        for exp in manifest['experiments']:
+            with tempfile.TemporaryDirectory() as directory:
+                for name, rows in staged[exp['tag']].items():
+                    rows.sort(key=lambda row: (row['task_id'], row['seed']))
+                    (Path(directory) / name).write_text(''.join(json.dumps(row, ensure_ascii=False, sort_keys=True) + '\n' for row in rows))
+                summary = build_summary(directory, files[exp['standard']])
+                summary['generated_at'] = manifest['as_of']
+                target = out / exp['tag']
+                target.mkdir(parents=True, exist_ok=True)
+                (target / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2) + '\n')
+                (target / 'report.html').write_text(render_html(summary))
+                (target / 'pitch.md').write_text(pitch_table(summary))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         if str(exc) != 'input validation failed':
             evidence['failures'].append(str(exc))

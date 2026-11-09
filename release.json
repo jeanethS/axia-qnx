@@ -33,10 +33,6 @@
       "path": "versions/v1/prompt.md",
       "sha256": "bdfd01812191fe12c984438e3134c2b060b8d7173ead85491997a3244cc3e60a"
     },
-    "prompt_v2": {
-      "path": "versions/v2/prompt.md",
-      "sha256": null
-    },
     "standard_tpl": {
       "path": "versions/estandar-oai-tpl.json",
       "sha256": "27a0b4dc5d23b7bbefa9bf7544781b24c2e56d8d69d38986aec7991c6bbd4da7"
@@ -47,11 +43,11 @@
     },
     "report": {
       "path": "demo/report.py",
-      "sha256": "a28d6c6c9a487fa435bf07fb8a2554625a6e0db8c88a39995126b3c90742b04c"
+      "sha256": "d46327d4308b1330424e196c1a6abbe63f2ef19291fac046ed706dcaf87de455"
     },
     "template": {
       "path": "demo/template.html",
-      "sha256": "6765c1e4ca60bcf3952356f8df3c9306ba10e09002a6a59057d065ecc09455e2"
+      "sha256": "d0a4e89402b42f70d2cd4f0fb711fa8d86bf25644cdb357b898a4ef312259e91"
     },
     "score": {
       "path": "eval/score.py",
@@ -80,6 +76,46 @@
     "oai-llm-v2-abl-L3-test": {
       "path": "runs/oai-llm-v2-abl-L3-test.jsonl",
       "sha256": "ee3a234b02b1933c97cb84e7759c35943b9ff6b96552edc37cf826bd964cbeee"
+    },
+    "standard_g54": {
+      "path": "versions/estandar-g54mini-cal.json",
+      "sha256": "c0e925abe51f64d8077a6c25423726be9687433c0a6012ef19a679bd5150c632"
+    },
+    "g54_prompt": {
+      "path": "versions/runs/g54mini-cal/prompt.md",
+      "sha256": "294ff153f1426670a0672fee2e057b3ac31ca13e05e9d0beca57cff11c2d7090"
+    },
+    "g54_checklist": {
+      "path": "versions/runs/g54mini-cal/checklist.md",
+      "sha256": "619c9a941e696489e2a9be9dd62b7b3e1d046d82d338303d2bafb85441a12474"
+    },
+    "g54_price_rules": {
+      "path": "versions/runs/g54mini-cal/price_rules.md",
+      "sha256": "77964787917f615778dea539376e1cb778a76c751504734b269a8cbe9088acaa"
+    },
+    "g54_abl_prompt": {
+      "path": "versions/runs/g54mini-cal/ablations/L01/prompt.md",
+      "sha256": "3a8d5ab840b87cbaa8cdd3055f9a7fb9d0eae72c02ec5c4b953cf4edc1346f74"
+    },
+    "g54_abl_checklist": {
+      "path": "versions/runs/g54mini-cal/ablations/L01/checklist.md",
+      "sha256": "7048504017305a0c285d7b082c37624c57eb86b6699135ec1f6b0ff79d3757e2"
+    },
+    "g54_abl_price_rules": {
+      "path": "versions/runs/g54mini-cal/ablations/L01/price_rules.md",
+      "sha256": "77964787917f615778dea539376e1cb778a76c751504734b269a8cbe9088acaa"
+    },
+    "g54mini-cal-v1-test": {
+      "path": "runs/g54mini-cal-v1-test.jsonl",
+      "sha256": "76a1efa19f5fb60394dd847154e34a83fe47a5e4d58040864f3576008d346986"
+    },
+    "g54mini-cal-v2-test": {
+      "path": "runs/g54mini-cal-v2-test.jsonl",
+      "sha256": "4b9c86d78ea877c70bccea8885ee7533008376280dbbb10109c805d47f8470a1"
+    },
+    "g54mini-cal-v2-abl-L01-test": {
+      "path": "runs/g54mini-cal-v2-abl-L01-test.jsonl",
+      "sha256": "e5f1201c5dd63f45115a26d1b8f77be9f62dfe925b9af8bf73a83e3c0849ec41"
     }
   },
   "experiments": [
@@ -104,7 +140,9 @@
           "version": "v2",
           "ablation": "L12"
         }
-      ]
+      ],
+      "standard": "standard_tpl",
+      "provenance": "historical_unverified"
     },
     {
       "tag": "oai-llm",
@@ -127,6 +165,41 @@
           "version": "v2",
           "ablation": "L3"
         }
+      ],
+      "standard": "standard_llm",
+      "provenance": "historical_unverified"
+    },
+    {
+      "tag": "g54mini-cal",
+      "runs": [
+        {
+          "file": "g54mini-cal-v1-test",
+          "run_id": "g54mini-cal-v1-test",
+          "version": "v1",
+          "ablation": null
+        },
+        {
+          "file": "g54mini-cal-v2-test",
+          "run_id": "g54mini-cal-v2-test",
+          "version": "v2",
+          "ablation": null
+        },
+        {
+          "file": "g54mini-cal-v2-abl-L01-test",
+          "run_id": "g54mini-cal-v2-abl-L01-test",
+          "version": "v2",
+          "ablation": "L01"
+        }
+      ],
+      "standard": "standard_g54",
+      "provenance": "preserved_successor",
+      "artifacts": [
+        "g54_prompt",
+        "g54_checklist",
+        "g54_price_rules",
+        "g54_abl_prompt",
+        "g54_abl_checklist",
+        "g54_abl_price_rules"
       ]
     }
   ]
