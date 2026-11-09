@@ -43,3 +43,7 @@ Fecha: 2026-11-09, 17:37, antes de entrenar. Pregunta: cuánto da reentrenar el 
 - Si el entrenamiento no termina antes del cierre, se reporta como no medido. Se presenta gane quien gane.
 
 Resultado del intento (17:40): la API respondió 403, "OpenAI is winding down the fine-tuning platform and your organization is no longer able to create new fine-tuning training jobs". No se entrenó nada: el fine-tuning queda no medido. `finetune/openai_ft.py` arma el dataset (solo dev) y lanza el job por si se reabre o para otro proveedor.
+
+## Agregado: LoRA local de Qwen3-VL-2B con MLX (exploratoria)
+
+Fecha: 2026-11-09, 17:41, con el entrenamiento corriendo y antes de evaluar el LoRA. Como la API de OpenAI ya no entrena, se entrena localmente en la Mac (M2) con `mlx-vlm`: `mlx-community/Qwen3-VL-2B-Instruct-4bit`, LoRA rango 8, lr 1e-4, 1 época, batch 1, sobre las mismas 360 imágenes `dev_train` a 384 px. Se evalúan base y LoRA en las 20 fotos de test de la corrida principal con decodificación greedy (1 corrida, determinista) y el prompt corto `{"danos": [...]}`. Es otro modelo y otro prompt que v1 y v2: la comparación con ellos es indirecta. Se presenta gane quien gane.
