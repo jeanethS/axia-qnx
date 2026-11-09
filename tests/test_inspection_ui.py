@@ -80,3 +80,81 @@ def test_chat_rejects_oversized_question():
     token = store.create({"findings": []})
     with pytest.raises(ValueError, match="larga"):
         store.ask(token, "x" * 1001, lambda result, question: "respuesta")
+
+
+@pytest.fixture
+def http_app(monkeypatch, tmp_path):
+    import http.client
+    from http.server import ThreadingHTTPServer
+    from threading import Thread
+    from inspector import ui
+
+    monkeypatch.setattr(ui, 'run_log_path', lambda: tmp_path / 'interactive.jsonl')
+    monkeypatch.setattr(ui, 'chat_store', ChatStore())
+    server = ThreadingHTTPServer(('127.0.0.1', 0), ui.Handler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    connection = http.client.HTTPConnection('127.0.0.1', server.server_port, timeout=5)
+    try:
+        yield connection
+    finally:
+        connection.close()
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
+
+
+def test_report_serves_preserved_real_results_when_generated_report_is_absent(http_app, monkeypatch, tmp_path):
+    from inspector import ui
+
+    recorded = (ui.ROOT / 'demo' / 'resultados' / 'test20.html').read_bytes()
+    target = tmp_path / 'demo' / 'resultados' / 'test20.html'
+    target.parent.mkdir(parents=True)
+    target.write_bytes(recorded)
+    monkeypatch.setattr(ui, 'ROOT', tmp_path)
+    http_app.request('GET', '/report')
+    response = http_app.getresponse()
+    assert response.status == 200
+    assert response.read() == recorded
+    assert ui.state()['report'] is True
+
+
+def test_http_photo_result_and_chat_share_session(http_app, monkeypatch):
+    import json
+    from io import BytesIO
+    from pathlib import Path
+    from PIL import Image
+    from inspector import ui
+
+    result = json.loads((Path(__file__).parent / 'fixtures' / 'inspection.json').read_text())
+    seen = []
+    def runner(path, version):
+        seen.append((path.read_bytes(), version))
+        return result
+    monkeypatch.setattr(ui, 'run_inspector', runner)
+    monkeypatch.setattr(ui, 'answer_question', lambda saved, question: saved['findings'][0]['part'])
+    image = BytesIO()
+    Image.new('RGB', (2, 2)).save(image, 'JPEG')
+    boundary = 'front-backend-test'
+    body = (f'--{boundary}\r\nContent-Disposition: form-data; name="version"\r\n\r\nv1\r\n'
+            f'--{boundary}\r\nContent-Disposition: form-data; name="media"; filename="car.jpg"\r\n'
+            'Content-Type: image/jpeg\r\n\r\n').encode() + image.getvalue() + f'\r\n--{boundary}--\r\n'.encode()
+    http_app.request('POST', '/api/inspect', body, {'Content-Type': f'multipart/form-data; boundary={boundary}'})
+    response = http_app.getresponse()
+    assert response.status == 200
+    cookie = response.getheader('Set-Cookie').split(';')[0]
+    assert json.loads(response.read())['result'] == result
+    assert seen == [(image.getvalue(), 'v1')]
+    headers = {'Content-Type': 'application/json', 'Cookie': cookie}
+    http_app.request('POST', '/api/chat', json.dumps({'question': '¿Qué pieza?'}), headers)
+    response = http_app.getresponse()
+    assert response.status == 200
+    assert json.loads(response.read())['answer'] == result['findings'][0]['part']
+    http_app.request('POST', '/api/chat/clear', '{}', headers)
+    response = http_app.getresponse()
+    assert response.status == 200
+    assert json.loads(response.read())['cleared'] is True
+    http_app.request('POST', '/api/chat', json.dumps({'question': '¿Qué pieza?'}), headers)
+    response = http_app.getresponse()
+    assert response.status == 400
+    response.read()
