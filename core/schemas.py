@@ -42,3 +42,7 @@ class RunLine(BaseModel):
     cost_usd: float = Field(ge=0)
     duration_s: float = Field(ge=0)
     human_intervention: str | None
+    expected: list[Literal[*DAMAGES]] | None = None
+    predicted: list[Literal[*DAMAGES]] | None = None
+    discount_mxn: float | None = Field(default=None, ge=0)
+    image_path: str | None = None
