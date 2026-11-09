@@ -87,3 +87,36 @@ def test_rejects_same_image_name_in_two_folders(tmp_path):
     (root / "File2" / "ann" / "a.jpg.json").write_text(json.dumps({"objects": []}), encoding="utf-8")
     with pytest.raises(ValueError, match="a.jpg"):
         build.load_labels(root)
+
+
+@pytest.mark.parametrize("dev,test", [
+    (["a.jpg"], []),
+    (["a.jpg", "b.jpg", "unknown.jpg"], []),
+    (["a.jpg", "a.jpg"], ["b.jpg"]),
+    (["a.jpg"], ["b.jpg", "b.jpg"]),
+    (["a.jpg", "b.jpg"], ["a.jpg"]),
+])
+def test_rejects_invalid_existing_split_without_rewriting_labels(tmp_path, dev, test):
+    root = make_dataset(tmp_path / "ds", {"a.jpg": [], "b.jpg": []})
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "split.json").write_text(json.dumps({"dev": dev, "test": test}), encoding="utf-8")
+    labels_path = out / "labels.jsonl"
+    labels_path.write_text("original\n", encoding="utf-8")
+
+    rejected = False
+    try:
+        build.build(root, out)
+    except ValueError:
+        rejected = True
+    assert rejected
+    assert labels_path.read_text(encoding="utf-8") == "original\n"
+
+
+def test_versioned_split_covers_all_versioned_labels():
+    labels = [json.loads(line)["image_id"] for line in (ROOT / "data" / "labels.jsonl").read_text(encoding="utf-8").splitlines()]
+    split = json.loads((ROOT / "data" / "split.json").read_text(encoding="utf-8"))
+    assert (len(labels), len(split["dev"]), len(split["test"])) == (814, 491, 323)
+    assert len(set(labels)) == len(labels)
+    assert len(set(split["dev"] + split["test"])) == len(labels)
+    assert set(split["dev"] + split["test"]) == set(labels)
