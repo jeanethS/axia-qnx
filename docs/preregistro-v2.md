@@ -19,3 +19,7 @@ Fecha: 2026-11-09, después de ver oai-tpl y oai-llm (ninguna v2 superó a v1) y
 ## Agregado: gpt-5.4-mini con writer calibrado (#47)
 
 Fecha: 2026-11-09. A diferencia de los anteriores, esta corrida se agregó después de correrla, no antes. Se presenta completa (v1, v2 y ablación) y marcada como exploratoria, junto a las de gpt-4.1-mini. No reemplaza a ninguna.
+
+## Agregado: corridas de 60 imágenes de test
+
+Fecha: 2026-11-09. `oai-tpl60` y `oai-llm60` se corrieron después de ver las de 20, para medir con menos ruido la diferencia entre v1 y la base. Son exploración posterior: no reemplazan a la comparación principal de 20 imágenes y se muestran completas.

@@ -8,14 +8,14 @@ A car damage inspector for photos that learns from its own mistakes without retr
 
 ## Results
 
-![Macro-F1 on 60 test photos: constant baseline 0.37, v1 0.43 and 0.45, v2 0.40 and 0.47](docs/assets/resultados-60.png)
+![Macro-F1 on 20 test photos, 3 seeds: constant baseline 0.36; template v1 0.51 and v2 0.32; LLM v1 0.45 and v2 0.46; calibrated v1 0.47 and v2 0.43](docs/assets/resultados-20.png)
 
+- Main comparison, fixed in advance in [docs/preregistro-v2.md](docs/preregistro-v2.md): 20 test photos, 3 seeds, gpt-4.1-mini.
 - v1 beats, on macro-F1, a constant baseline that always answers the same 4 damage types without looking at the photo.
-- Lessons do not clearly improve on v1 yet: the difference stays within run-to-run noise (±0.06).
-- With the calibrated writer (`--writer calibrated`), photos with F1 ≥ 0.6 go from 38 % to 55 % without losing macro-F1 (20 test photos).
-- What we would present was written down before looking at test: [docs/preregistro-v2.md](docs/preregistro-v2.md). Every version is shown, win or lose.
+- No v2 improves on v1 beyond run-to-run noise. With the calibrated writer, photos with F1 ≥ 0.6 go from 38 % to 55 %, but macro-F1 drops from 0.47 to 0.43.
+- Every version is shown, win or lose. Details, failures and what was not measured: [demo/pitch.md](demo/pitch.md).
 
-Full tables: [demo/resultados/](demo/resultados/) and a [dashboard screenshot](docs/assets/dashboard-60.png). Every run is in `runs/`, with no human intervention.
+Later exploration, not pre-registered: with 60 test photos the margin of v1 over the baseline shrinks (0.43 and 0.45 vs 0.37). [Chart](docs/assets/resultados-60.png) and [dashboard screenshot](docs/assets/dashboard-60.png).
 
 ## How it works
 

@@ -8,14 +8,14 @@ Un inspector de daños en fotos de autos que aprende de sus propios errores sin 
 
 ## Resultados
 
-![Macro-F1 en 60 fotos de test: base constante 0.37, v1 0.43 y 0.45, v2 0.40 y 0.47](docs/assets/resultados-60.png)
+![Macro-F1 en 20 fotos de test, 3 seeds: base constante 0.36; template v1 0.51 y v2 0.32; LLM v1 0.45 y v2 0.46; calibrado v1 0.47 y v2 0.43](docs/assets/resultados-20.png)
 
+- Comparación principal, la que fijamos en [docs/preregistro-v2.md](docs/preregistro-v2.md): 20 fotos de test, 3 seeds, gpt-4.1-mini.
 - v1 le gana en macro-F1 a una base constante que siempre responde los mismos 4 daños sin ver la foto.
-- Las lecciones todavía no mejoran a v1 de forma clara: la diferencia queda dentro del ruido entre corridas (±0.06).
-- Con el writer calibrado (`--writer calibrated`), las fotos con F1 ≥ 0.6 pasan de 38 % a 55 % sin perder macro-F1 (20 fotos de test).
-- Qué se iba a presentar quedó escrito antes de ver test: [docs/preregistro-v2.md](docs/preregistro-v2.md). Se muestran todas las versiones, ganen o pierdan.
+- Ninguna v2 mejora a v1 más allá del ruido entre corridas. Con el writer calibrado, las fotos con F1 ≥ 0.6 pasan de 38 % a 55 %, pero el macro-F1 baja de 0.47 a 0.43.
+- Se muestran todas las versiones, ganen o pierdan. Detalle, fallos y lo que no se midió: [demo/pitch.md](demo/pitch.md).
 
-Tablas completas: [demo/resultados/](demo/resultados/) y [captura del dashboard](docs/assets/dashboard-60.png). Cada corrida está en `runs/`, sin intervenciones humanas.
+Exploración posterior, no preregistrada: con 60 fotos de test el margen de v1 sobre la base se achica (0.43 y 0.45 contra 0.37). [Gráfica](docs/assets/resultados-60.png) y [captura del dashboard](docs/assets/dashboard-60.png).
 
 ## Cómo funciona
 
