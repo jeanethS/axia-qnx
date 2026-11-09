@@ -220,7 +220,7 @@ def build_summary(runs_dir, standard_path):
         cohort_base = [r for r in test if r.get("version") == BASELINE and r["task_id"] in ids]
         if cohort_base and tagged:
             item = _version_stats(BASELINE, cohort_base)
-            item.update(tag=tag, label=f"Base · {tag}" if tag else "Base")
+            item.update(tag=tag, label=f"Control sin ver la foto · {tag}" if tag else "Control sin ver la foto")
             baselines.append(item)
         grouped_ablations = defaultdict(list)
         for r in test:

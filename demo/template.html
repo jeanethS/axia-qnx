@@ -124,7 +124,7 @@ window.SUMMARY = null;
   const first = V[0], last = V[V.length - 1];
   const B = S.baseline;
   const R = B ? [B, ...V] : [...(S.baselines || []), ...V]; // filas: la base constante va primero, como referencia
-  const name = (v) => (v === B ? "base" : esc(v.label || v.version));
+  const name = (v) => (v === B ? "control sin ver la foto" : esc(v.label || v.version));
   const when = new Date(S.generated_at);
   const stamp = isNaN(when) ? esc(S.generated_at) : when.toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
   let html = `
@@ -147,11 +147,11 @@ window.SUMMARY = null;
   const gain = V.length > 1 && new Set(V.map((v) => v.tag)).size === 1 && first.comparable && last.comparable && first.macro_f1_kind === last.macro_f1_kind ? last.macro_f1.mean - first.macro_f1.mean : null;
   html += `<section><h2>Detección de daños · macro-F1 ${last.macro_f1_kind === "lote" ? "del lote" : "promedio por imagen"}</h2>
     <div class="card hero">
-      <div>
+      ${new Set(V.map((v) => v.tag)).size > 1 ? `<div><p>Cada experimento compara su v1 con su v2 en las mismas fotos. El control responde siempre lo mismo sin ver la foto: es la vara mínima.</p></div>` : `<div>
         <div class="big num">${f2(last.macro_f1.mean)}<small>${esc(last.label || last.version)}</small></div>
         ${gain == null ? "" : `<div class="delta num"><span class="${gain >= 0 ? "up" : "down"}">${signed(gain)}</span> frente a ${esc(first.label || first.version)} (${f2(first.macro_f1.mean)})</div>`}
         ${B && last.comparable && B.macro_f1_kind === last.macro_f1_kind ? `<div class="delta num"><span class="${last.macro_f1.mean >= B.macro_f1.mean ? "up" : "down"}">${signed(last.macro_f1.mean - B.macro_f1.mean)}</span> frente a la base constante (${f2(B.macro_f1.mean)})</div>` : ""}
-      </div>
+      </div>`}
       <div class="bars">${bars}</div>
     </div></section>`;
 
