@@ -312,3 +312,10 @@ def test_hero_omits_delta_for_different_metrics(tmp_path, second_tag):
     js = 'const window = {SUMMARY: ' + json.dumps(summary) + '}; const app = {}; const document = {getElementById: () => app};\n' + script + '\nprocess.stdout.write(app.innerHTML);'
     html = subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True).stdout
     assert 'class="delta num"' not in html
+
+
+def test_zero_tokens_and_cost_mean_not_measured(tmp_path):
+    rows = [line(f"img_{i}", "v1", 0, 0.5, tokens=0, cost_usd=0.0) for i in range(3)]
+    v1 = by_version(report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json"), "v1")
+    assert v1["cost_usd_per_image"] is None and v1["cost_usd_total"] is None
+    assert v1["tokens_per_image"] is None
