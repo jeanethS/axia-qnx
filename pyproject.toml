@@ -9,6 +9,7 @@ dependencies = [
     "pillow",
     "opencv-python-headless",
     "kaggle",
+    "huggingface_hub",
     "python-dotenv",
 ]
 
