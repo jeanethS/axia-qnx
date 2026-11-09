@@ -100,6 +100,8 @@ def generate_with_llm(base_prompt, lessons, model_id, max_tokens):
     from strands import Agent, tool
     from strands.models.openai import OpenAIModel
 
+    from inspector.run import model_params
+
     files = {}
 
     @tool
@@ -111,7 +113,7 @@ def generate_with_llm(base_prompt, lessons, model_id, max_tokens):
         return "ok"
 
     model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=model_id,
-                        params={"max_tokens": max_tokens})
+                        params=model_params(model_id, max_tokens))
     agent = Agent(model=model, tools=[write_version_file], system_prompt=BUILDER_PROMPT, callback_handler=None)
     agent(json.dumps({"prompt_anterior": base_prompt, "lecciones": lessons}, ensure_ascii=False))
     validate_generated(files, lessons)

@@ -39,6 +39,12 @@ def build_prompt(version_dir, standard_path):
     return prompt
 
 
+def model_params(model_id, max_tokens):
+    """Los modelos gpt-5.x y o-series rechazan max_tokens y piden max_completion_tokens; el tope es el mismo."""
+    key = "max_completion_tokens" if model_id.startswith(("gpt-5", "o1", "o3", "o4")) else "max_tokens"
+    return {key: max_tokens}
+
+
 def openai_client_args():
     """Key de OpenAI, o un modelo local compatible con OPENAI_BASE_URL (Ollama no pide key)."""
     args = {"api_key": os.environ.get("OPENAI_API_KEY") or "local"}
@@ -55,7 +61,7 @@ class StrandsVisionClient:
         from strands.models.openai import OpenAIModel
 
         model = OpenAIModel(client_args=openai_client_args(), model_id=model_id,
-                            params={"max_tokens": max_tokens})
+                            params=model_params(model_id, max_tokens))
         self.agent = Agent(model=model, system_prompt=prompt, callback_handler=None)
         self.image_path_for = image_path_for
 

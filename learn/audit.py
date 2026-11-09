@@ -129,8 +129,10 @@ def llm_writer(model_id, max_tokens):
     from strands import Agent
     from strands.models.openai import OpenAIModel
 
+    from inspector.run import model_params
+
     model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=model_id,
-                        params={"max_tokens": max_tokens})
+                        params=model_params(model_id, max_tokens))
 
     def write(errors, standard, round_):
         agent = Agent(model=model, system_prompt=AUDITOR_PROMPT, callback_handler=None)

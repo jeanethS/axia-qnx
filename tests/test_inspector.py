@@ -130,3 +130,12 @@ def test_gives_up_after_second_truncation(tmp_path):
     with pytest.raises(openai.LengthFinishReasonError):
         _client_with(agent, tmp_path).inspect("foto.jpg")
     assert agent.calls == 2
+
+
+def test_model_params_use_the_token_parameter_each_model_accepts():
+    from inspector.run import model_params
+
+    assert model_params("gpt-4.1-mini", 1500) == {"max_tokens": 1500}
+    assert model_params("qwen3-vl:8b", 1500) == {"max_tokens": 1500}
+    for model in ("gpt-5.4-mini", "gpt-5.5", "gpt-5", "o3"):
+        assert model_params(model, 1500) == {"max_completion_tokens": 1500}
