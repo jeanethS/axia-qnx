@@ -11,3 +11,7 @@ El smoke `oai-smoke` (5 dev, 5 test, 1 seed) dio macro-F1 0.578 en v1 y 0.347 en
 - inspector constante como línea base
 
 Ninguna se descarta por su resultado.
+
+## Agregado: writer calibrado (#38)
+
+Fecha: 2026-11-09, después de ver oai-tpl y oai-llm (ninguna v2 superó a v1) y antes de correr `--writer calibrated`. Este writer también se eligió con test a la vista, así que entra igual que los otros: se presenta junto a template y llm con los mismos 20 dev, 20 test y 3 seeds, gane o pierda. La ablación es "sugiere", no "detecta": el ruido entre corridas de v1 fue de 0.06.
