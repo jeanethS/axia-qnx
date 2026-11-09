@@ -21,7 +21,7 @@
       "kind": "component",
       "status": "context",
       "title": "Fuentes que ya tenemos",
-      "sub": "Granola · buzón · rsi-wiki · Ollama",
+      "sub": "Granola, buzón, wiki",
       "summary": "Lo que alimenta el diseño: la plática inaugural, el reporte de quejas de Kavak, los papers verificados y el servidor local con Qwen.",
       "sources": ["docs/kickoff.md:203-237"]
     },
