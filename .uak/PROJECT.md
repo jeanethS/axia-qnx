@@ -19,15 +19,15 @@
 ## Event
 | Field | Value |
 |---|---|
-| Event / challenge | Kavak x OpenAI x Primero AI Hackathon, CDMX · theme: RSI (recursive self-improvement) |
+| Event / challenge | Hackathon Kavak × OpenAI: Self-Improving AI Systems (with Primero AI), Capital Reforma, CDMX · theme: RSI (recursive self-improvement) · luma.com/6ejxfvva · contact: hackathon@kavak.com |
 | Start | 2026-11-09 12:00 America/Mexico_City |
-| Official deadline | 2026-11-09 17:30 America/Mexico_City (preliminary round) · platforms: this GitHub repo, with Iñaki Fernández (Kavak) as collaborator |
-| Freeze | `uak clock START DEADLINE ZONE --write` (15% of the event, 30 min to 6 h) → `Freeze-Epoch` |
-| Clean rehearsal / plan B | 2026-11-09 17:03 (from `uak clock`) |
-| Internal submission | 2026-11-09 17:15 (from `uak clock`) · freeze 16:40 |
+| Official deadline | 2026-11-09 17:30 America/Mexico_City (preliminary round) · platforms: this GitHub repo (private), with Iñaki Fernández (Kavak) as collaborator |
+| Freeze | 2026-11-09 17:00 (set by hand, later than `uak clock`'s 16:40 for margin) → `Freeze-Epoch` |
+| Clean rehearsal / plan B | 2026-11-09 17:05 |
+| Internal submission | 2026-11-09 17:15 |
 | Humans | Gio (`G10hdz`), Jeaneth (`jeanethS`): captain, Syd (`syndeldebby`), Joahan (`JoahanMorales`) · submission owner: `<por definir>` |
 | Agents | `<name-1, name-2>` per human (max 2) |
-| Machines | 4 × macOS laptops · ports already taken: `<8000…>` |
+| Machines | 3 × macOS + 1 × Windows (Git Bash, repo outside OneDrive) · ports already taken: `<8000…>` |
 
 ## Official rubric (weights sum to 100)
 Official weights not announced; equal split until the judges say otherwise.
@@ -41,8 +41,13 @@ Official weights not announced; equal split until the judges say otherwise.
 | Topic | Confirmed rule | Source |
 |---|---|---|
 | AI use / prior code | AI agents allowed (Codex workshop at kickoff); everything built today | kickoff talk (KICKOFF.md) |
-| Data and licenses | Kavak customer reviews and complaints on X as source material | README.md |
-| Format and video limits | 3-min pitch + 2 min Q&A; preliminary 17:30, finalists 18:00 | kickoff talk (KICKOFF.md) |
+| OpenAI's role | Provides API access and technical mentors, and sits on the judging panel | T&C §4 |
+| Data and licenses | Kavak customer reviews and complaints on X as source material. Every participant signed an NDA: keep Kavak-provided data out of public places and out of git unless the team decides otherwise | README.md · T&C §1 |
+| Intellectual property | The code is 100 % the team's. Kavak and OpenAI get a perpetual, free, non-exclusive promotional license over the team name, description, video and slides (not the source code), so the pitch material may be published | T&C §9 |
+| Format and video limits | 3-min pitch + 2 min Q&A; preliminary 17:30, finalists 18:00, awards 18:30 | kickoff talk (KICKOFF.md) · README.md |
+| Technical failures | On internet, power or third-party outages the organizers may pause the clock, extend deadlines or judge on the progress made: keep the Plan B video current | T&C §11 |
+| Conduct | Immediate disqualification for harassment, offensive content, disruptive behavior or breaking event rules | T&C §7 |
+| Prizes | Cash from Kavak, split equally among the team; taxed at source, CFDI issued | T&C §3 |
 
 ## Plan B
 - A video of the whole flow at `<path>` (v1 at T−50%, final at T−2 h). Use it if `<network, mic, external API>` fails.
@@ -58,7 +63,7 @@ Autonomy: yes
 Auto-Merge: yes
 Review-Mode: claims
 Plan-Channel: claims
-Freeze-Epoch: 1794264030
+Freeze-Epoch: 1794265200
 Lease-Seconds: 2700
 Review-Lease-Seconds: 14400
 Events-Per-Session: 100
