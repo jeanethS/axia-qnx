@@ -143,3 +143,15 @@ def test_renders_html_without_server_and_empty_state(tmp_path):
     assert "<script" in html and "</html>" in html
     payload = html.split("window.SUMMARY = ", 1)[1].split(";\n", 1)[0]
     assert json.loads(payload)["versions"] == []
+
+
+def test_skips_malformed_jsonl_line(tmp_path, capsys):
+    runs = write_runs(tmp_path, [line("img_a", "v1", 0, 0.5), line("img_b", "v1", 0, 0.7)])
+    path = next(runs.glob("*.jsonl"))
+    with path.open("a", encoding="utf-8") as f:
+        f.write('{"run_id": "cortada", "task_id"\n')
+    summary = report.build_summary(runs, tmp_path / "none.json")
+
+    assert summary["skipped_lines"] == [f"{path.name}:3"]
+    assert by_version(summary, "v1")["images"] == 2
+    assert f"{path.name}:3" in capsys.readouterr().err
