@@ -16,6 +16,7 @@ from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
+THRESHOLD = 0.6
 PLACEHOLDER = "window.SUMMARY = null;\n"
 
 
@@ -99,7 +100,7 @@ def _version_stats(version, rows):
     tokens = [r["tokens"] for r in rows if r.get("tokens") is not None]
     success = defaultdict(list)
     for r in rows:
-        success[r.get("seed")].append(1.0 if r.get("success") else 0.0)
+        success[r.get("seed")].append(1.0 if r["macro_f1"] >= THRESHOLD else 0.0)
     return {
         "version": version,
         "images": len({r["task_id"] for r in rows}),
@@ -121,7 +122,7 @@ def _case_side(version, rows):
     side = {
         "version": version,
         "macro_f1": mean(r["macro_f1"] for r in rows),
-        "successes": sum(1 for r in rows if r.get("success")),
+        "successes": sum(1 for r in rows if r["macro_f1"] >= THRESHOLD),
         "runs": len(rows),
         "expected": None, "predicted": None, "missed": None, "invented": None,
         "discount_mxn": first.get("discount_mxn"),
