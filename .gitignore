@@ -16,3 +16,5 @@ data/raw/
 finetune/data/
 hitl/
 demo/dictamen.mp3
+demo/dictamen-corregido.json
+demo/correcciones.jsonl

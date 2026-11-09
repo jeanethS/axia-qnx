@@ -80,3 +80,9 @@ def test_correction_handles_several_clauses_and_reports_what_it_missed():
 def test_added_finding_without_table_price_is_read_as_pending():
     fixed, _, _ = voz.apply_correction(base(), "agrega corrosión en el techo", VIEW)
     assert "Techo: corrosión, precio pendiente." in voz.dictamen_text(fixed)
+
+
+def test_correction_splits_orders_joined_by_y_as_transcription_writes_them():
+    fixed, done, unclear = voz.apply_correction(base(), "Quita la placa y te faltó un rayón en la puerta delantera", VIEW)
+    assert pairs(fixed) == [("Hood", "Dent"), ("Front-door", "Scratch")]
+    assert done == ["quité placa", "agregué rayón en puerta delantera"] and unclear == []
