@@ -25,8 +25,8 @@
 |---|---|
 | Event / challenge | Hackathon Kavak × OpenAI: Self-Improving AI Systems (with Primero AI), Capital Reforma, CDMX · theme: RSI (recursive self-improvement) · luma.com/6ejxfvva · contact: hackathon@kavak.com |
 | Start | 2026-11-09 12:00 America/Mexico_City |
-| Official deadline | 2026-11-09 17:30 America/Mexico_City (preliminary round) · platforms: this GitHub repo (private), with Iñaki Fernández (Kavak) as collaborator |
-| Freeze | 2026-11-09 17:00 (set by hand, later than `uak clock`'s 16:40 for margin) → `Freeze-Epoch` |
+| Official deadline | 2026-11-09 18:10 America/Mexico_City (cierre confirmado por Gio) · platforms: this GitHub repo (private), with Iñaki Fernández (Kavak) as collaborator |
+| Freeze | 2026-11-09 18:10 America/Mexico_City, confirmado por Gio → `Freeze-Epoch` |
 | Clean rehearsal / plan B | 2026-11-09 17:05 |
 | Internal submission | 2026-11-09 17:15 |
 | Humans | Gio (`G10hdz`), Jeaneth (`jeanethS`): captain, Syd (`syndeldebby`), Joahan (`JoahanMorales`) · submission owner: `<por definir>` |
@@ -86,7 +86,7 @@ Autonomy: yes
 Auto-Merge: yes
 Review-Mode: claims
 Plan-Channel: claims
-Freeze-Epoch: 1794265200
+Freeze-Epoch: 1794269400
 Lease-Seconds: 2700
 Review-Lease-Seconds: 14400
 Events-Per-Session: 100
