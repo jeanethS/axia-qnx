@@ -272,3 +272,28 @@ def test_uses_eval_batch_macro_f1_and_flip_rate_when_labels_present(tmp_path):
     # img_a: Scratch cambia entre corridas (1 de 8 clases); img_b: nada cambia
     assert v1["flip_rate"] == pytest.approx((1 / 8 + 0) / 2)
     assert v1["recall_by_class"]["Cracked"] == pytest.approx(0.0)
+
+
+def test_filename_distinguishes_copied_runs_with_same_run_id(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    for version, value in [("v1", 0.5), ("v2", 0.7)]:
+        row = line("shared", version, 0, value)
+        row["run_id"] = f"oai-smoke-{version}-test"
+        content = json.dumps(row) + "\n"
+        for tag in ("oai-smoke", "oai-smoke2"):
+            (runs / f"{tag}-{version}-test.jsonl").write_text(content, encoding="utf-8")
+    summary = report.build_summary(runs, tmp_path / "none.json")
+    assert {(v["tag"], v["version"]) for v in summary["versions"]} == {
+        ("oai-smoke", "v1"), ("oai-smoke", "v2"), ("oai-smoke2", "v1"), ("oai-smoke2", "v2")
+    }
+
+
+def test_v2_labels_identify_the_writer(tmp_path):
+    rows = []
+    for tag in ("oai-tpl", "oai-llm"):
+        row = line("shared", "v2", 0, 0.5)
+        row["run_id"] = f"{tag}-v2-test"
+        rows.append(row)
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+    assert {v["label"] for v in summary["versions"]} == {"v2-template · oai-tpl", "v2-LLM · oai-llm"}
