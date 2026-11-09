@@ -205,3 +205,14 @@ def test_rejected_candidate_keeps_v1_as_champion(tmp_path):
     assert summary["gate"]["promoted"] is False
     champion = json.loads((tmp_path / "versions" / "champion-t.json").read_text())
     assert champion["champion"] == "v1"
+
+
+def test_gate_compares_last_generation_against_v1(tmp_path):
+    cfg, _ = make_world(tmp_path)
+    with_val(cfg)
+    cfg.generations = 2
+    summary = loop.run(cfg)
+    assert summary["gate"]["candidate"] == "v3"
+    val_versions = {l["version"] for l in read_runs(tmp_path) if l["run_id"].endswith("-val")}
+    assert val_versions == {"v1", "v3"}
+    assert json.loads((tmp_path / "versions" / "champion-t.json").read_text())["champion"] == "v3"

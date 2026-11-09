@@ -1,9 +1,9 @@
 """Loop completo: v1 en test, rondas de aprendizaje en dev, builder genera v2, v2 en test y ablación.
 
 Uso:
-    uv run python loop.py --dev-n 20 --test-n 20 --rounds 1 --seeds 3
-    uv run python loop.py --dev-n 20 --val-n 100 ...   compuerta: v2 reemplaza a v1 solo si gana en 100 imágenes dev
-                                                        que el auditor no vio (versions/champion-<tag>.json)
+    uv run python loop.py --dev-n 20 --test-n 20 --rounds 1 --seeds 3 [--generations 2]   # 2: v2 aprende y genera v3
+    uv run python loop.py --dev-n 20 --val-n 100 ...   compuerta: la última versión reemplaza a v1 solo si gana en
+                                                        100 imágenes dev que el auditor no vio (versions/champion-<tag>.json)
 Modelo local (sin key): OPENAI_BASE_URL=http://localhost:11434/v1 INSPECTOR_MODEL=qwen3-vl:8b uv run python loop.py ...
 
 Todo paso de este archivo es automático: human_intervention queda en null. El auditor solo recibe casos dev.
@@ -45,6 +45,7 @@ class Config:
     run_tag: str
     writer: Callable = template_writer
     image_paths: dict = field(default_factory=dict)
+    generations: int = 1
     val_n: int = 0
 
 
@@ -152,15 +153,7 @@ def run(cfg):
     for name, content in files.items():
         safe_write(v2_dir, name, content)
     summary["v2"] = summarize(run_version(cfg, "v2", build_prompt(v2_dir, None), test_ids, "test"))
-
-    if val_ids:  # decide solo con val; test no participa
-        champion = run_version(cfg, "v1", build_prompt(v1_dir, None), val_ids, "dev", label="val")
-        candidate = run_version(cfg, "v2", build_prompt(v2_dir, None), val_ids, "dev", label="val")
-        gate = {"val_n": len(val_ids), **paired_gate(champion, candidate)}
-        summary["gate"] = gate
-        (root / "versions" / f"champion-{cfg.run_tag}.json").write_text(
-            json.dumps({"champion": "v2" if gate["promoted"] else "v1", "gate": gate}, indent=2) + "\n",
-            encoding="utf-8")
+    summary["lessons_by_generation"] = {"v2": [l["id"] for l in lessons]}
 
     if lessons:
         target = max(lessons, key=lambda l: len(l["evidence"]))["id"]
@@ -170,6 +163,35 @@ def run(cfg):
         ablated_prompt = build_prompt(v2_dir / "ablations" / target, None)
         summary["ablation"] = {"lesson": target,
                                **summarize(run_version(cfg, "v2", ablated_prompt, test_ids, "test", ablation=target))}
+
+    # Generaciones siguientes: la versión anterior vuelve a aprender en dev y el builder genera la nueva
+    # con todas las lecciones (heredadas + nuevas), desde el mismo prompt base y con el mismo presupuesto.
+    prev_dir, round_ = v2_dir, cfg.rounds
+    for gen in range(3, cfg.generations + 2):
+        prev = f"v{gen - 1}"
+        for _ in range(cfg.rounds):
+            round_ += 1
+            results = run_version(cfg, f"{prev}-r{round_}", build_prompt(prev_dir, None), dev_ids, "dev")
+            cases = [{"image_id": raw.image_id, "raw": raw, "expected": sorted(gold)} for raw, _, gold, _ in results]
+            standard = audit(cases, standard, dev_ids, dev_view(cfg.price_rows), cfg.writer, round_)
+            save_standard(standard_path, standard)
+        lessons = standard.get("lessons", [])
+        gen_dir = root / "versions" / f"v{gen}"
+        for name, content in generate_from_template(base_prompt, lessons).items():
+            safe_write(gen_dir, name, content)
+        summary[f"v{gen}"] = summarize(run_version(cfg, f"v{gen}", build_prompt(gen_dir, None), test_ids, "test"))
+        summary["lessons_by_generation"][f"v{gen}"] = [l["id"] for l in lessons]
+        prev_dir = gen_dir
+
+    if val_ids:  # la última versión contra v1, solo con val; test no participa
+        last = prev_dir.name
+        champion = run_version(cfg, "v1", build_prompt(v1_dir, None), val_ids, "dev", label="val")
+        candidate = run_version(cfg, last, build_prompt(prev_dir, None), val_ids, "dev", label="val")
+        gate = {"val_n": len(val_ids), "candidate": last, **paired_gate(champion, candidate)}
+        summary["gate"] = gate
+        (root / "versions" / f"champion-{cfg.run_tag}.json").write_text(
+            json.dumps({"champion": last if gate["promoted"] else "v1", "gate": gate}, indent=2) + "\n",
+            encoding="utf-8")
     return summary
 
 
@@ -196,10 +218,12 @@ def main():
     parser.add_argument("--test-n", type=int, default=20)
     parser.add_argument("--rounds", type=int, default=1)
     parser.add_argument("--val-n", type=int, default=0,
-                        help="imágenes dev que el auditor no ve, para decidir si v2 reemplaza a v1 (0 = sin compuerta)")
+                        help="imágenes dev que el auditor no ve, para decidir si la última versión reemplaza a v1 (0 = sin compuerta)")
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--model", default=os.environ.get("INSPECTOR_MODEL", MODEL))
     parser.add_argument("--tag", default=time.strftime("%H%M"))
+    parser.add_argument("--generations", type=int, default=1,
+                        help="1 = v1 -> v2; 2 = además v2 aprende en dev y genera v3")
     parser.add_argument("--writer", choices=["template", "calibrated", "llm"], default="template",
                         help="quién escribe las lecciones del auditor")
     args = parser.parse_args()
@@ -210,7 +234,8 @@ def main():
                  price_rows=load_prices(ROOT / "data" / "precios.csv"), dev_n=args.dev_n, test_n=args.test_n,
                  rounds=args.rounds, seeds=list(range(args.seeds)), model=args.model, max_tokens=MAX_TOKENS,
                  client_factory=real_client_factory(args.model, MAX_TOKENS, image_paths), run_tag=args.tag,
-                 image_paths=image_paths, writer=pick_writer(args.writer, args.model, MAX_TOKENS), val_n=args.val_n)
+                 image_paths=image_paths, writer=pick_writer(args.writer, args.model, MAX_TOKENS),
+                 generations=args.generations, val_n=args.val_n)
     print(json.dumps(run(cfg), ensure_ascii=False, indent=1))
 
 
