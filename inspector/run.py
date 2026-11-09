@@ -62,8 +62,16 @@ class StrandsVisionClient:
     def inspect(self, image_id):
         path = Path(self.image_path_for(image_id))
         image = {"image": {"format": IMAGE_FORMATS[path.suffix.lower()], "source": {"bytes": path.read_bytes()}}}
-        self.agent.messages.clear()
-        result = self.agent.structured_output(InspectionResult, [{"text": f"image_id: {image_id}"}, image])
+        from openai import LengthFinishReasonError
+
+        for attempt in (1, 2):
+            self.agent.messages.clear()
+            try:
+                result = self.agent.structured_output(InspectionResult, [{"text": f"image_id: {image_id}"}, image])
+                break
+            except LengthFinishReasonError:  # el modelo se cicló hasta max_tokens; un reintento suele bastar
+                if attempt == 2:
+                    raise
         return result.model_copy(update={"image_id": image_id})
 
 
