@@ -1,4 +1,5 @@
 import json
+from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
@@ -89,3 +90,43 @@ def test_empty_api_key_falls_back_for_local_models(monkeypatch):
     monkeypatch.setenv("OPENAI_BASE_URL", "http://localhost:11434/v1")
     args = openai_client_args()
     assert args["api_key"] and args["base_url"] == "http://localhost:11434/v1"
+
+
+class _TruncatingAgent:
+    """Agente que se queda sin tokens las primeras `failures` veces, como qwen cuando se cicla."""
+
+    def __init__(self, failures):
+        self.failures, self.calls, self.messages = failures, 0, []
+
+    def structured_output(self, model, prompt):
+        import openai
+
+        self.calls += 1
+        if self.calls <= self.failures:
+            raise openai.LengthFinishReasonError(completion=SimpleNamespace(usage=None))
+        return InspectionResult(image_id="otro", findings=[], discount_mxn=0)
+
+
+def _client_with(agent, tmp_path):
+    from inspector.run import StrandsVisionClient
+
+    image = tmp_path / "foto.jpg"
+    image.write_bytes(b"jpg")
+    client = object.__new__(StrandsVisionClient)
+    client.agent, client.image_path_for = agent, lambda _id: image
+    return client
+
+
+def test_retries_once_when_model_runs_out_of_tokens(tmp_path):
+    agent = _TruncatingAgent(failures=1)
+    result = _client_with(agent, tmp_path).inspect("foto.jpg")
+    assert agent.calls == 2 and result.image_id == "foto.jpg"
+
+
+def test_gives_up_after_second_truncation(tmp_path):
+    import openai
+
+    agent = _TruncatingAgent(failures=2)
+    with pytest.raises(openai.LengthFinishReasonError):
+        _client_with(agent, tmp_path).inspect("foto.jpg")
+    assert agent.calls == 2
