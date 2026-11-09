@@ -1,0 +1,814 @@
+{"image_id": "Car damages 101.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 101.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 102.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 102.jpg", "labels": ["Broken part", "Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 103.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 103.png", "labels": ["Broken part", "Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 104.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 104.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 105.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 105.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 106.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 106.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1061.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1061.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1062.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1062.png", "labels": ["Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 1063.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1063.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1064.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1064.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking"]}
+{"image_id": "Car damages 1065.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1065.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1066.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1066.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1067.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1067.jpg", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1068.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1068.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Paint chip"]}
+{"image_id": "Car damages 1069.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1069.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 107.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 107.png", "labels": ["Scratch"]}
+{"image_id": "Car damages 1070.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1070.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1071.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1071.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1072.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1072.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1073.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1073.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1074.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1074.png", "labels": ["Dent"]}
+{"image_id": "Car damages 1075.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1075.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1076.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1076.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1077.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1077.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1078.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1078.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1079.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1079.jpg", "labels": ["Missing part", "Paint chip"]}
+{"image_id": "Car damages 108.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 108.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1080.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1080.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1081.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1081.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1082.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1082.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1083.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1083.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1084.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1084.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1085.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1085.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1086.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1086.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1087.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1087.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1088.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1088.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1089.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1089.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 109.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 109.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1090.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1090.png", "labels": ["Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1091.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1091.jpg", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1092.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1092.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1093.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1093.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1094.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1094.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 112.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 112.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 113.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 113.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 114.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 114.jpg", "labels": ["Broken part", "Cracked", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1143.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1143.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1144.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1144.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1145.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1145.jpg", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1146.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1146.png", "labels": ["Broken part", "Cracked", "Dent"]}
+{"image_id": "Car damages 1147.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1147.png", "labels": ["Broken part", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1148.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1148.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1149.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1149.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 115.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 115.png", "labels": ["Dent"]}
+{"image_id": "Car damages 1150.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1150.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1151.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1151.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1152.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1152.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1153.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1153.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1154.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1154.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1155.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1155.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1156.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1156.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1157.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1157.jpg", "labels": ["Broken part", "Corrosion", "Missing part"]}
+{"image_id": "Car damages 1158.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1158.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1159.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1159.png", "labels": ["Dent"]}
+{"image_id": "Car damages 116.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 116.png", "labels": ["Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 1160.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1160.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1161.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1161.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1162.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1162.png", "labels": ["Broken part", "Cracked", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1163.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1163.png", "labels": ["Broken part", "Corrosion", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1164.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1164.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1165.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1165.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 1166.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1166.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1167.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1167.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1168.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1168.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1169.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1169.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 117.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 117.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 1170.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1170.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1171.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1171.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1172.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1172.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1173.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1173.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1174.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1174.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1175.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1175.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1176.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1176.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1177.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1177.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1178.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1178.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1179.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1179.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 118.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 118.png", "labels": ["Broken part", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1180.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1180.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1181.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1181.jpg", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1182.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1182.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1183.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1183.png", "labels": ["Paint chip"]}
+{"image_id": "Car damages 1184.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1184.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1185.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1185.png", "labels": ["Broken part", "Corrosion", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1186.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1186.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1187.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1187.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1188.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1188.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1189.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1189.png", "labels": ["Dent"]}
+{"image_id": "Car damages 119.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 119.png", "labels": ["Cracked", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1190.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1190.png", "labels": ["Broken part", "Cracked", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1191.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1191.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1192.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1192.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1193.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1193.jpg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1194.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1194.png", "labels": ["Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1195.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1195.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1196.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1196.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1197.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1197.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1198.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1198.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1199.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1199.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 120.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 120.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1200.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1200.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1201.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1201.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1202.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1202.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part"]}
+{"image_id": "Car damages 1203.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1203.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1204.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1204.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1205.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1205.jpg", "labels": ["Broken part", "Cracked", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1206.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1206.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1207.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1207.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 1208.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1208.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1209.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1209.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 121.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 121.png", "labels": ["Broken part", "Corrosion", "Dent"]}
+{"image_id": "Car damages 1210.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1210.png", "labels": ["Broken part", "Cracked", "Missing part"]}
+{"image_id": "Car damages 1211.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1211.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1212.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1212.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1213.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1213.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 1214.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1214.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1215.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1215.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1216.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1216.png", "labels": ["Scratch"]}
+{"image_id": "Car damages 1217.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1217.jpg", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1218.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1218.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1219.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1219.png", "labels": ["Broken part", "Cracked", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 122.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 122.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1220.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1220.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part"]}
+{"image_id": "Car damages 1221.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1221.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 1222.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1222.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1223.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1223.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1224.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1224.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1225.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1225.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 1226.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1226.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1227.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1227.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1228.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1228.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1229.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1229.jpg", "labels": ["Dent"]}
+{"image_id": "Car damages 123.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 123.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1230.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1230.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1231.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1231.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1232.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1232.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1233.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1233.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1234.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1234.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1235.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1235.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1236.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1236.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1237.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1237.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1238.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1238.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1239.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1239.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 124.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 124.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1240.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1240.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1241.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1241.jpg", "labels": ["Broken part", "Paint chip"]}
+{"image_id": "Car damages 1242.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1242.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1243.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1243.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1244.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1244.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1245.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1245.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1246.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1246.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1247.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1247.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1248.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1248.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1249.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1249.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 125.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 125.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1250.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1250.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1251.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1251.png", "labels": ["Broken part", "Corrosion", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1252.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1252.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1253.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1253.jpg", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1254.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1254.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1255.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1255.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1256.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1256.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1257.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1257.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1258.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1258.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1259.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1259.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip"]}
+{"image_id": "Car damages 126.jpeg", "image": "data/raw/Car parts dataset/File1/img/Car damages 126.jpeg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1260.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1260.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1261.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1261.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1262.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1262.png", "labels": ["Corrosion", "Dent"]}
+{"image_id": "Car damages 1263.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1263.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1264.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1264.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1266.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1266.jpg", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 1267.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1267.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1268.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1268.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1269.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1269.png", "labels": ["Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 127.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 127.jpg", "labels": ["Broken part", "Cracked", "Dent"]}
+{"image_id": "Car damages 1270.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1270.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 1271.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1271.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1272.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1272.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1273.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1273.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1274.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1274.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 1275.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1275.png", "labels": ["Missing part"]}
+{"image_id": "Car damages 1276.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1276.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 1277.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1277.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1278.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1278.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 1279.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1279.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 128.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 128.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1280.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1280.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1281.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1281.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1282.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1282.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1283.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1283.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1284.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1284.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1285.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1285.png", "labels": ["Corrosion", "Scratch"]}
+{"image_id": "Car damages 1286.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1286.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1287.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1287.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1288.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1288.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 1289.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1289.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 129.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 129.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1290.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1290.png", "labels": ["Broken part", "Flaking", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1291.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1291.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1292.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1292.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 130.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 130.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 131.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 131.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 132.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 132.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1323.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1323.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1324.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1324.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 1325.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1325.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1326.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1326.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 1327.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1327.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 1328.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1328.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1329.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1329.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 133.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 133.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 1330.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1330.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1331.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1331.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1332.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1332.png", "labels": ["Corrosion", "Missing part"]}
+{"image_id": "Car damages 1333.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1333.png", "labels": ["Broken part", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1334.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1334.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1335.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1335.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 1336.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1336.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1337.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1337.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1338.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1338.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1339.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1339.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 134.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 134.png", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 1340.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1340.jpg", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1341.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1341.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1342.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1342.png", "labels": ["Corrosion", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1343.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1343.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1344.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1344.png", "labels": ["Broken part", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1345.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1345.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1346.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1346.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1347.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1347.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1348.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1348.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 1349.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1349.png", "labels": ["Broken part", "Corrosion", "Flaking", "Paint chip"]}
+{"image_id": "Car damages 135.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 135.png", "labels": ["Broken part", "Corrosion", "Missing part", "Scratch"]}
+{"image_id": "Car damages 1350.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1350.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 1351.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 1351.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 1352.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 1352.jpg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 136.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 136.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 137.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 137.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 138.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 138.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 139.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 139.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 140.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 140.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 141.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 141.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 142.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 142.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 143.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 143.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 154.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 154.png", "labels": ["Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 155.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 155.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 156.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 156.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 157.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 157.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 158.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 158.png", "labels": ["Corrosion", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 159.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 159.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 160.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 160.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 161.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 161.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 162.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 162.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 163.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 163.png", "labels": ["Corrosion", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 164.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 164.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 165.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 165.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 166.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 166.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 167.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 167.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 168.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 168.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 169.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 169.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 170.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 170.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 171.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 171.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 172.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 172.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 173.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 173.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 174.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 174.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 175.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 175.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 176.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 176.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip"]}
+{"image_id": "Car damages 177.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 177.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 178.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 178.png", "labels": ["Broken part", "Corrosion", "Cracked", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 179.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 179.png", "labels": ["Broken part", "Paint chip"]}
+{"image_id": "Car damages 180.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 180.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 181.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 181.png", "labels": ["Broken part", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 182.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 182.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 183.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 183.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 184.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 184.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 185.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 185.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip"]}
+{"image_id": "Car damages 186.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 186.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 187.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 187.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 188.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 188.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 189.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 189.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 190.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 190.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 191.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 191.png", "labels": ["Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 192.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 192.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 193.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 193.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 194.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 194.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 195.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 195.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 196.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 196.png", "labels": ["Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 197.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 197.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 198.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 198.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 199.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 199.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 200.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 200.png", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 201.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 201.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 202.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 202.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 203.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 203.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 204.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 204.png", "labels": ["Broken part", "Flaking"]}
+{"image_id": "Car damages 205.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 205.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 206.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 206.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 207.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 207.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 208.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 208.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 209.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 209.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 210.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 210.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 211.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 211.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 212.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 212.jpg", "labels": ["Broken part", "Dent", "Flaking"]}
+{"image_id": "Car damages 213.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 213.png", "labels": ["Broken part", "Flaking", "Paint chip"]}
+{"image_id": "Car damages 214.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 214.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 215.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 215.png", "labels": ["Broken part", "Flaking", "Missing part"]}
+{"image_id": "Car damages 216.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 216.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 217.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 217.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 218.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 218.png", "labels": ["Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 219.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 219.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 220.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 220.jpg", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 221.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 221.png", "labels": ["Broken part", "Corrosion", "Dent"]}
+{"image_id": "Car damages 222.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 222.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 223.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 223.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 224.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 224.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 225.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 225.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 226.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 226.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 227.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 227.png", "labels": ["Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 228.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 228.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 229.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 229.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 230.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 230.png", "labels": ["Broken part", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 231.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 231.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 232.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 232.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 233.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 233.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 234.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 234.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 236.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 236.jpg", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 237.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 237.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 238.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 238.jpg", "labels": ["Broken part", "Corrosion", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 239.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 239.png", "labels": ["Broken part", "Cracked", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 240.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 240.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 241.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 241.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 242.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 242.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 243.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 243.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 244.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 244.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 245.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 245.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 246.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 246.jpg", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 247.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 247.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 248.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 248.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 249.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 249.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 250.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 250.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 251.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 251.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 252.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 252.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 253.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 253.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 254.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 254.png", "labels": ["Scratch"]}
+{"image_id": "Car damages 255.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 255.jpg", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 256.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 256.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 257.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 257.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 258.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 258.png", "labels": ["Broken part", "Corrosion", "Missing part", "Scratch"]}
+{"image_id": "Car damages 259.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 259.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 260.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 260.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 261.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 261.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 262.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 262.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 263.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 263.jpg", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 264.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 264.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 265.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 265.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 266.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 266.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 267.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 267.png", "labels": ["Flaking", "Missing part"]}
+{"image_id": "Car damages 268.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 268.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 269.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 269.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 270.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 270.png", "labels": ["Corrosion", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 271.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 271.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 272.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 272.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 273.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 273.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 274.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 274.png", "labels": ["Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 275.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 275.png", "labels": ["Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 276.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 276.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 277.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 277.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 278.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 278.jpg", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 279.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 279.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 280.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 280.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 281.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 281.png", "labels": ["Cracked", "Missing part"]}
+{"image_id": "Car damages 282.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 282.png", "labels": ["Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 283.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 283.png", "labels": ["Broken part", "Corrosion"]}
+{"image_id": "Car damages 284.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 284.png", "labels": ["Cracked", "Missing part", "Scratch"]}
+{"image_id": "Car damages 285.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 285.jpg", "labels": ["Broken part", "Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 286.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 286.png", "labels": ["Corrosion", "Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 287.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 287.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 288.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 288.png", "labels": ["Broken part", "Corrosion", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 289.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 289.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 290.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 290.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 291.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 291.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 292.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 292.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 293.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 293.png", "labels": ["Corrosion", "Missing part", "Scratch"]}
+{"image_id": "Car damages 294.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 294.jpg", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 295.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 295.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 296.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 296.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 297.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 297.png", "labels": ["Corrosion", "Missing part"]}
+{"image_id": "Car damages 298.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 298.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 299.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 299.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 300.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 300.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 301.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 301.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 302.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 302.jpg", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 303.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 303.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 304.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 304.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 305.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 305.png", "labels": ["Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 306.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 306.png", "labels": ["Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 307.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 307.png", "labels": ["Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 308.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 308.jpg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 309.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 309.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 310.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 310.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 311.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 311.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 312.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 312.png", "labels": ["Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 313.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 313.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 314.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 314.png", "labels": ["Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 315.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 315.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 316.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 316.png", "labels": ["Cracked", "Missing part"]}
+{"image_id": "Car damages 318.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 318.jpg", "labels": ["Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 319.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 319.png", "labels": ["Cracked", "Flaking", "Scratch"]}
+{"image_id": "Car damages 320.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 320.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 321.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 321.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 322.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 322.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 323.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 323.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 324.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 324.png", "labels": ["Broken part", "Cracked", "Missing part", "Scratch"]}
+{"image_id": "Car damages 325.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 325.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 386.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 386.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 387.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 387.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 388.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 388.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 389.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 389.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 390.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 390.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 391.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 391.png", "labels": ["Corrosion"]}
+{"image_id": "Car damages 392.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 392.jpg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 393.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 393.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 394.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 394.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 395.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 395.png", "labels": ["Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 396.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 396.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 397.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 397.png", "labels": ["Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 398.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 398.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 399.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 399.png", "labels": ["Cracked", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 400.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 400.png", "labels": ["Corrosion", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 401.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 401.png", "labels": ["Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 402.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 402.jpg", "labels": ["Broken part", "Flaking"]}
+{"image_id": "Car damages 403.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 403.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 404.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 404.png", "labels": ["Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 405.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 405.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 406.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 406.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 407.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 407.png", "labels": ["Broken part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 408.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 408.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 409.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 409.png", "labels": ["Broken part", "Cracked", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 410.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 410.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 411.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 411.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 413.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 413.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 414.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 414.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 415.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 415.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 416.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 416.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 417.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 417.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 418.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 418.png", "labels": ["Corrosion", "Scratch"]}
+{"image_id": "Car damages 419.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 419.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 420.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 420.png", "labels": ["Missing part"]}
+{"image_id": "Car damages 421.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 421.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part"]}
+{"image_id": "Car damages 422.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 422.png", "labels": ["Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 423.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 423.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 424.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 424.png", "labels": ["Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 425.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 425.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 426.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 426.png", "labels": ["Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 427.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 427.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 428.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 428.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 429.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 429.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 430.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 430.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 431.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 431.png", "labels": ["Dent", "Missing part"]}
+{"image_id": "Car damages 432.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 432.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 433.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 433.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 434.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 434.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 435.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 435.jpg", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 436.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 436.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 437.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 437.png", "labels": ["Broken part", "Corrosion", "Missing part"]}
+{"image_id": "Car damages 438.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 438.png", "labels": ["Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 439.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 439.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 440.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 440.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 441.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 441.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 442.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 442.jpg", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 443.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 443.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 444.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 444.png", "labels": ["Corrosion", "Dent", "Flaking"]}
+{"image_id": "Car damages 445.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 445.png", "labels": ["Paint chip", "Scratch"]}
+{"image_id": "Car damages 446.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 446.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 447.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 447.png", "labels": ["Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 448.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 448.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 449.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 449.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 450.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 450.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 451.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 451.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 452.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 452.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 453.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 453.jpg", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 454.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 454.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 455.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 455.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 456.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 456.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 457.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 457.png", "labels": ["Broken part", "Cracked", "Missing part"]}
+{"image_id": "Car damages 458.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 458.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 459.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 459.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 460.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 460.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 461.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 461.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 462.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 462.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 463.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 463.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 464.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 464.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 465.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 465.jpg", "labels": ["Broken part", "Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 466.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 466.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 467.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 467.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 468.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 468.png", "labels": ["Broken part", "Cracked", "Missing part"]}
+{"image_id": "Car damages 469.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 469.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 470.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 470.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 471.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 471.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 472.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 472.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 473.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 473.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 474.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 474.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 475.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 475.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 476.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 476.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 477.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 477.jpg", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 478.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 478.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 479.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 479.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 480.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 480.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 481.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 481.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 482.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 482.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 483.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 483.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 484.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 484.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 485.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 485.png", "labels": ["Broken part", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 486.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 486.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 487.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 487.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 488.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 488.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 489.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 489.jpg", "labels": ["Broken part", "Corrosion", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 490.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 490.png", "labels": ["Broken part", "Paint chip"]}
+{"image_id": "Car damages 491.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 491.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 492.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 492.png", "labels": ["Dent"]}
+{"image_id": "Car damages 493.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 493.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 494.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 494.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 495.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 495.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 496.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 496.png", "labels": ["Broken part", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 497.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 497.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 498.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 498.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 499.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 499.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 500.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 500.png", "labels": ["Cracked", "Flaking", "Missing part"]}
+{"image_id": "Car damages 501.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 501.jpg", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 502.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 502.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 503.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 503.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 504.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 504.png", "labels": ["Broken part", "Corrosion", "Missing part"]}
+{"image_id": "Car damages 505.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 505.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 506.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 506.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 598.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 598.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 599.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 599.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 600.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 600.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 601.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 601.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 602.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 602.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 603.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 603.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 604.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 604.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 605.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 605.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 606.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 606.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 607.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 607.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 608.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 608.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 609.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 609.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 610.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 610.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 611.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 611.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 612.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 612.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 613.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 613.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 614.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 614.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 615.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 615.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 616.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 616.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 617.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 617.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 618.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 618.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 619.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 619.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 620.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 620.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 621.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 621.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 622.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 622.png", "labels": ["Scratch"]}
+{"image_id": "Car damages 623.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 623.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 624.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 624.jpg", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 625.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 625.png", "labels": ["Broken part", "Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 626.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 626.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 627.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 627.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part"]}
+{"image_id": "Car damages 628.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 628.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 629.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 629.png", "labels": ["Dent", "Missing part"]}
+{"image_id": "Car damages 630.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 630.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 631.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 631.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 632.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 632.png", "labels": ["Dent", "Missing part"]}
+{"image_id": "Car damages 633.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 633.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 634.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 634.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 635.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 635.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 636.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 636.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 637.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 637.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 638.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 638.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 639.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 639.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 640.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 640.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 641.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 641.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 642.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 642.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 643.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 643.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 644.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 644.png", "labels": ["Missing part", "Paint chip"]}
+{"image_id": "Car damages 645.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 645.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 646.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 646.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 647.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 647.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 648.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 648.jpg", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 649.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 649.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 650.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 650.jpg", "labels": ["Corrosion", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 651.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 651.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 652.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 652.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 653.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 653.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 654.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 654.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 655.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 655.png", "labels": ["Broken part", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 656.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 656.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 657.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 657.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 688.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 688.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 689.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 689.png", "labels": ["Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 690.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 690.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 691.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 691.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 692.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 692.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 693.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 693.png", "labels": ["Broken part", "Paint chip"]}
+{"image_id": "Car damages 694.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 694.png", "labels": ["Broken part", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 695.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 695.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 696.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 696.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 697.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 697.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 698.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 698.jpg", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 699.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 699.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 700.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 700.png", "labels": ["Flaking"]}
+{"image_id": "Car damages 701.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 701.png", "labels": ["Corrosion", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 702.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 702.png", "labels": ["Broken part", "Cracked", "Dent", "Flaking", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 703.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 703.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 704.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 704.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 705.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 705.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 706.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 706.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 707.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 707.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 708.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 708.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 709.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 709.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 710.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 710.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 711.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 711.png", "labels": ["Corrosion", "Flaking", "Missing part"]}
+{"image_id": "Car damages 712.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 712.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 713.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 713.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 714.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 714.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 715.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 715.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 716.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 716.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 717.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 717.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 758.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 758.jpg", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 759.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 759.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 760.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 760.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 761.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 761.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 762.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 762.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 763.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 763.png", "labels": ["Broken part", "Dent", "Flaking"]}
+{"image_id": "Car damages 764.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 764.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 765.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 765.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 766.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 766.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 767.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 767.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 768.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 768.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 769.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 769.png", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 771.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 771.jpg", "labels": ["Broken part", "Paint chip"]}
+{"image_id": "Car damages 772.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 772.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 773.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 773.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 774.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 774.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 775.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 775.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 776.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 776.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 777.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 777.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 778.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 778.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 779.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 779.png", "labels": ["Broken part", "Flaking", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 780.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 780.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 781.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 781.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 782.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 782.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 783.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 783.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 784.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 784.png", "labels": ["Broken part", "Flaking"]}
+{"image_id": "Car damages 785.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 785.jpg", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 786.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 786.png", "labels": ["Broken part", "Corrosion", "Dent"]}
+{"image_id": "Car damages 787.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 787.png", "labels": ["Broken part", "Corrosion", "Paint chip"]}
+{"image_id": "Car damages 788.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 788.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 789.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 789.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 790.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 790.png", "labels": ["Broken part", "Flaking", "Missing part"]}
+{"image_id": "Car damages 791.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 791.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 792.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 792.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 793.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 793.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 794.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 794.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 795.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 795.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 796.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 796.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 797.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 797.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 798.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 798.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 799.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 799.png", "labels": ["Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 800.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 800.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 801.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 801.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 802.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 802.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 803.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 803.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 804.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 804.png", "labels": ["Broken part", "Cracked", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 805.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 805.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 806.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 806.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 807.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 807.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 808.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 808.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 809.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 809.jpg", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 810.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 810.png", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 811.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 811.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 812.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 812.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 813.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 813.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 814.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 814.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 815.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 815.png", "labels": ["Dent", "Missing part"]}
+{"image_id": "Car damages 816.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 816.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 817.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 817.png", "labels": ["Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 818.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 818.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 849.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 849.png", "labels": ["Paint chip", "Scratch"]}
+{"image_id": "Car damages 850.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 850.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 851.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 851.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 852.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 852.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 853.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 853.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 854.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 854.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 855.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 855.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 856.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 856.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 857.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 857.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 858.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 858.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 859.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 859.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 860.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 860.png", "labels": ["Missing part", "Scratch"]}
+{"image_id": "Car damages 861.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 861.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 862.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 862.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 863.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 863.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 864.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 864.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 865.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 865.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 866.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 866.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 867.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 867.png", "labels": ["Broken part", "Cracked", "Dent", "Flaking"]}
+{"image_id": "Car damages 868.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 868.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 869.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 869.jpg", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 870.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 870.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 871.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 871.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 872.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 872.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 873.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 873.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 874.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 874.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 875.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 875.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 876.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 876.png", "labels": ["Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 877.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 877.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 878.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 878.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 879.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 879.png", "labels": ["Broken part", "Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 880.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 880.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 881.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 881.jpg", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 882.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 882.png", "labels": ["Cracked", "Dent", "Missing part"]}
+{"image_id": "Car damages 883.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 883.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 884.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 884.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 885.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 885.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 886.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 886.png", "labels": ["Broken part", "Dent"]}
+{"image_id": "Car damages 887.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 887.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 888.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 888.png", "labels": ["Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 889.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 889.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 890.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 890.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 891.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 891.png", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 892.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 892.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 894.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 894.jpg", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 895.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 895.png", "labels": ["Cracked", "Dent", "Scratch"]}
+{"image_id": "Car damages 896.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 896.jpg", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 897.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 897.png", "labels": ["Broken part", "Cracked", "Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 898.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 898.png", "labels": ["Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 899.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 899.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 900.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 900.png", "labels": ["Flaking", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 901.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 901.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 902.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 902.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 903.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 903.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking"]}
+{"image_id": "Car damages 904.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 904.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 905.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 905.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 906.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 906.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 907.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 907.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 908.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 908.jpg", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 909.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 909.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 910.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 910.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 911.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 911.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 912.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 912.png", "labels": ["Broken part", "Dent", "Flaking"]}
+{"image_id": "Car damages 913.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 913.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 914.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 914.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 915.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 915.png", "labels": ["Broken part", "Cracked", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 916.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 916.png", "labels": ["Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 917.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 917.png", "labels": ["Broken part", "Corrosion", "Missing part"]}
+{"image_id": "Car damages 918.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 918.png", "labels": ["Broken part", "Corrosion", "Flaking", "Missing part", "Scratch"]}
+{"image_id": "Car damages 919.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 919.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 920.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 920.jpg", "labels": ["Broken part", "Corrosion", "Dent", "Scratch"]}
+{"image_id": "Car damages 921.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 921.png", "labels": ["Broken part"]}
+{"image_id": "Car damages 922.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 922.png", "labels": ["Broken part", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 923.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 923.png", "labels": ["Broken part", "Corrosion", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 924.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 924.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 925.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 925.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 926.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 926.png", "labels": ["Dent", "Flaking", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 927.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 927.png", "labels": ["Broken part", "Missing part", "Scratch"]}
+{"image_id": "Car damages 928.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 928.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 929.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 929.png", "labels": ["Dent"]}
+{"image_id": "Car damages 930.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 930.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 931.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 931.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 932.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 932.jpg", "labels": ["Dent", "Scratch"]}
+{"image_id": "Car damages 933.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 933.png", "labels": ["Dent", "Missing part"]}
+{"image_id": "Car damages 934.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 934.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 935.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 935.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 936.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 936.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part"]}
+{"image_id": "Car damages 937.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 937.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 938.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 938.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 939.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 939.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 970.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 970.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 971.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 971.png", "labels": ["Broken part", "Dent", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 972.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 972.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 973.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 973.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 974.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 974.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 975.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 975.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 976.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 976.png", "labels": ["Broken part", "Dent", "Paint chip"]}
+{"image_id": "Car damages 977.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 977.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 978.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 978.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Missing part"]}
+{"image_id": "Car damages 979.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 979.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 980.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 980.jpg", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 981.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 981.png", "labels": ["Broken part", "Missing part"]}
+{"image_id": "Car damages 982.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 982.png", "labels": ["Broken part", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 983.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 983.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 984.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 984.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 985.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 985.png", "labels": ["Paint chip", "Scratch"]}
+{"image_id": "Car damages 986.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 986.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 987.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 987.png", "labels": ["Broken part", "Scratch"]}
+{"image_id": "Car damages 988.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 988.png", "labels": ["Broken part", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 989.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 989.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 990.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 990.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 991.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 991.png", "labels": ["Broken part", "Corrosion", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 992.jpg", "image": "data/raw/Car parts dataset/File1/img/Car damages 992.jpg", "labels": ["Broken part", "Dent", "Missing part", "Paint chip", "Scratch"]}
+{"image_id": "Car damages 993.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 993.png", "labels": ["Broken part", "Corrosion", "Paint chip"]}
+{"image_id": "Car damages 994.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 994.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
+{"image_id": "Car damages 995.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 995.png", "labels": ["Broken part", "Dent", "Missing part"]}
+{"image_id": "Car damages 996.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 996.png", "labels": ["Broken part", "Dent", "Scratch"]}
+{"image_id": "Car damages 997.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 997.png", "labels": ["Broken part", "Corrosion", "Dent", "Flaking", "Scratch"]}
+{"image_id": "Car damages 998.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 998.png", "labels": ["Broken part", "Dent", "Missing part", "Paint chip"]}
+{"image_id": "Car damages 999.png", "image": "data/raw/Car parts dataset/File1/img/Car damages 999.png", "labels": ["Broken part", "Dent", "Missing part", "Scratch"]}
