@@ -1,0 +1,10 @@
+.venv
+.uak
+.uak-shots
+data/raw
+runs
+tests
+docs
+finetune
+artifacts
+uv.lock

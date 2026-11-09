@@ -1,0 +1,4 @@
+openai
+strands-agents[openai]
+pydantic
+pillow
