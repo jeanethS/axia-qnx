@@ -47,3 +47,14 @@ Resultado del intento (17:40): la API respondió 403, "OpenAI is winding down th
 ## Agregado: LoRA local de Qwen3-VL-2B con MLX (exploratoria)
 
 Fecha: 2026-11-09, 17:41, con el entrenamiento corriendo y antes de evaluar el LoRA. Como la API de OpenAI ya no entrena, se entrena localmente en la Mac (M2) con `mlx-vlm`: `mlx-community/Qwen3-VL-2B-Instruct-4bit`, LoRA rango 8, lr 1e-4, 1 época, batch 1, sobre las mismas 360 imágenes `dev_train` a 384 px. Se evalúan base y LoRA en las 20 fotos de test de la corrida principal con decodificación greedy (1 corrida, determinista) y el prompt corto `{"danos": [...]}`. Es otro modelo y otro prompt que v1 y v2: la comparación con ellos es indirecta. Se presenta gane quien gane.
+
+## Agregado: corridas de Joahan que entraron con #56 (exploratorias, registradas después)
+
+Fecha: 2026-11-09, 17:52. Estas corridas entraron a `runs/` con #56 y se registran aquí después de correrlas. Ninguna es parte de la comparación principal de 20 fotos (`oai-tpl`, `oai-llm`, `oai-cal`) y no deben mostrarse junto a ella sin esta etiqueta:
+
+- `smoke-gpt-5.5-*`: gpt-5.5, 10 fotos de test, 1 seed. Prueba de humo.
+- `smoke-gpt-5.4-mini-*`: gpt-5.4-mini, 10 fotos, 1 seed. Prueba de humo.
+- `g54mini-40-*`: gpt-5.4-mini, 40 fotos, 3 seeds, v1, v2 y v3, con ablación de detección y de precio.
+- `oai-cal-j-*`: repetición de Joahan del writer calibrado con gpt-4.1-mini, 20 fotos, 3 seeds. Es una corrida distinta de `oai-cal` y no la reemplaza.
+
+Un dashboard que lea todo `runs/` las va a mostrar como tags separados. Para el pitch, la comparación principal se genera solo con los tres tags de arriba más la base.
