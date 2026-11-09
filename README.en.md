@@ -6,6 +6,15 @@ A car damage inspector for photos that learns from its own mistakes without retr
 
 ![The loop: v1 inspects, the auditor writes lessons on dev, the builder makes v2, the evaluator compares on test, and v2 becomes the new v1](docs/assets/loop.gif)
 
+## Live demo
+
+- Project page, built for phones: https://inspector-que-aprende.vercel.app
+- Inspection app: https://inspector-que-aprende-live.vercel.app. A provisional deploy of `inspector/ui.py` with no login; it only inspects while the Vercel project holds a valid `OPENAI_API_KEY`.
+
+## Who it is for
+
+Two users, one flow. The car owner photographs the car and gets an estimated range on top of the online quote ([docs/journey-dueno.md](docs/journey-dueno.md), `demo/escaneo.py`). The mechanic hears the report during the inspection and confirms or corrects it by voice ([docs/journey-mecanico.md](docs/journey-mecanico.md), `demo/voz.py`). Corrections are stored but do not feed the auditor yet.
+
 ## Results
 
 ![Macro-F1 on 20 test photos, 3 seeds: constant baseline 0.36; template v1 0.51 and v2 0.32; LLM v1 0.45 and v2 0.46; calibrated v1 0.47 and v2 0.43](docs/assets/resultados-20.png)

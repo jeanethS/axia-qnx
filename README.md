@@ -6,6 +6,38 @@ Un inspector de daños en fotos de autos que aprende de sus propios errores sin 
 
 ![El loop: v1 inspecciona, el auditor escribe lecciones en dev, el builder arma v2, el evaluador compara en test y v2 pasa a ser el nuevo v1](docs/assets/loop.gif)
 
+## Demo en línea
+
+- Página del proyecto, pensada para teléfono: https://inspector-que-aprende.vercel.app
+- App de inspección: https://inspector-que-aprende-live.vercel.app. Es un despliegue provisional de `inspector/ui.py`, sin login; solo inspecciona mientras el proyecto de Vercel tenga una `OPENAI_API_KEY` vigente.
+
+## Para quién
+
+Dos usuarios, un mismo flujo:
+
+```mermaid
+flowchart LR
+    D[Dueño del auto] -->|fotos con su teléfono| I[Inspector]
+    I -->|rango estimado sobre la cotización| D
+    D -->|agenda| M[Mecánico en la inspección]
+    I -->|dictamen leído en voz| M
+    M -->|confirma o corrige por voz| F[Dictamen final]
+    F -->|diferencia contra lo estimado| L[Lecciones para la siguiente versión]
+    L --> I
+```
+
+- El dueño estima antes de ir: [docs/journey-dueno.md](docs/journey-dueno.md). `demo/escaneo.py` junta varias fotos en un dictamen y da un rango sobre la cotización.
+- El mecánico confirma en la inspección: [docs/journey-mecanico.md](docs/journey-mecanico.md). `demo/voz.py` lee el dictamen y aplica sus correcciones habladas.
+- Las correcciones se guardan, pero todavía no alimentan al auditor. Esa parte del diagrama es el siguiente paso, no algo medido.
+
+```bash
+uv run python demo/escaneo.py --cotizacion 250000 frente.jpg lado.jpg --voz
+uv run python inspector/run.py --image foto.jpg --local-first | uv run python demo/voz.py --play
+uv run python demo/voz.py --json dictamen.json --corrige "quita la placa, te faltó un rayón en la puerta delantera"
+```
+
+`--local-first` intenta primero un modelo local en Ollama y, si falla, usa el de la nube. La voz usa ElevenLabs con `ELEVENLABS_API_KEY`; sin key, la voz del sistema en macOS.
+
 ## Resultados
 
 ![Macro-F1 en 20 fotos de test, 3 seeds: base constante 0.36; template v1 0.51 y v2 0.32; LLM v1 0.45 y v2 0.46; calibrado v1 0.47 y v2 0.43](docs/assets/resultados-20.png)
@@ -56,9 +88,11 @@ Opciones del loop: `--dev-n`, `--test-n`, `--seeds`, `--rounds`, `--model`, `--t
 | `data/` | etiquetas, split y tabla de precios ([data/README.md](data/README.md)) |
 | `runs/` | corridas reales |
 | `versions/` | prompts por versión y estándares de lecciones |
-| `demo/` | vista de resultados |
+| `demo/` | vista de resultados, app de inspección, voz (`voz.py`) y escaneo del dueño (`escaneo.py`) |
+| `web/` | página estática del proyecto |
+| `api/` | entrada de Vercel para la app de inspección |
 | `finetune/` | extra: LoRA de Qwen3-VL en Colab, fuera de la comparación v1 contra v2 |
-| `docs/` | spec, arquitectura, ADRs y preregistro |
+| `docs/` | spec, arquitectura, ADRs, preregistro y journeys de los dos usuarios |
 
 ## Tests
 
