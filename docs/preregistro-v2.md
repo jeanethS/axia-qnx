@@ -32,3 +32,12 @@ Fecha: 2026-11-09, 17:25, antes de bajar o ver las fotos. El dataset principal n
 - Versiones: v1 y los v2 de `oai-tpl`, `oai-llm` y `oai-cal`, regenerados desde `versions/estandar-<tag>.json`. Mismo modelo y config que la corrida principal (gpt-4.1-mini, `eval/config.py`), 1 seed.
 - Métrica: porcentaje de fotos donde reporta al menos un daño (falsa alarma). Un error del modelo cuenta como fallo. La base constante da 100 % por definición.
 - Se presenta completa, gane quien gane. No cambia `eval/`, etiquetas ni split, y no reemplaza la comparación principal.
+
+## Agregado: fine-tuning de gpt-4.1-mini (exploratoria)
+
+Fecha: 2026-11-09, 17:37, antes de entrenar. Pregunta: cuánto da reentrenar el mismo modelo frente a aprender con lecciones.
+
+- Entrenamiento: fine-tuning supervisado de gpt-4.1-mini en la API de OpenAI con las 360 imágenes `dev_train` de `finetune/export_dataset.py` (solo dev, nada de test). Imágenes a 512 px, el mismo prompt corto del notebook de Colab (`{"danos": [...]}`), defaults de la API salvo 2 épocas.
+- Evaluación: las mismas 20 fotos de test y 3 seeds de la comparación principal. Se comparan gpt-4.1-mini base y el fine-tuneado con ese mismo prompt corto, macro-F1 del lote con `eval.score.macro_f1`, más el control sin ver la foto.
+- v1 y v2 usan otro prompt (`InspectionResult` con piezas y precios), así que la comparación contra ellos es indirecta y se dice así.
+- Si el entrenamiento no termina antes del cierre, se reporta como no medido. Se presenta gane quien gane.
