@@ -176,3 +176,52 @@ def test_chain_raises_the_last_error_when_every_model_fails():
     chain = FallbackClient([("local", _Scripted(error=ConnectionError("a"))), ("nube", _Scripted(error=TimeoutError("b")))])
     with pytest.raises(TimeoutError):
         chain.inspect("foto.jpg")
+
+
+def test_chain_does_not_retry_authentication_error():
+    import httpx
+    import openai
+    from inspector.run import FallbackClient
+
+    response = httpx.Response(401, request=httpx.Request("POST", "https://example.com"))
+    cloud = _Scripted()
+    chain = FallbackClient([("local", _Scripted(openai.AuthenticationError("secret", response=response, body=None))), ("cloud", cloud)])
+    with pytest.raises(openai.AuthenticationError):
+        chain.inspect("foto.jpg")
+    assert cloud.calls == 0
+
+
+def test_chain_retries_timeout_and_resets_metadata():
+    from inspector.run import FallbackClient
+
+    local, cloud = _Scripted(TimeoutError("secret")), _Scripted()
+    chain = FallbackClient([("local", local), ("cloud", cloud)])
+    chain.inspect("first.jpg")
+    assert chain.answered_by == "cloud"
+    assert chain.attempts == [{"model": "local", "error_type": "TimeoutError"}, {"model": "cloud", "error_type": None}]
+    local.error = ValueError("secret")
+    with pytest.raises(ValueError):
+        chain.inspect("second.jpg")
+    assert chain.answered_by is None
+    assert chain.attempts == [{"model": "local", "error_type": "ValueError"}]
+
+
+def test_chain_rejects_empty_policy():
+    from inspector.run import FallbackClient
+
+    with pytest.raises(ValueError):
+        FallbackClient([])
+
+
+def test_chain_does_not_retry_invalid_result():
+    from inspector.run import FallbackClient
+
+    class Invalid:
+        def inspect(self, image_id):
+            return {"image_id": image_id, "findings": "invalid", "discount_mxn": 0}
+
+    cloud = _Scripted()
+    chain = FallbackClient([("local", Invalid()), ("cloud", cloud)])
+    with pytest.raises(ValidationError):
+        chain.inspect("foto.jpg")
+    assert cloud.calls == 0
