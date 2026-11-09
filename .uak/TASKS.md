@@ -306,4 +306,4 @@ Recorte si no da el tiempo, en este orden: HACK-013 → HACK-014 → HACK-015 �
   - abre sin servidor; el estilo y la herramienta los decide Syd (la skill `landing-story` sirve de guía de contenido, no de diseño)
 - **Test-First:** no (página de presentación; la valida Syd en el navegador)
 - **Verify:** `test -s demo/index.html && grep -q report.html demo/index.html`
-- **Next step:** hablar con Syd del estilo y armar la estructura con números de ejemplo marcados como tales hasta que exista `summary.json`
+- **Next step:** hablar con Syd del estilo; los números salen solo de `demo/summary.json` (sin números de ejemplo en pantalla)

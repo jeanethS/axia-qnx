@@ -13,6 +13,10 @@
   - the evaluator and its tests live outside what the agent can edit.
 - Log every run to `runs/` as JSONL (task id, split, version, success, cost, duration, human_intervention). The demo reads from there.
 - Four people work in parallel today: small commits on your task branch, push right away, pull before you start.
+- Everything shown in the demo runs for real: no mocked, simulated or invented results on screen. Fakes live only in tests. Recorded runs are allowed only if they are real runs.
+- Synthetic data is allowed (the price table). The interface does not label it; the pitch says it once.
+- Zero AI slop: no filler copy, no emojis, no decorative gradients or generic stock UI, no placeholder numbers. Every word and number on screen has a source.
+- Gio (evals) prioritizes that the whole loop works end to end on real runs before any extra.
 - Commits in Spanish, with no signatures, `Co-Authored-By` lines or mentions of AI tools.
 - Keep secrets out of git. API keys go in `.env`, which is ignored.
 

@@ -49,7 +49,7 @@ Traducido a nuestro dataset (no tiene limpiaparabrisas entre sus 21 piezas): una
 | 8 | Escanea con iPhone Pro el auto que v2 marcó "pedir profundidad" | Malla LiDAR de la abolladura dudosa | `demo/lidar/` (Scaniverse/Polycam) | P2 |
 
 - Wow en una frase: **el sistema escribió su propia regla y la siguiente versión ya no comete el error; si se la quitas, el error vuelve.** · segundos hasta el wow: 45.
-- Plan B: corridas reales pregrabadas en `runs/` y video del flujo completo. Si se cae la red o la API, la demo lee de ahí.
+- Plan B: las corridas reales ya hechas en `runs/` y un video del flujo completo. Si se cae la red o la API, la demo lee de ahí. Nunca resultados inventados.
 - Guion de 3:00: `.uak/PROJECT.md` §Demo. Cierre: cómo usamos Codex (`docs/codex.md`).
 
 ## 6. Technical core: el loop de RSI
@@ -99,7 +99,7 @@ Traducido a nuestro dataset (no tiene limpiaparabrisas entre sus 21 piezas): una
 ## 10. Team and ownership
 | Persona | Responsabilidad | Tareas |
 |---|---|---|
-| Gio (`G10hdz`) | **Evals** (lo más importante) y **fine-tuning**. Todo lo de medición pasa por ella: define y aprueba métricas, casos a mano y reglas anti-trampa antes de que un agente implemente | HACK-004, HACK-014 |
+| Gio (`G10hdz`) | **Evals** (lo más importante) y **fine-tuning**. Su prioridad: que todo el loop funcione de verdad y sea mostrable con corridas reales antes de cualquier extra. Todo lo de medición pasa por ella: define y aprueba métricas, casos a mano y reglas anti-trampa antes de que un agente implemente | HACK-004, HACK-014 |
 | Syd (`syndeldebby`) | **Pitch, frontend y landing**. Ella decide cómo se ve y cómo se genera la UI. Las compuertas de UX/UI del kit (design lock, design-critic) **no aplican** aquí | HACK-010, HACK-011, HACK-016 |
 | Jeaneth (`jeanethS`), capitana | Todo lo demás: esqueleto, contratos, datos, precios, inspector, auditor, builder, loop, video | HACK-001–003, HACK-005–009, HACK-012, HACK-015 |
 | Joahan (`JoahanMorales`) | **LiDAR**: regla de "pedir profundidad" y escaneo con iPhone Pro | HACK-013 |
@@ -107,7 +107,8 @@ Traducido a nuestro dataset (no tiene limpiaparabrisas entre sus 21 piezas): una
 ## 11. Scope
 - Out: hardware propio de captura, WiFi, CT, modelo de crédito, cualquier aprendizaje desde test.
 - Después de cerrar el loop de fotos (v1, lección, v2, ablación): video (P1) y LiDAR (P2, sin eval).
-- Simulado (`demo_data`): la tabla de precios. Mide consistencia con la tabla, no precisión comercial; no afirmamos ahorros reales.
+- **Nada simulado en pantalla**: todo lo que se ve sale de corridas reales; los Fakes solo viven en los tests. **Sintético**: la tabla de precios; mide consistencia con la tabla, no precisión comercial. No se marca en la interfaz; el pitch lo dice una vez y no afirmamos ahorros reales.
+- Cero IA slop: nada de texto de relleno, emojis, gradientes decorativos ni números de ejemplo. Cada palabra y cada número en pantalla tiene fuente.
 - UI language: español. Datos: solo públicos; nada de datos de Kavak en git (NDA).
 - Anti-metas: mejora que solo aparece en dev o en una corrida; lecciones que citan imágenes test; v2 que gana con más tokens o más resolución; precio "aprendido" que es la fila test copiada.
 
