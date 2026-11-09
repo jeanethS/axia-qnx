@@ -59,3 +59,7 @@ Preregistrada antes de bajar las fotos (`artifacts/limpios/`). 20 autos sin dañ
 | 100 % | 55 % | 40 % | 55 % | 35 % |
 
 El daño inventado casi siempre es Scratch. El control falla en todas: por eso su 65 % de success en el set principal no significa que vea. v1 inventa rayones en la mitad de los autos limpios. Las diferencias entre versiones son de 3 a 4 fotos con 1 seed, dentro del ruido.
+
+## Exploración: fine-tuning
+
+El fine-tuning de gpt-4.1-mini por API no se pudo correr: OpenAI ya no acepta jobs nuevos (403). Se entrenó un LoRA local de Qwen3-VL-2B en la Mac (`artifacts/lora-mlx/`), preregistrado antes de evaluarlo. En las 20 fotos de test: base 0.245 de macro-F1, LoRA 0.362, control 0.36. El LoRA colapsó a la respuesta del control en las 20 fotos: aprendió la clase más frecuente, no a ver. Reentrenar un modelo chico con 360 fotos y una época no le gana a no ver la foto.
