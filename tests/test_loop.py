@@ -79,3 +79,9 @@ def test_v2_learns_from_dev_errors(tmp_path):
     assert summary["v1"]["macro_f1"] < summary["v2"]["macro_f1"]
     assert (tmp_path / "versions" / "v2" / "prompt.md").exists()
     assert summary["ablation"]["lesson"].startswith("L")
+
+
+def test_pick_writer_uses_llm_only_when_asked(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test")
+    assert loop.pick_writer("template", "m", 100) is loop.template_writer
+    assert loop.pick_writer("llm", "m", 100) is not loop.template_writer

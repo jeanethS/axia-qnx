@@ -23,7 +23,7 @@ from data.prices import dev_view, load_prices, test_rows  # noqa: E402
 from eval import score  # noqa: E402
 from inspector.pricing import apply_prices  # noqa: E402
 from inspector.run import build_prompt  # noqa: E402
-from learn.audit import audit, load_standard, save_standard, template_writer  # noqa: E402
+from learn.audit import audit, llm_writer, load_standard, save_standard, template_writer  # noqa: E402
 
 
 @dataclass
@@ -129,6 +129,10 @@ def real_client_factory(model, max_tokens, image_paths):
     return lambda prompt: StrandsVisionClient(prompt, lambda image_id: ROOT / image_paths[image_id], model, max_tokens)
 
 
+def pick_writer(name, model, max_tokens):
+    return llm_writer(model, max_tokens) if name == "llm" else template_writer
+
+
 def main():
     from dotenv import load_dotenv
 
@@ -142,6 +146,8 @@ def main():
     parser.add_argument("--seeds", type=int, default=3)
     parser.add_argument("--model", default=os.environ.get("INSPECTOR_MODEL", MODEL))
     parser.add_argument("--tag", default=time.strftime("%H%M"))
+    parser.add_argument("--writer", choices=["template", "llm"], default="template",
+                        help="quién escribe las lecciones del auditor")
     args = parser.parse_args()
 
     rows = [json.loads(l) for l in (ROOT / "data" / "labels.jsonl").read_text(encoding="utf-8").splitlines() if l]
@@ -150,7 +156,7 @@ def main():
                  price_rows=load_prices(ROOT / "data" / "precios.csv"), dev_n=args.dev_n, test_n=args.test_n,
                  rounds=args.rounds, seeds=list(range(args.seeds)), model=args.model, max_tokens=MAX_TOKENS,
                  client_factory=real_client_factory(args.model, MAX_TOKENS, image_paths), run_tag=args.tag,
-                 image_paths=image_paths)
+                 image_paths=image_paths, writer=pick_writer(args.writer, args.model, MAX_TOKENS))
     print(json.dumps(run(cfg), ensure_ascii=False, indent=1))
 
 
