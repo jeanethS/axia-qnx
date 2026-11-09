@@ -72,3 +72,11 @@ def test_includes_standard_lessons_in_prompt(tmp_path):
     assert "L07" not in without
     assert "L07" in with_lessons and "buscar grietas finas antes de descartar Cracked" in with_lessons
     assert with_lessons.startswith(without.rstrip())
+
+
+def test_full_price_table_never_leaks_test_rows(tmp_path):
+    hidden = hidden_rows(ROWS)[0]
+    result = inspect_image("dmg_1", fake_with(tmp_path, [finding(hidden["pieza"], hidden["daño"], price=999)]), ROWS)
+
+    f = result.findings[0]
+    assert f.price_source == "propuesto" and f.price_mxn == 999
