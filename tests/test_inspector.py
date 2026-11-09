@@ -225,3 +225,50 @@ def test_chain_does_not_retry_invalid_result():
     with pytest.raises(ValidationError):
         chain.inspect("foto.jpg")
     assert cloud.calls == 0
+
+
+@pytest.mark.parametrize("status,retry", [(403, False), (429, True), (500, True), (503, True)])
+def test_chain_retries_only_allowed_http_statuses(status, retry):
+    import httpx
+    import openai
+    from inspector.run import FallbackClient
+
+    response = httpx.Response(status, request=httpx.Request("POST", "https://example.com"))
+    cloud = _Scripted()
+    chain = FallbackClient([("local", _Scripted(openai.APIStatusError("secret", response=response, body=None))), ("cloud", cloud)])
+    if retry:
+        chain.inspect("foto.jpg")
+    else:
+        with pytest.raises(openai.APIStatusError):
+            chain.inspect("foto.jpg")
+    assert cloud.calls == int(retry)
+
+
+def test_chain_does_not_retry_missing_file():
+    from inspector.run import FallbackClient
+
+    cloud = _Scripted()
+    chain = FallbackClient([("local", _Scripted(FileNotFoundError("secret"))), ("cloud", cloud)])
+    with pytest.raises(FileNotFoundError):
+        chain.inspect("foto.jpg")
+    assert cloud.calls == 0
+
+
+def test_local_first_cli_emits_safe_metadata(monkeypatch, capsys):
+    import dotenv
+    import inspector.run as run
+
+    def client(prompt, image_path_for, model_id, max_tokens, client_args=None):
+        return _Scripted(TimeoutError("private secret")) if client_args else _Scripted()
+
+    monkeypatch.setattr(dotenv, "load_dotenv", lambda *args: None)
+    monkeypatch.setattr(run, "StrandsVisionClient", client)
+    monkeypatch.setattr("sys.argv", ["run.py", "--image", "foto.jpg", "--local-first"])
+    run.main()
+    output = capsys.readouterr()
+    assert json.loads(output.out)["image_id"] == "foto.jpg"
+    metadata = json.loads(output.err)
+    assert len(metadata["attempted_models"]) == 2
+    assert metadata["effective_model"] == metadata["attempted_models"][1]
+    assert metadata["fallback_reason"]["error_type"] == "TimeoutError"
+    assert "private secret" not in output.err

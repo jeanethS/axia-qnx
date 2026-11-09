@@ -82,20 +82,30 @@ class StrandsVisionClient:
 
 
 class FallbackClient:
-    """Cadena de modelos solo para el demo: responde el primero que no falle. No se usa en las corridas de eval/,
-    donde el modelo es fijo. ponytail: salta por error, no por calidad; la confianza del modelo no está calibrada."""
+    """Cadena optativa del demo; no se usa en las corridas de eval."""
 
     def __init__(self, clients):
-        self.clients, self.answered_by = clients, None
+        if not clients:
+            raise ValueError("La cadena necesita al menos un modelo")
+        self.clients, self.answered_by, self.attempts = list(clients), None, []
 
     def inspect(self, image_id):
+        from openai import APIConnectionError, APIStatusError
+
+        self.answered_by, self.attempts = None, []
         for name, client in self.clients:
             try:
-                result = client.inspect(image_id)
+                result = InspectionResult.model_validate(client.inspect(image_id))
             except Exception as exc:
+                self.attempts.append({"model": name, "error_type": type(exc).__name__})
+                retryable = isinstance(exc, (TimeoutError, ConnectionError, APIConnectionError)) or (
+                    isinstance(exc, APIStatusError) and (exc.status_code == 429 or 500 <= exc.status_code < 600)
+                )
+                if not retryable:
+                    raise
                 error = exc
-                print(f"[cadena] {name} falló: {type(exc).__name__}: {exc}", file=sys.stderr)
                 continue
+            self.attempts.append({"model": name, "error_type": None})
             self.answered_by = name
             return result
         raise error
@@ -129,9 +139,20 @@ def main():
         local = StrandsVisionClient(prompt, lambda _id: image, local_model, args.max_tokens, client_args=local_args)
         client = FallbackClient([(f"local {local_model}", local), (f"nube {args.model}", client)])
     view = dev_view(load_prices(ROOT / "data" / "precios.csv"))
-    print(inspect_image(image.name, client, view).model_dump_json(indent=2))
-    if args.local_first:
-        print(f"[cadena] respondió: {client.answered_by}", file=sys.stderr)
+    if not args.local_first:
+        print(inspect_image(image.name, client, view).model_dump_json(indent=2))
+        return
+    try:
+        result = inspect_image(image.name, client, view)
+    except Exception:
+        result = None
+    failures = [attempt for attempt in client.attempts if attempt["error_type"]]
+    print(json.dumps({"attempted_models": [attempt["model"] for attempt in client.attempts],
+                      "effective_model": client.answered_by,
+                      "fallback_reason": failures[-1] if failures else None}), file=sys.stderr)
+    if result is None:
+        raise SystemExit(1)
+    print(result.model_dump_json(indent=2))
 
 
 if __name__ == "__main__":
