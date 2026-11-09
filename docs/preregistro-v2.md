@@ -15,3 +15,7 @@ Ninguna se descarta por su resultado.
 ## Agregado: writer calibrado (#38)
 
 Fecha: 2026-11-09, después de ver oai-tpl y oai-llm (ninguna v2 superó a v1) y antes de correr `--writer calibrated`. Este writer también se eligió con test a la vista, así que entra igual que los otros: se presenta junto a template y llm con los mismos 20 dev, 20 test y 3 seeds, gane o pierda. La ablación es "sugiere", no "detecta": el ruido entre corridas de v1 fue de 0.06.
+
+## Agregado: gpt-5.4-mini con writer calibrado (#47)
+
+Fecha: 2026-11-09. A diferencia de los anteriores, esta corrida se agregó después de correrla, no antes. Se presenta completa (v1, v2 y ablación) y marcada como exploratoria, junto a las de gpt-4.1-mini. No reemplaza a ninguna.
