@@ -1,0 +1,19 @@
+[project]
+name = "inspector"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "openai",
+    "strands-agents[openai]",
+    "pydantic",
+    "pillow",
+    "opencv-python-headless",
+    "kaggle",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
