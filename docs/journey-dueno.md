@@ -29,6 +29,25 @@ El hueco está entre el paso 1 y el 3: la cotización no ha visto el auto. El du
 
 El paso 8 es el mismo loop del proyecto. Cambia la fuente de la verdad: en vez de etiquetas de un dataset, la inspección real de Kavak.
 
+## Mapa del journey
+
+Persona: Laura, 34 años, tiene un sedán 2019 con un rayón en la puerta y un golpe en la fascia. Quiere venderlo o pedir un préstamo, y no sabe cuánto pesan esos daños.
+
+Objetivo del mapa: encontrar dónde se pierde la confianza entre la cotización y el precio final.
+
+| Etapa | Cotiza | Escanea | Ve el estimado | Decide | Inspección | Cierre |
+| --- | --- | --- | --- | --- | --- | --- |
+| Qué hace | Captura año, marca, modelo y kilometraje | Toma las fotos que la app le pide | Lee u oye el rango y el porqué de cada renglón | Agenda la inspección o lo deja | Entrega el auto para revisión | Acepta la oferta o el préstamo |
+| Dónde | Sitio de Kavak | Cámara del teléfono | Pantalla y voz | Agenda de Kavak | Sede o domicilio | Sede, contrato |
+| Qué siente | Ilusión: el número se ve bien | Duda: "¿la tomé bien?", "¿me va a bajar mucho?" | Alivio si coincide con lo que temía; enojo si no entiende un renglón | Control: ya sabe a qué va | Nervios, pero sin sorpresa | Confianza si el precio cayó en el rango |
+| Dónde se rompe hoy | La cotización no ha visto el auto | No existe este paso | No existe este paso | Agenda a ciegas | Aquí se entera de los descuentos | Rechaza porque esperaba otro número |
+| Qué medir | Cotizaciones iniciadas | Escaneos terminados contra iniciados | Personas que abren el detalle de un renglón | Inspecciones agendadas después de ver el rango | Diferencia entre el rango y el precio final | Ofertas aceptadas |
+| Qué gana Kavak | Prospecto | Fotos antes de mandar a alguien | Expectativa alineada | Menos inspecciones que no cierran | Casos reales para que el inspector aprenda | Más cierres por inspección |
+
+Las métricas están nombradas, no medidas: no hay datos de uso todavía.
+
+Prioridad: la etapa "Ve el estimado" es la que decide todo. Si el rango no se explica renglón por renglón, el dueño no lo cree. La segunda es "Inspección": sin comparar el rango contra el precio final no hay forma de saber si el estimado sirve.
+
 ## Qué gana cada quien
 
 - El dueño llega sin sorpresas y decide antes de perder la tarde.
