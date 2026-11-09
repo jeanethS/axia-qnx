@@ -7,11 +7,13 @@ Complementa `docs/spec.md`. Aquí va cómo se arma, no por qué.
 ```
 fotos del celular --> scan/vision.py --> ficha {make, model, year, km, daños}
                                               |
+                                      elegible? (año >= 2012, km < 160,000)
+                                              |
                                       agent/predict.py o generated/v2
                                               |
                                       top5 + checklist
                                               |
-                                      eval/policy.py --> LTV %
+                                      eval/policy.py --> LTV % (tope 65%) x valor = monto (tope $600k)
 ```
 
 ## Flujo de evaluación y aprendizaje

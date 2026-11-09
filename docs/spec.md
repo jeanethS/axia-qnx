@@ -1,20 +1,26 @@
-# Spec: Escaneo de auto a LTV de préstamo
+# Spec: Escaneo de auto para KAVAKPRÉSTAMO
 
 Estado: propuesta, 9 nov 2026.
+
+## Producto objetivo
+
+KAVAKPRÉSTAMO (kavak.com/mx/obten-un-credito): préstamo con tu propio auto como garantía, sin venderlo. Según la página: "hasta el 65% del valor de tu auto", hasta $600,000, tasa desde 21.99%, plazo hasta 60 meses. Requisitos del auto: modelo 2012 o posterior, menos de 160,000 km, libre de adeudos. El flujo hoy es: datos del auto, pre-oferta, solicitud. La página no dice cómo se ajusta el % por estado mecánico.
+
+Ahí entramos: hoy el tope es 65% parejo. Nosotros proponemos que el % salga del riesgo mecánico de *ese* auto, que es la garantía.
 
 ## Problema
 
 Kavak vende autos usados que fallan a las pocas semanas de la compra. Internamente les dicen "autos cangrejo": se venden, se devuelven y vuelven a salir a la venta. Las quejas públicas (Profeco, Reclame Aqui, reclamos.cl, X) repiten lo mismo: luz de aceite, suspensión, frenos, motor que se apaga, transmisión. Después vienen reparaciones de 30 a 60 días mientras el cliente sigue pagando el crédito. Entre 60 y 65% de las ventas de Kavak van financiadas, así que una falla temprana también le pega a la cartera.
 
-Una inspección genérica revisa lo mismo en todos los autos. Pero cada modelo y año falla en sitios distintos: una CVT de cierta generación, el airbag de otra. Si Kavak supiera cuánto le va a costar ese auto en reparaciones, prestaría distinto sobre él.
+Una inspección genérica revisa lo mismo en todos los autos. Pero cada modelo y año falla en sitios distintos: una CVT de cierta generación, el airbag de otra. Para un préstamo con garantía esto importa doble: si el auto falla, el cliente gasta en taller en vez de pagar la mensualidad, y la garantía vale menos si hay que recuperarla. Si Kavak supiera qué tan probable es que ese auto falle y en qué, prestaría distinto sobre él.
 
 ## Qué construimos
 
-Escaneas un auto y el sistema te dice qué porcentaje del valor del auto se le puede prestar (loan-to-value, LTV).
+El cliente escanea su auto en el paso de pre-oferta y el sistema regresa qué porcentaje de su valor se le puede prestar (loan-to-value, LTV), con 65% como tope.
 
-1. **Escaneo**: fotos con el celular (frente, placa o VIN, tablero con odómetro, motor). Un modelo de visión saca marca, modelo, año, km y daños visibles.
+1. **Escaneo**: fotos con el celular (frente, placa o VIN, tablero con odómetro, motor). Un modelo de visión saca marca, modelo, año, km y daños visibles. Si el auto es anterior a 2012 o pasa de 160,000 km, se rechaza ahí mismo.
 2. **Riesgo**: un agente predice los 5 componentes con más probabilidad de fallar y arma un checklist de inspección dirigida.
-3. **Préstamo**: una política fija convierte ese riesgo en LTV. Ejemplo: "puedes financiar hasta 72% del valor".
+3. **Préstamo**: una política fija convierte ese riesgo en LTV. Monto = LTV x valor del auto, con tope de $600,000. Ejemplo: "te prestamos hasta 58% del valor, $87,000". El valor del auto lo da el avalúo de Kavak; no lo calculamos.
 
 El sistema aprende de sus propias corridas y, con lo aprendido, genera un sistema nuevo. Lo que mejora es el paso 2; el paso 3 es una fórmula fija para que nadie la pueda acomodar.
 
@@ -42,7 +48,7 @@ Por qué no datos de Kavak: no los tenemos hoy. Por qué no escaneo físico: ver
 
 ### Política de LTV
 
-`riesgo = suma(prob_componente * severidad_componente)` sobre el top 5, con severidad de una tabla fija (ENGINE y POWER TRAIN altas, AIR BAGS y BRAKES medias, ELECTRICAL SYSTEM baja, etc.). `LTV = clamp(LTV_BASE - K * riesgo, LTV_MIN, LTV_MAX)`. Tabla y constantes viven en `eval/config.py`. Los valores iniciales (por ejemplo 85%, 40%, 85%) son placeholder hasta hablar con el equipo de Kavak.
+`riesgo = suma(prob_componente * severidad_componente)` sobre el top 5, con severidad de una tabla fija (ENGINE y POWER TRAIN altas, AIR BAGS y BRAKES medias, ELECTRICAL SYSTEM baja, etc.). `LTV = clamp(LTV_BASE - K * riesgo, LTV_MIN, LTV_MAX)`. Tabla y constantes viven en `eval/config.py`. `LTV_MAX = 65%` sale de la página de Kavak. `LTV_MIN` y `K` son placeholder (por ejemplo 35% y 40 puntos) hasta hablar con el equipo de Kavak.
 
 El escaneo no entra al eval: las tareas eval ya traen marca, modelo, año y km. Lo que se mide es el razonamiento de riesgo, que es lo que aprende.
 
@@ -90,4 +96,4 @@ Cosas que hacen fallar el proyecto aunque el código funcione:
 
 - Lista final de ~60 vehículos (priorizar los más vendidos por Kavak MX).
 - Qué modelo de OpenAI y cuántos créditos tenemos.
-- Rango de LTV que Kavak usa hoy, para calibrar la política.
+- Piso de LTV y cuánto castigar por riesgo. Preguntar en el evento al equipo de Kavak.
