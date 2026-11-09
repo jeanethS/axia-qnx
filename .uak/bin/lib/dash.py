@@ -193,7 +193,12 @@ def build(c, backlog_text, repo):
         else:
             status = "offline"
         cur = [t for t in tasks.values() if t.get("owner") == n and t["state"] in ("CLAIMED", "BLOCKED", "REVIEW")]
+        profile = read(c / "meta/profiles" / f"agent-{n}.md")
+        live = profile.partition("## Live summary\n")[2].split("\n## ", 1)[0]
+        summary = fields("\n".join(line[2:] for line in live.splitlines() if line.startswith("- ")))
+        summary = {k: summary[k] for k in ("Done", "Next", "Failing") if k in summary}
         agents.append({"name": n, "human": human_of(n, humans), "is_human": n in human_names, "last_seen": last, "status": status,
+                       "summary": summary,
                        "tasks": [{"id": t["id"], "state": t["state"]} for t in cur], "sessions": sessions.get(n, 0),
                        "events": events.get(n, 0), "checkpoints": checkpoints.get(n, 0), "messages": sent.get(n, 0),
                        "verdicts": verdicts.get(n, 0), "started": started.get(n, 0)})

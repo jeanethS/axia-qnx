@@ -183,6 +183,7 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
 .agent .nm { display: flex; align-items: center; gap: 7px; font-weight: 600; }
 .agent .st { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
 .agent .now { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; min-height: 24px; align-items: center; font-size: 12.5px; }
+.agent .summary { grid-column: 1 / -1; font-size: 12.5px; overflow-wrap: anywhere; }
 .chip { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 7px; background: var(--hover); font-size: 12px; color: var(--ink); }
 .chip:hover { background: var(--line); }
 .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -529,6 +530,7 @@ svg.idc .px { fill: hsl(var(--h) var(--idc-px-s) var(--idc-px-l)); }
           h("div", { "class": "nm" }, [a.name, a.is_human ? h("span", { "class": "tag info", text: "human" }) : a.human && a.human !== a.name ? h("span", { "class": "muted", style: "font-weight:400;font-size:12.5px", text: a.human }) : null]),
           h("div", { "class": "st" }, [pres(a.status), a.status + " · " + ago(a.last_seen, d.generated) + " ago"])]),
           h("div", { "class": "now" }, a.tasks.length ? a.tasks.map(function (t) { return h("button", { "class": "chip", on: function () { goTask(t.id); } }, [h("span", { "class": "sw", style: "background:" + color(t.state) }), h("span", { "class": "mono", text: t.id }), h("span", { "class": "muted", text: LABEL[t.state].toLowerCase() })]); }) : [h("span", { "class": "muted", text: "No live task" })]),
+          a.summary && Object.keys(a.summary).length ? h("div", { "class": "summary" }, ["Done", "Next", "Failing"].filter(function (k) { return k in a.summary; }).map(function (k) { return h("div", { text: k + ": " + a.summary[k] }); })) : null,
           h("div", { "class": "stats" }, [h("div", {}, [h("b", { text: String(a.messages) }), "messages"]), h("div", {}, [h("b", { text: String(a.verdicts) }), "verdicts"]), h("div", {}, [h("b", { text: String(a.checkpoints) }), "checkpoints"])])]));
       });
       sec.appendChild(g); v.appendChild(sec);
