@@ -16,11 +16,13 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("prompt.md", "checklist.md", "price_rules.md")
+LESSON_TAG = re.compile(r"\[L\w+\]")
 NEUTRAL = "- renglón neutro sin instrucción "
 
 BUILDER_PROMPT = """Construyes la siguiente versión de un inspector de daños de autos.
@@ -75,7 +77,8 @@ def ablate_files(files, lesson_id):
         lines, inside = [], False
         for line in content.split("\n"):
             # Un renglón que cita la lección y sus continuaciones (texto que no abre otro renglón, título o tabla).
-            starts_new = line.lstrip().startswith(("-", "#", "|")) or not line.strip()
+            starts_new = (not line.strip() or line.lstrip().startswith(("-", "#", "|"))
+                          or LESSON_TAG.search(line) is not None)
             inside = tag in line or (inside and not starts_new)
             lines.append(_neutral(len(line)) if inside else line)
         out[name] = "\n".join(lines)

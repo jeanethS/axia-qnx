@@ -69,3 +69,14 @@ def test_ablation_neutralizes_multiline_lesson():
     out = ablate_files(llm_style, "L07")["prompt.md"]
     assert "reportar Cracked siempre" not in out and "[L09] regla de precio" in out
     assert len(out) == len(llm_style["prompt.md"])
+
+
+def test_ablation_keeps_other_lessons_without_bullets():
+    files = {"prompt.md": "[L07] grietas\n[L09] precio\n", "checklist.md": "[L07] revisar\nsigue L07\n", "price_rules.md": "[L09] tabla\n"}
+    validate_generated(files, [{"id": "L07"}, {"id": "L09"}])
+    out = ablate_files(files, "L07")
+
+    assert "[L09] precio" in out["prompt.md"] and "grietas" not in out["prompt.md"]
+    assert "revisar" not in out["checklist.md"] and "sigue L07" not in out["checklist.md"]
+    assert out["price_rules.md"] == files["price_rules.md"]
+    assert all(len(out[k]) == len(files[k]) for k in files)
