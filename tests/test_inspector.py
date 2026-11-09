@@ -80,3 +80,12 @@ def test_full_price_table_never_leaks_test_rows(tmp_path):
 
     f = result.findings[0]
     assert f.price_source == "propuesto" and f.price_mxn == 999
+
+
+def test_empty_api_key_falls_back_for_local_models(monkeypatch):
+    from inspector.run import openai_client_args
+
+    monkeypatch.setenv("OPENAI_API_KEY", "")
+    monkeypatch.setenv("OPENAI_BASE_URL", "http://localhost:11434/v1")
+    args = openai_client_args()
+    assert args["api_key"] and args["base_url"] == "http://localhost:11434/v1"
