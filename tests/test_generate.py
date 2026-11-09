@@ -91,3 +91,16 @@ def test_ablation_neutralizes_nested_bullets_of_the_lesson():
     assert "reportar Cracked siempre" not in out and "revisar reflejos" not in out
     assert "- [L09] precio\n  - usar tabla\n" in out
     assert len(out) == len(files["prompt.md"])
+
+
+def test_ablation_follows_the_lesson_across_blank_lines():
+    files = {"prompt.md": "- [L07] Revisar faro:\n\n  - reportar Cracked siempre\n- [L09] precio\n\nTexto final del prompt.\n",
+             "checklist.md": "x [L07]", "price_rules.md": "y [L09]"}
+    out = ablate_files(files, "L07")["prompt.md"]
+
+    assert "reportar Cracked siempre" not in out
+    assert "- [L09] precio\n\nTexto final del prompt.\n" in out
+    assert len(out) == len(files["prompt.md"])
+
+    tail = ablate_files({**files, "prompt.md": "- [L07] regla\n\nTexto final del prompt.\n"}, "L07")["prompt.md"]
+    assert tail.endswith("\n\nTexto final del prompt.\n")

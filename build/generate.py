@@ -74,18 +74,20 @@ def ablate_files(files, lesson_id):
         raise ValueError(f"{lesson_id} no aparece en la versión generada")
     out = {}
     for name, content in files.items():
-        lines, indent = [], None  # indent: sangría del renglón que abrió la lección; None = fuera de ella
+        lines, indent, blank = [], None, False  # indent: sangría del renglón que abrió la lección
         for line in content.split("\n"):
             depth = len(line) - len(line.lstrip())
             if tag in line:
                 indent = depth
-            elif indent is not None:
-                # Sigue dentro: texto de continuación o cualquier renglón más sangrado (sub-viñetas).
-                # Sale con un renglón vacío, otra lección, o una viñeta, título o tabla al mismo nivel o menor.
-                opens = line.lstrip().startswith(("-", "#", "|"))
-                if not line.strip() or LESSON_TAG.search(line) or (opens and depth <= indent):
+            elif indent is not None and line.strip():
+                # Sigue dentro: continuación o cualquier renglón más sangrado, aun después de una línea vacía.
+                # Sale con otra lección, con una viñeta, título o tabla al mismo nivel o menor, o con un
+                # párrafo nuevo (texto tras línea vacía) al mismo nivel o menor.
+                opens = line.lstrip().startswith(("-", "*", "#", "|"))
+                if LESSON_TAG.search(line) or (depth <= indent and (opens or blank)):
                     indent = None
-            lines.append(_neutral(len(line)) if indent is not None else line)
+            blank = not line.strip()
+            lines.append(_neutral(len(line)) if indent is not None and line.strip() else line)
         out[name] = "\n".join(lines)
     return out
 
