@@ -223,10 +223,12 @@ window.SUMMARY = null;
 
   // Intervenciones
   const I = S.interventions || [];
+  const M = S.interventions_missing || 0;
   html += `<section><h2>Intervenciones del equipo</h2><div class="card">
     ${I.length ? `<table><thead><tr><th>Versión</th><th>Corrida</th><th>Qué hizo el equipo</th><th class="r">Líneas</th></tr></thead><tbody>
       ${I.map((i) => `<tr><td>${esc(i.version)}</td><td><code>${esc(i.run_id)}</code></td><td>${esc(i.what)}</td><td class="r num">${i.lines}</td></tr>`).join("")}
-      </tbody></table>` : `Ninguna. Todos los pasos de estas corridas los hizo el sistema.`}
+      </tbody></table>` : (M ? "" : `Ninguna. Todos los pasos de estas corridas los hizo el sistema.`)}
+    ${M ? `<p class="none">Sin dato de intervención en ${M} líneas</p>` : ""}
   </div></section>`;
 
   app.innerHTML = html;

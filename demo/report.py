@@ -192,6 +192,7 @@ def build_summary(runs_dir, standard_path):
         "demo_case": _demo_case(full_test, versions),
         "lessons": _load_lessons(standard_path),
         "skipped_lines": skipped_lines,
+        "interventions_missing": sum(1 for r in lines if "human_intervention" not in r),
         "interventions": [{"version": v, "run_id": run, "what": what, "lines": n} for (v, run, what), n in interventions.items()],
     }
 
