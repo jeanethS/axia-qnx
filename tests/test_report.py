@@ -1,0 +1,145 @@
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("demo_report", ROOT / "demo" / "report.py")
+report = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(report)
+
+
+def line(task, version, seed, f1, split="test", ablation=None, success=None, intervention=None, **extra):
+    row = {
+        "run_id": f"r-{version}-{ablation or 'full'}-s{seed}",
+        "task_id": task,
+        "split": split,
+        "version": version,
+        "ablation": ablation,
+        "seed": seed,
+        "macro_f1": f1,
+        "success": f1 >= 0.6 if success is None else success,
+        "price_mae_mxn": None,
+        "tokens": 1000,
+        "cost_usd": 0.002,
+        "duration_s": 2.0,
+        "human_intervention": intervention,
+    }
+    row.update(extra)
+    return row
+
+
+def write_runs(tmp_path, rows):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    by_run = {}
+    for r in rows:
+        by_run.setdefault(r["run_id"], []).append(r)
+    for run_id, items in by_run.items():
+        (runs / f"{run_id}.jsonl").write_text("".join(json.dumps(i) + "\n" for i in items), encoding="utf-8")
+    return runs
+
+
+def by_version(summary, version):
+    return next(v for v in summary["versions"] if v["version"] == version)
+
+
+def test_aggregates_mean_and_range_per_version(tmp_path):
+    rows = []
+    # v1: seed means 0.2, 0.4, 0.6 -> mean 0.4, range 0.2..0.6
+    for seed, (a, b) in enumerate([(0.0, 0.4), (0.4, 0.4), (0.6, 0.6)]):
+        rows += [line("img_a", "v1", seed, a), line("img_b", "v1", seed, b)]
+    for seed in range(3):
+        rows += [line("img_a", "v2", seed, 0.8), line("img_b", "v2", seed, 1.0)]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    v1, v2 = by_version(summary, "v1"), by_version(summary, "v2")
+    assert [v["version"] for v in summary["versions"]] == ["v1", "v2"]
+    assert v1["macro_f1"]["mean"] == pytest.approx(0.4)
+    assert v1["macro_f1"]["min"] == pytest.approx(0.2)
+    assert v1["macro_f1"]["max"] == pytest.approx(0.6)
+    assert v1["seeds"] == 3 and v1["images"] == 2
+    assert v2["macro_f1"]["mean"] == pytest.approx(0.9)
+    assert v2["macro_f1"]["min"] == v2["macro_f1"]["max"] == pytest.approx(0.9)
+
+
+def test_shows_ablation_delta(tmp_path):
+    rows = []
+    for seed in range(3):
+        rows += [line("img_a", "v2", seed, 0.9), line("img_b", "v2", seed, 0.7)]
+        rows += [line("img_a", "v2", seed, 0.5, ablation="L07"), line("img_b", "v2", seed, 0.7, ablation="L07")]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    assert len(summary["ablations"]) == 1
+    ab = summary["ablations"][0]
+    assert ab["lesson"] == "L07" and ab["version"] == "v2"
+    assert ab["full"] == pytest.approx(0.8)
+    assert ab["ablated"] == pytest.approx(0.6)
+    assert ab["delta"] == pytest.approx(-0.2)
+    # ablated runs never count toward the version headline
+    assert by_version(summary, "v2")["macro_f1"]["mean"] == pytest.approx(0.8)
+
+
+def test_ignores_dev_rows_in_headline(tmp_path):
+    rows = [line("img_a", "v1", 0, 0.5), line("img_dev", "v1", 0, 1.0, split="dev"), line("img_dev2", "v1", 0, 1.0, split="dev")]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    v1 = by_version(summary, "v1")
+    assert v1["macro_f1"]["mean"] == pytest.approx(0.5)
+    assert v1["images"] == 1
+    assert summary["dev_lines"] == 2
+    assert all(c["task_id"] != "img_dev" for c in ([summary["demo_case"]] if summary["demo_case"] else []))
+
+
+def test_lists_human_interventions(tmp_path):
+    rows = [
+        line("img_a", "v1", 0, 0.5),
+        line("img_a", "v2", 0, 0.9, intervention="Jeaneth reinició la corrida tras un timeout de la API"),
+        line("img_b", "v2", 0, 0.9, intervention="Jeaneth reinició la corrida tras un timeout de la API"),
+    ]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    assert summary["interventions"] == [
+        {"version": "v2", "run_id": "r-v2-full-s0", "what": "Jeaneth reinició la corrida tras un timeout de la API", "lines": 2}
+    ]
+
+
+def test_picks_demo_case_where_successor_fixes_failure(tmp_path):
+    rows = []
+    for seed in range(3):
+        rows += [
+            line("img_fixed", "v1", seed, 0.0, expected=["Cracked"], predicted=[]),
+            line("img_fixed", "v2", seed, 1.0, expected=["Cracked"], predicted=["Cracked"]),
+            line("img_same", "v1", seed, 1.0, expected=["Dent"], predicted=["Dent"]),
+            line("img_same", "v2", seed, 1.0, expected=["Dent"], predicted=["Dent"]),
+        ]
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+
+    case = summary["demo_case"]
+    assert case["task_id"] == "img_fixed"
+    assert case["before"]["version"] == "v1" and case["after"]["version"] == "v2"
+    assert case["before"]["missed"] == ["Cracked"] and case["after"]["missed"] == []
+    assert by_version(summary, "v1")["recall_by_class"]["Cracked"] == pytest.approx(0.0)
+    assert by_version(summary, "v2")["recall_by_class"]["Cracked"] == pytest.approx(1.0)
+
+
+def test_reads_lessons_from_standard(tmp_path):
+    standard = tmp_path / "estandar.json"
+    lesson = {"id": "L07", "when": "faro con reflejo", "then": "buscar grietas finas", "evidence": ["dmg_0031"], "round": 1, "kind": "detect"}
+    standard.write_text(json.dumps({"lessons": [lesson]}), encoding="utf-8")
+    summary = report.build_summary(write_runs(tmp_path, [line("img_a", "v1", 0, 0.5)]), standard)
+
+    assert summary["lessons"] == [lesson]
+
+
+def test_renders_html_without_server_and_empty_state(tmp_path):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    summary = report.build_summary(runs, tmp_path / "none.json")
+    assert summary["versions"] == [] and summary["demo_case"] is None
+
+    html = report.render_html(summary)
+    assert "<script" in html and "</html>" in html
+    payload = html.split("window.SUMMARY = ", 1)[1].split(";\n", 1)[0]
+    assert json.loads(payload)["versions"] == []

@@ -1,0 +1,209 @@
+"""Dashboard de resultados: lee runs/*.jsonl y versions/estandar.json, escribe demo/summary.json y demo/report.html.
+
+Uso: uv run python demo/report.py [--runs runs] [--standard versions/estandar.json] [--out demo]
+
+Solo agrega lo que ya está en las corridas. Las métricas por imagen las calcula eval/score.py.
+Campos opcionales por línea que el dashboard aprovecha si existen: expected, predicted (clases de daño),
+discount_mxn, image_path.
+"""
+import argparse
+import json
+import re
+from collections import OrderedDict, defaultdict
+from datetime import datetime
+from pathlib import Path
+from statistics import mean
+
+HERE = Path(__file__).resolve().parent
+PLACEHOLDER = "window.SUMMARY = null;\n"
+
+
+def _version_key(version):
+    return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", str(version))]
+
+
+def _load_lines(runs_dir):
+    lines = []
+    for path in sorted(Path(runs_dir).glob("*.jsonl")):
+        for raw in path.read_text(encoding="utf-8").splitlines():
+            raw = raw.strip()
+            if raw:
+                lines.append(json.loads(raw))
+    return lines
+
+
+def _load_lessons(standard_path):
+    path = Path(standard_path)
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return data.get("lessons", []) if isinstance(data, dict) else data
+
+
+def _spread(values):
+    return {"mean": mean(values), "min": min(values), "max": max(values)} if values else None
+
+
+def _seed_means(rows):
+    per_seed = defaultdict(list)
+    for r in rows:
+        per_seed[r.get("seed")].append(r["macro_f1"])
+    return [mean(v) for v in per_seed.values()]
+
+
+def _recall_by_class(rows):
+    hit, total = defaultdict(int), defaultdict(int)
+    for r in rows:
+        if "expected" not in r or "predicted" not in r:
+            continue
+        predicted = set(r["predicted"])
+        for cls in r["expected"]:
+            total[cls] += 1
+            hit[cls] += cls in predicted
+    return {cls: hit[cls] / total[cls] for cls in sorted(total)} or None
+
+
+def _consistency(rows):
+    by_image = defaultdict(list)
+    for r in rows:
+        by_image[r["task_id"]].append(r)
+    flips, spreads = [], []
+    for items in by_image.values():
+        if len(items) < 2:
+            continue
+        if all("predicted" in r for r in items):
+            sets = [set(r["predicted"]) for r in items]
+            union = set().union(*sets)
+            changed = [c for c in union if not all(c in s for s in sets)]
+            flips.append(len(changed) / len(union) if union else 0.0)
+        discounts = [r["discount_mxn"] for r in items if r.get("discount_mxn") is not None]
+        if len(discounts) > 1:
+            spreads.append(max(discounts) - min(discounts))
+    return (mean(flips) if flips else None), (mean(spreads) if spreads else None)
+
+
+def _version_stats(version, rows):
+    flip_rate, discount_spread = _consistency(rows)
+    prices = [r["price_mae_mxn"] for r in rows if r.get("price_mae_mxn") is not None]
+    costs = [r["cost_usd"] for r in rows if r.get("cost_usd") is not None]
+    tokens = [r["tokens"] for r in rows if r.get("tokens") is not None]
+    success = defaultdict(list)
+    for r in rows:
+        success[r.get("seed")].append(1.0 if r.get("success") else 0.0)
+    return {
+        "version": version,
+        "images": len({r["task_id"] for r in rows}),
+        "seeds": len({r.get("seed") for r in rows}),
+        "macro_f1": _spread(_seed_means(rows)),
+        "success_rate": _spread([mean(v) for v in success.values()]),
+        "recall_by_class": _recall_by_class(rows),
+        "flip_rate": flip_rate,
+        "discount_spread_mxn": discount_spread,
+        "price_mae_mxn": mean(prices) if prices else None,
+        "cost_usd_per_image": mean(costs) if costs else None,
+        "cost_usd_total": sum(costs) if costs else None,
+        "tokens_per_image": mean(tokens) if tokens else None,
+    }
+
+
+def _case_side(version, rows):
+    first = min(rows, key=lambda r: (r.get("seed") is None, r.get("seed")))
+    side = {
+        "version": version,
+        "macro_f1": mean(r["macro_f1"] for r in rows),
+        "successes": sum(1 for r in rows if r.get("success")),
+        "runs": len(rows),
+        "expected": None, "predicted": None, "missed": None, "invented": None,
+        "discount_mxn": first.get("discount_mxn"),
+        "image_path": first.get("image_path"),
+    }
+    if "expected" in first and "predicted" in first:
+        expected, predicted = first["expected"], first["predicted"]
+        side.update(expected=expected, predicted=predicted,
+                    missed=[c for c in expected if c not in predicted],
+                    invented=[c for c in predicted if c not in expected])
+    return side
+
+
+def _demo_case(full_test, versions):
+    if len(versions) < 2:
+        return None
+    first, last = versions[0], versions[-1]
+    by_image = defaultdict(lambda: defaultdict(list))
+    for r in full_test:
+        by_image[r["task_id"]][r["version"]].append(r)
+    best = None
+    for task_id, per_version in by_image.items():
+        if first not in per_version or last not in per_version:
+            continue
+        before, after = _case_side(first, per_version[first]), _case_side(last, per_version[last])
+        gain = after["macro_f1"] - before["macro_f1"]
+        if gain > 0 and (best is None or gain > best["gain"] or (gain == best["gain"] and task_id < best["task_id"])):
+            best = {"task_id": task_id, "gain": gain, "before": before, "after": after}
+    return best
+
+
+def build_summary(runs_dir, standard_path):
+    lines = _load_lines(runs_dir)
+    test = [r for r in lines if r.get("split") == "test"]
+    full_test = [r for r in test if not r.get("ablation")]
+
+    per_version = defaultdict(list)
+    for r in full_test:
+        per_version[r["version"]].append(r)
+    versions = sorted(per_version, key=_version_key)
+    stats = [_version_stats(v, per_version[v]) for v in versions]
+    headline = {s["version"]: s["macro_f1"]["mean"] for s in stats}
+
+    ablated = defaultdict(list)
+    for r in test:
+        if r.get("ablation"):
+            ablated[(r["version"], r["ablation"])].append(r)
+    ablations = []
+    for (version, lesson), rows in sorted(ablated.items(), key=lambda kv: (_version_key(kv[0][0]), kv[0][1])):
+        value = mean(_seed_means(rows))
+        full = headline.get(version)
+        ablations.append({"version": version, "lesson": lesson, "full": full, "ablated": value,
+                          "delta": None if full is None else value - full, "seeds": len({r.get("seed") for r in rows})})
+
+    interventions = OrderedDict()
+    for r in lines:
+        what = r.get("human_intervention")
+        if what:
+            key = (r["version"], r["run_id"], what)
+            interventions[key] = interventions.get(key, 0) + 1
+
+    return {
+        "generated_at": datetime.now().astimezone().isoformat(timespec="minutes"),
+        "test_images": len({r["task_id"] for r in full_test}),
+        "dev_lines": sum(1 for r in lines if r.get("split") == "dev"),
+        "versions": stats,
+        "ablations": ablations,
+        "demo_case": _demo_case(full_test, versions),
+        "lessons": _load_lessons(standard_path),
+        "interventions": [{"version": v, "run_id": run, "what": what, "lines": n} for (v, run, what), n in interventions.items()],
+    }
+
+
+def render_html(summary, template_path=HERE / "template.html"):
+    template = Path(template_path).read_text(encoding="utf-8")
+    payload = json.dumps(summary, ensure_ascii=False).replace("</", "<\\/")
+    return template.replace(PLACEHOLDER, f"window.SUMMARY = {payload};\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--runs", default="runs")
+    parser.add_argument("--standard", default="versions/estandar.json")
+    parser.add_argument("--out", default=str(HERE))
+    args = parser.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    summary = build_summary(args.runs, args.standard)
+    (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "report.html").write_text(render_html(summary), encoding="utf-8")
+    print(f"{out / 'report.html'} · {len(summary['versions'])} versiones · {summary['test_images']} imágenes test")
+
+
+if __name__ == "__main__":
+    main()
