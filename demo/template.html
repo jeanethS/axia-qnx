@@ -160,12 +160,12 @@ window.SUMMARY = null;
   const showFlip = V.some((v) => v.flip_rate != null);
   const showSpread = V.some((v) => v.discount_spread_mxn != null);
   html += `<section><h2>Por versión</h2><div class="card scroll"><table class="num">
-    <thead><tr><th>Versión</th><th class="r">Macro-F1</th><th class="r">Imágenes con F1 ≥ 0.6</th>
+    <thead><tr><th>Versión</th><th class="r">Imágenes</th><th class="r">Corridas</th><th class="r">Macro-F1</th><th class="r">Imágenes con F1 ≥ 0.6</th>
       ${showFlip ? `<th class="r">Etiquetas que cambian entre corridas</th>` : ""}
       ${showSpread ? `<th class="r">Variación del descuento</th>` : ""}
       ${showPrice ? `<th class="r">Error de precio</th>` : ""}
       <th class="r">Costo por imagen</th><th class="r">Tokens por imagen</th></tr></thead><tbody>
-    ${R.map((v) => `<tr><td><b>${name(v)}</b></td>
+    ${R.map((v) => `<tr><td><b>${name(v)}</b></td><td class="r">${int(v.images)}</td><td class="r">${int(v.seeds)}</td>
       <td class="r">${f2(v.macro_f1.mean)} <span class="range">${f2(v.macro_f1.min)}–${f2(v.macro_f1.max)}</span></td>
       <td class="r">${pct(v.success_rate && v.success_rate.mean)}</td>
       ${showFlip ? `<td class="r">${pct(v.flip_rate)}</td>` : ""}
@@ -173,6 +173,7 @@ window.SUMMARY = null;
       ${showPrice ? `<td class="r">${mxn(v.price_mae_mxn)}</td>` : ""}
       <td class="r">${usd(v.cost_usd_per_image)}</td><td class="r">${int(v.tokens_per_image)}</td></tr>`).join("")}
     </tbody></table>
+    <p class="none">Las comparaciones usan las imágenes y corridas compartidas dentro de cada etiqueta. La base constante se mide en esas imágenes y no depende de la seed.</p>
     ${B ? `<p class="none">Base constante: responde siempre ${esc((S.baseline_labels || []).join(", "))}, sin ver la imagen. Medida en las mismas ${B.images} imágenes.</p>` : ""}
     </div></section>`;
 
