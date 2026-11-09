@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspector que aprende</title>
+<meta name="description" content="Prototipo de hackathon: estima los daños de un auto con fotos y aprende de las correcciones del inspector.">
+<style>
+  :root {
+    --bg: #f6f6f4; --surface: #ffffff; --ink: #16181d; --muted: #5d6370; --faint: #8b909b;
+    --line: #e3e3df; --track: #ecece8; --base: #a3a8b3; --accent: #1f4fd8; --accent-soft: #e6ecfb;
+    --warn-soft: #fdf3dc; --warn: #7a5200;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111317; --surface: #181b21; --ink: #eceef2; --muted: #a2a8b4; --faint: #737a87;
+      --line: #2a2e36; --track: #252930; --base: #6b7280; --accent: #7aa2ff; --accent-soft: #1c2740;
+      --warn-soft: #2e2510; --warn: #f0c36a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px 56px; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+    background: var(--warn-soft); color: var(--warn); padding: 4px 10px; border-radius: 999px; margin: 0 0 12px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 12px; font-weight: 650; letter-spacing: -.01em; }
+  .lead { color: var(--muted); margin: 0; }
+  header { padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+  [role="tablist"] { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  [role="tab"] { min-height: 48px; padding: 8px 12px; font: inherit; font-weight: 600; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+  [role="tab"][aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+  ol.steps li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 650; display: grid; place-items: center; font-size: 14px; }
+  .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+  .flow { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .flow li { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .flow b { display: block; }
+
+  .bars { display: grid; gap: 14px; }
+  .bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 4px; }
+  .bar-head b { font-variant-numeric: tabular-nums; }
+  .track { height: 18px; background: var(--track); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); }
+  .fill.base { background: var(--base); }
+  .small { font-size: 14px; color: var(--muted); }
+  ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--track); padding: 2px 6px; border-radius: 4px; }
+  pre { margin: 12px 0; padding: 12px; background: var(--track); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { background: none; padding: 0; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 10px;
+    background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+  footer { font-size: 13px; color: var(--faint); }
+  @media (min-width: 760px) { main { padding-top: 48px; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="tag">Prototipo de hackathon</p>
+    <h1>Inspector que aprende</h1>
+    <p class="lead">Antes de ir a la inspección, el dueño fotografía su auto y ve cuánto bajarían los daños la cotización. En la inspección, el mecánico confirma o corrige por voz.</p>
+  </header>
+
+  <section aria-labelledby="h-journey">
+    <h2 id="h-journey">Dos personas, un flujo</h2>
+    <div role="tablist" aria-label="Elige tu papel">
+      <button role="tab" id="tab-dueno" aria-selected="true" aria-controls="panel-dueno">Soy dueño</button>
+      <button role="tab" id="tab-inspector" aria-selected="false" aria-controls="panel-inspector" tabindex="-1">Soy inspector</button>
+    </div>
+    <div class="card" role="tabpanel" id="panel-dueno" aria-labelledby="tab-dueno">
+      <ol class="steps">
+        <li>Recibes la cotización de Kavak por año, marca, modelo y kilometraje, igual que hoy.</li>
+        <li>Tomas fotos guiadas: frente, costado izquierdo, costado derecho, parte trasera y un acercamiento de cada golpe.</li>
+        <li>El inspector revisa cada foto y arma un solo dictamen: pieza, daño y costo de reparación.</li>
+        <li>Ves un rango: lo que tu cotización bajaría por los daños que se ven.</li>
+        <li>Puedes oírlo en voz y preguntar por un renglón.</li>
+        <li>Con ese número decides si agendas la inspección.</li>
+      </ol>
+      <p class="note">Es la propuesta del journey. Hoy corren el dictamen por foto y la voz; la captura guiada en el teléfono falta.</p>
+    </div>
+    <div class="card" role="tabpanel" id="panel-inspector" aria-labelledby="tab-inspector" hidden>
+      <ol class="steps">
+        <li>Abres el caso. Si el dueño escaneó antes, ya trae fotos y un estimado.</li>
+        <li>Fotografías lo que falta.</li>
+        <li>Oyes pieza, daño y costo sin soltar el auto.</li>
+        <li>Corriges por voz: lo que sobra, lo que falta o lo que está mal.</li>
+        <li>Confirmas el dictamen final.</li>
+        <li>Queda registro de lo que cambió, y de ahí aprende la siguiente versión.</li>
+      </ol>
+      <p class="note">La corrección por voz y el registro de correcciones ya existen. Probarlo con ruido de taller falta.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-conecta">
+    <h2 id="h-conecta">Cómo se conectan</h2>
+    <ol class="flow">
+      <li><b>El dueño estima.</b> Sus fotos dan un rango antes de ir.</li>
+      <li><b>El inspector confirma.</b> Deja el dictamen final de la inspección.</li>
+      <li><b>De la diferencia aprende la siguiente versión.</b> Cuentan las correcciones del inspector, no las del dueño.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-metricas">
+    <h2 id="h-metricas">Qué tan bien detecta hoy</h2>
+    <div class="card">
+      <p class="small" style="margin-top:0">Macro-F1 en 20 fotos de test, 3 seeds, gpt-4.1-mini. Más alto es mejor.</p>
+      <div class="bars">
+        <div><div class="bar-head"><span>Base constante</span><b>0.36</b></div><div class="track"><div class="fill base" style="width:36%"></div></div></div>
+        <div><div class="bar-head"><span>v1 template</span><b>0.51</b></div><div class="track"><div class="fill" style="width:51%"></div></div></div>
+        <div><div class="bar-head"><span>v1 LLM</span><b>0.45</b></div><div class="track"><div class="fill" style="width:45%"></div></div></div>
+        <div><div class="bar-head"><span>v1 calibrado</span><b>0.47</b></div><div class="track"><div class="fill" style="width:47%"></div></div></div>
+      </div>
+      <p class="note">La base constante responde siempre los mismos 4 daños sin ver la foto. v1 le gana. Ninguna v2 mejora a v1 más allá del ruido entre corridas.</p>
+      <details>
+        <summary class="small" style="min-height:44px;display:flex;align-items:center;cursor:pointer">Ver también las v2</summary>
+        <div class="bars" style="margin-top:8px">
+          <div><div class="bar-head"><span>v2 template</span><b>0.32</b></div><div class="track"><div class="fill" style="width:32%"></div></div></div>
+          <div><div class="bar-head"><span>v2 LLM</span><b>0.46</b></div><div class="track"><div class="fill" style="width:46%"></div></div></div>
+          <div><div class="bar-head"><span>v2 calibrado</span><b>0.43</b></div><div class="track"><div class="fill" style="width:43%"></div></div></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-limites">
+    <h2 id="h-limites">Límites</h2>
+    <ul class="plain">
+      <li>Es un estimado, no una oferta. El precio lo fija la inspección.</li>
+      <li>No valúa el auto: parte de la cotización y solo estima el descuento por daños visibles.</li>
+      <li>No calcula el monto de un préstamo.</li>
+      <li>Solo ve carrocería en fotos. Motor, interiores, adeudos y papeles quedan fuera.</li>
+      <li>La tabla de costos es sintética.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-vivo">
+    <h2 id="h-vivo">Probar en vivo</h2>
+    <div class="card">
+      <p style="margin-top:0">Esta página es estática y no inspecciona nada. La inspección en vivo corre en la app local:</p>
+      <pre><code>uv run python -m inspector.ui --port 8765</code></pre>
+      <a class="btn" href="https://github.com/G10hdz/deus-ex-machina">Ver el repo en GitHub</a>
+    </div>
+  </section>
+
+  <footer>Prototipo de hackathon. No es un sitio oficial de Kavak.</footer>
+</main>
+<script>
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (j === null) return;
+      var n = tabs[(j + tabs.length) % tabs.length];
+      select(n); n.focus();
+    });
+  });
+</script>
+</body>
+</html>
