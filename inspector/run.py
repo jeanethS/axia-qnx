@@ -46,7 +46,10 @@ class StrandsVisionClient:
         from strands import Agent
         from strands.models.openai import OpenAIModel
 
-        model = OpenAIModel(client_args={"api_key": os.environ["OPENAI_API_KEY"]}, model_id=model_id,
+        client_args = {"api_key": os.environ.get("OPENAI_API_KEY", "local")}
+        if os.environ.get("OPENAI_BASE_URL"):
+            client_args["base_url"] = os.environ["OPENAI_BASE_URL"]
+        model = OpenAIModel(client_args=client_args, model_id=model_id,
                             params={"max_tokens": max_tokens})
         self.agent = Agent(model=model, system_prompt=prompt, callback_handler=None)
         self.image_path_for = image_path_for
