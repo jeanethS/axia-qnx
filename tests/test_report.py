@@ -319,3 +319,23 @@ def test_zero_tokens_and_cost_mean_not_measured(tmp_path):
     v1 = by_version(report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json"), "v1")
     assert v1["cost_usd_per_image"] is None and v1["cost_usd_total"] is None
     assert v1["tokens_per_image"] is None
+
+
+def render(summary):
+    import subprocess
+
+    script = (ROOT / "demo" / "template.html").read_text().split('<script>')[-1].split('</script>')[0]
+    js = 'const window = {SUMMARY: ' + json.dumps(summary) + '}; const app = {}; const document = {getElementById: () => app};\n' + script + '\nprocess.stdout.write(app.innerHTML);'
+    return subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True).stdout
+
+
+def test_several_experiments_have_no_single_headline_number(tmp_path):
+    rows = [line("img_a", "baseline", 0, 0.5, expected=["Dent"], predicted=["Dent", "Scratch"])]
+    for tag in ("oai-tpl", "oai-llm"):
+        for version in ("v1", "v2"):
+            row = line("img_a", version, 0, 0.5)
+            row["run_id"] = f"{tag}-{version}-test"
+            rows.append(row)
+    summary = report.build_summary(write_runs(tmp_path, rows), tmp_path / "none.json")
+    assert all(b["label"].startswith("Control sin ver la foto") for b in summary["baselines"])
+    assert 'class="big num"' not in render(summary)
