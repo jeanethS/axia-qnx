@@ -76,7 +76,7 @@ El chat requiere la cookie del dictamen y no modifica sus hallazgos. La cookie y
 | [`demo/report.py`](../demo/report.py) | Comparaciones por tag, versión y ablación, sin mezclar experimentos |
 | [`scripts/release.py`](../scripts/release.py) | Verificación offline de hashes, cohortes y etiquetas del manifiesto; tres reportes separados |
 
-El recorrido interactivo ejecuta inspección y chat. No dispara por sí solo el entrenamiento ni una promoción de v2. El loop de aprendizaje se ejecuta por separado y deja evidencia en `runs/`; los sucesores preservados están indexados en [`sucesores.md`](sucesores.md). El detalle de resultados y sus límites está en [`../demo/pitch.md`](../demo/pitch.md).
+El recorrido interactivo ejecuta inspección y chat. El navegador conserva en memoria las corridas de esa pestaña, con versión, resultado o error; al recargar se pierde ese historial. La comparación en pantalla resume esas inspecciones y no forma parte de la evaluación. El ciclo de mejora visible corresponde al experimento g54mini-40 ya registrado. Una inspección interactiva no dispara entrenamiento ni una promoción de v2. El loop de aprendizaje se ejecuta por separado y deja evidencia en `runs/`; los sucesores preservados están indexados en [`sucesores.md`](sucesores.md). El detalle de resultados y sus límites está en [`../demo/pitch.md`](../demo/pitch.md).
 
 La opción `--local-first` del inspector CLI intenta modelo local y después nube solo ante errores de conexión, timeout, 429 o 5xx. No se activa en el loop de evaluación. El orden de respaldo es fijo; no vuelve determinista la respuesta del modelo. Las seeds de los logs identifican repeticiones y no prueban por sí solas que el proveedor haya fijado su muestreo.
 

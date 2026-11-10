@@ -1,6 +1,40 @@
 import pytest
+import subprocess
+from pathlib import Path
 
 from inspector.ui import ChatStore, depth_flags, inspect_upload, run_log_path, valid_version, validate_media
+
+
+def run_history(script):
+    html = (Path(__file__).parents[1] / 'demo' / 'inspect.html').read_text()
+    source = next((line for line in html.splitlines() if line.startswith('const recordRun=')), None)
+    assert source is not None, 'recordRun must keep the session history'
+    return subprocess.run(['node', '-e', source + script], capture_output=True, text=True, check=True).stdout.strip()
+
+
+def test_preserves_completed_runs_across_reinspection():
+    result = run_history("const runs=[];recordRun(runs,'v1',{result:{findings:[]}},null);recordRun(runs,'v2',{result:{findings:[{part:'Hood'}]}},null);console.log(JSON.stringify(runs.map(r=>[r.number,r.version,r.data.result.findings.length])))")
+    assert result == '[[1,"v1",0],[2,"v2",1]]'
+
+
+def test_shows_version_for_each_run():
+    html = (Path(__file__).parents[1] / 'demo' / 'inspect.html').read_text()
+    assert 'id="run-history"' in html
+    assert 'Corrida ${run.number} · ${esc(run.version)}' in html
+
+
+def test_failed_run_keeps_prior_results():
+    result = run_history("const runs=[];recordRun(runs,'v1',{result:{findings:[]}},null);recordRun(runs,'v2',null,'Modelo no disponible');console.log(JSON.stringify(runs.map(r=>[r.version,r.status,!!r.data])))")
+    assert result == '[["v1","Completa",true],["v2","Error",false]]'
+
+
+def test_shows_recorded_learning_loop_without_claiming_live_training():
+    html = (Path(__file__).parents[1] / 'demo' / 'inspect.html').read_text()
+    assert 'id="loop-map"' in html and 'href="#learning-loop"' in html
+    assert 'Ciclo de mejora registrado' in html
+    assert 'Corrida v1' in html and 'Evidencia dev' in html and 'Lección' in html
+    assert 'Sucesor' in html and 'Comparación en test' in html
+    assert 'La inspección interactiva no entrena' in html
 
 
 def test_rejects_invalid_media_before_inference():
