@@ -11,10 +11,15 @@ dependencies = [
     "kaggle",
     "huggingface_hub",
     "python-dotenv",
+    "fastapi>=0.162.2",
+    "uvicorn>=0.54.0",
 ]
 
 [dependency-groups]
-dev = ["pytest"]
+dev = [
+    "httpx>=0.28.1",
+    "pytest",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
