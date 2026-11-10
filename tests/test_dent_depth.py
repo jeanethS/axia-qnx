@@ -69,3 +69,12 @@ def test_rejects_draco_compressed_glb(tmp_path):
     (tmp_path / "bad.glb").write_bytes(b"no es glb")
     with pytest.raises(ValueError):
         dent_depth.read_glb_vertices(tmp_path / "bad.glb")
+
+
+def test_area_does_not_depend_on_panel_rotation():
+    points = panel(depth_mm=15)
+    expected = dent_depth.measure(points)["area_cm2"]
+    for degrees in (20, 45):
+        angle = np.radians(degrees)
+        spin = np.array([[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]])
+        assert dent_depth.measure(points @ spin.T)["area_cm2"] == pytest.approx(expected, rel=0.05)

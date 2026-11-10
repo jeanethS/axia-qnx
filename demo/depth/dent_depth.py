@@ -14,6 +14,7 @@ import struct
 import sys
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 THRESHOLD_MM = 10.0  # debajo de esto no se afirma abolladura: es el orden del ruido del LiDAR del teléfono
@@ -45,7 +46,8 @@ def measure(vertices, threshold_mm=THRESHOLD_MM, noise_mm=NOISE_MM):
     u /= np.linalg.norm(u)
     v = np.cross(normal, u)
     flat = (points - center) @ np.column_stack([u, v])
-    panel_cm2 = float(np.prod(flat.max(axis=0) - flat.min(axis=0))) * 1e4
+    # Contorno convexo y no caja alineada a u, v: la caja crece si el panel llega girado e infla el área.
+    panel_cm2 = float(cv2.contourArea(cv2.convexHull(flat.astype(np.float32)))) * 1e4
     sunk = signed_mm > noise_mm
     area_cm2 = float(sunk.mean() * panel_cm2) if depth_mm > noise_mm else 0.0
     return {"depth_mm": round(depth_mm, 1), "area_cm2": round(area_cm2, 1), "is_dent": bool(depth_mm > threshold_mm),
