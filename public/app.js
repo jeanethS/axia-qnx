@@ -44,7 +44,7 @@ function renderQueue() {
   setAngle(currentAngle);
 }
 
-function view(name) {
+function view(name, fromAddress) {
   if(!['home','inspect','learning','about'].includes(name))return;
   document.body.dataset.view=name;
   document.querySelectorAll('button[data-view]').forEach(button=>{
@@ -52,8 +52,14 @@ function view(name) {
   });
   if(name==='learning'&&learnedExperiment!==$('experiment').value)loadLearning();
   window.scrollTo({top:0,behavior:'instant'});
-  history.replaceState(null,'',name==='home'?'#inicio':name==='inspect'?'#evaluar':name==='learning'?'#evidencia':'#guia');
+  const hash=name==='home'?'#inicio':name==='inspect'?'#evaluar':name==='learning'?'#evidencia':'#guia';
+  // Cada cambio de pantalla hecho por el usuario deja una entrada en el historial, para que Atrás regrese de pantalla.
+  if(location.hash!==hash){if(fromAddress||!location.hash)history.replaceState(null,'',hash);else history.pushState(null,'',hash);}
 }
+function route() {
+  view(location.hash==='#evaluar'?'inspect':location.hash==='#evidencia'?'learning':location.hash==='#guia'?'about':'home',true);
+}
+window.addEventListener('popstate',route);
 for(const button of document.querySelectorAll('button[data-view]'))button.addEventListener('click',()=>view(button.dataset.view));
 for(const button of document.querySelectorAll('[data-scroll]'))button.addEventListener('click',()=>{view('home');document.getElementById(button.dataset.scroll).scrollIntoView({behavior:'smooth',block:'start'});});
 for(const logo of document.querySelectorAll('a.logo'))logo.addEventListener('click',event=>{event.preventDefault();view('home');});
@@ -183,4 +189,4 @@ async function loadLearning() {
 }
 $('experiment').addEventListener('change',loadLearning);
 health();
-if(location.hash==='#evaluar')view('inspect');else if(location.hash==='#evidencia')view('learning');else if(location.hash==='#guia')view('about');else view('home');
+route();
