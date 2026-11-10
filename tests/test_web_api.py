@@ -101,3 +101,35 @@ def test_new_upstream_experiment_has_real_saved_lessons():
     assert data['lessons']
     assert data['run_tag'] == 'g54mini-cal'
     assert 'exploratoria' in data['notice']
+
+
+def _glb(tmp_path, depth_mm):
+    from tests.test_dent_depth import panel, write_glb
+
+    return write_glb(tmp_path / 'scan.glb', panel(depth_mm=depth_mm)).read_bytes()
+
+
+def test_depth_measures_an_uploaded_scan(tmp_path):
+    response = client.post('/api/depth', content=_glb(tmp_path, 15), headers={'Content-Type': 'model/gltf-binary'})
+    assert response.status_code == 200
+    body = response.json()
+    assert body['is_dent'] is True and 14 <= body['depth_mm'] <= 16
+    assert body['summary'].startswith('desviación de 15 mm')
+
+
+def test_depth_does_not_claim_a_dent_on_a_flat_panel(tmp_path):
+    body = client.post('/api/depth', content=_glb(tmp_path, 0), headers={'Content-Type': 'model/gltf-binary'}).json()
+    assert body['is_dent'] is False and 'no se afirma abolladura' in body['summary']
+
+
+def test_depth_rejects_files_that_are_not_scans():
+    response = client.post('/api/depth', content=b'no es un glb', headers={'Content-Type': 'model/gltf-binary'})
+    assert response.status_code == 400 and 'GLB' in response.json()['error']
+    assert client.post('/api/depth', content=b'').status_code == 400
+    big = client.post('/api/depth', content=b'glTF' + b'0' * web.MAX_SCAN_BYTES)
+    assert big.status_code == 413
+
+
+def test_frontend_extras_are_served():
+    assert client.get('/extras.js').status_code == 200
+    assert client.get('/assets/panel-prueba.glb').content[:4] == b'glTF'
