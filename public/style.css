@@ -12,3 +12,34 @@
 .connection-details>summary{min-height:44px}
 #photo-queue button[aria-label^="Quitar foto"]{position:absolute}
 #photo-queue button[aria-label^="Quitar foto"]::after{content:"";position:absolute;inset:-8px}
+
+/* Extras del dictamen: escaneo 3D y aprendizaje. Viven dentro de la tarjeta oscura del resultado. */
+#extras{display:grid;gap:14px;margin-top:28px}
+.extra-card{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;background:rgba(255,255,255,.04)}
+.extra-card h4,.extra-learning>summary{font-size:16px;font-weight:500;color:#fff;margin:0;letter-spacing:-.2px}
+.extra-card p,.extra-card li,.extra-card small,.extra-card caption{font-size:13px;line-height:1.7;color:#a8b7ca}
+.extra-card p{margin:10px 0 0}
+.extra-card small{display:block;margin-top:14px}
+.extra-card strong{color:#fff;font-weight:500}
+.extra-card a{color:#8ab8ff;text-underline-offset:3px}
+.extra-card code{font-size:12px;color:#d7e2f0}
+.extra-card ol{margin:14px 0 0;padding-left:20px;display:grid;gap:10px}
+.extra-card table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;color:#d7e2f0;font-variant-numeric:tabular-nums}
+.extra-card caption{text-align:left;padding-bottom:6px}
+.extra-card th,.extra-card td{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;font-weight:400}
+.extra-card thead th{color:#a8b7ca;font-size:12px}
+.extra-card td,.extra-card thead th:last-child{text-align:right}
+.extra-learning>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.extra-learning>summary::-webkit-details-marker{display:none}
+.extra-learning>summary::after{content:"+";font-size:20px;color:#8ab8ff}
+.extra-learning[open]>summary::after{content:"−"}
+#scan-viewer{display:block;width:100%;height:260px;margin-top:16px;border-radius:12px;background:#111c30}
+#scan-viewer[hidden]{display:none}
+.scan-figure{font-size:15px!important;color:#d7e2f0!important}
+.scan-figure strong{font-size:28px;letter-spacing:-.5px;margin-right:4px}
+.scan-note{font-size:12px!important}
+.scan-error{color:#ffb4a8!important}
+.extra-actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px}
+.extra-button{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.extra-link{min-height:44px;padding:0;border:0;background:none;color:#8ab8ff;font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.extra-button:focus-visible,.extra-link:focus-visible,.extra-learning>summary:focus-visible{outline:2px solid #8ab8ff;outline-offset:3px}

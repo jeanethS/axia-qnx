@@ -19,8 +19,10 @@ from demo.report import build_summary
 from core.schemas import InspectionResult
 from demo.escaneo import consolidate, estimate
 from demo.lidar.needs_depth import depth_requests
+from demo.depth.dent_depth import measure, read_glb_vertices, summary_line
 
 MAX_IMAGE_BYTES = 4_000_000
+MAX_SCAN_BYTES = 4_000_000
 EXPERIMENTS = {'cal': 'Calibrado', 'llm': 'Writer LLM', 'tpl': 'Template', 'g54mini': 'g54mini · calibrado'}
 app = FastAPI(title='AXIA Vehicle Intelligence', docs_url='/api/docs')
 
@@ -150,6 +152,28 @@ async def inspect(request: Request, version: str = 'v2'):
         return JSONResponse({'error': message}, status_code=503)
 
 
+@app.post('/api/depth')
+async def depth(request: Request):
+    """Mide la abolladura de un escaneo GLB de un panel casi plano. No llama al modelo."""
+    data = bytearray()
+    async for chunk in request.stream():
+        data.extend(chunk)
+        if len(data) > MAX_SCAN_BYTES:
+            return JSONResponse({'error': 'El escaneo supera 4 MB. Recorta el panel o exporta con menos detalle.'}, status_code=413)
+    if not data:
+        return JSONResponse({'error': 'Selecciona un escaneo en formato GLB.'}, status_code=400)
+    with tempfile.TemporaryDirectory(prefix='axia-') as directory:
+        path = Path(directory) / 'escaneo.glb'
+        path.write_bytes(bytes(data))
+        try:
+            result = measure(read_glb_vertices(path))
+        except (ValueError, KeyError, IndexError):
+            return JSONResponse({'error': 'No se pudo leer el escaneo. Usa un archivo GLB sin compresión Draco.'}, status_code=400)
+    result['summary'] = summary_line(result)
+    result['limitations'] = 'Asume un panel casi plano, como una puerta. En cofre o salpicadera la profundidad sale inflada.'
+    return result
+
+
 @app.get('/')
 def home():
     return FileResponse(ROOT / 'public/index.html')
@@ -157,14 +181,14 @@ def home():
 
 @app.get('/{filename}')
 def public_file(filename: str):
-    if filename not in {'app.js', 'style.css', 'manifest.webmanifest', 'icon.svg'}:
+    if filename not in {'app.js', 'extras.js', 'style.css', 'manifest.webmanifest', 'icon.svg'}:
         return JSONResponse({'error': 'No encontrado'}, status_code=404)
     return FileResponse(ROOT / 'public' / filename)
 
 
 @app.get('/assets/{filename}')
 def asset(filename: str):
-    if filename not in {'brand.png', 'vehicle.svg', 'vehicle-premium.png'}:
+    if filename not in {'brand.png', 'vehicle.svg', 'vehicle-premium.png', 'panel-prueba.glb'}:
         return JSONResponse({'error': 'No encontrado'}, status_code=404)
     return FileResponse(ROOT / 'public/assets' / filename)
 

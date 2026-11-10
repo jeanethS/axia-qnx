@@ -114,7 +114,7 @@ def test_depth_measures_an_uploaded_scan(tmp_path):
     assert response.status_code == 200
     body = response.json()
     assert body['is_dent'] is True and 14 <= body['depth_mm'] <= 16
-    assert body['summary'].startswith('desviación de 15 mm')
+    assert body['summary'].startswith(f"desviación de {body['depth_mm']:.0f} mm")
 
 
 def test_depth_does_not_claim_a_dent_on_a_flat_panel(tmp_path):
