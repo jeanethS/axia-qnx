@@ -134,6 +134,21 @@
     </div>
   </section>
 
+  <section aria-labelledby="h-aprendizaje">
+    <h2 id="h-aprendizaje">Cómo aprendió el sistema</h2>
+    <div class="card">
+<p><strong>Experimento registrado: g54mini-40.</strong> Es un caso anterior, no un aprendizaje de la foto actual.</p>
+<ol>
+<li><strong>Error en dev:</strong> se encontraron errores de precio. La evidencia dev de L09 incluye <code>Car damages 101.png</code>.</li>
+<li><strong>Lección L09:</strong> para un rayón (Scratch) en la defensa delantera (Front-bumper), proponer 1,800 MXN según la tabla de costos. <a href="https://github.com/G10hdz/deus-ex-machina/blob/main/versions/estandar-g54mini-40.json">Ver estándar y evidencia</a>.</li>
+<li><strong>Sistemas sucesores:</strong> <a href="https://github.com/G10hdz/deus-ex-machina/blob/main/versions/runs/g54mini-40/v2/price_rules.md">v2 incluye L09, L10 y L11</a>; <a href="https://github.com/G10hdz/deus-ex-machina/blob/main/versions/runs/g54mini-40/v3/price_rules.md">v3 hereda esas reglas y añade L20, L21 y L22</a>.</li>
+<li><strong>Evaluación y ablación:</strong> error de precio promedio en MXN; menor es mejor. Son 36 pares comparables de 16 fotos, con seeds 0, 1 y 2.</li>
+</ol>
+<table><caption>Error de precio promedio (MXN)</caption><thead><tr><th scope="col">Variante</th><th scope="col">Error</th></tr></thead><tbody><tr><th scope="row">v1</th><td>2,878.70</td></tr><tr><th scope="row">v2</th><td>1,252.08</td></tr><tr><th scope="row">v3</th><td>698.84</td></tr><tr><th scope="row">v2 sin reglas de precio</th><td>2,303.70</td></tr></tbody></table>
+<p>Resultado exploratorio: solo incluye casos con precio en las cuatro variantes y excluye casos sin precio. La tabla de costos es sintética. No demuestra una mejora de detección.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="h-limites">
     <h2 id="h-limites">Límites</h2>
     <ul class="plain">
