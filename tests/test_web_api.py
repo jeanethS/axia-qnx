@@ -150,3 +150,20 @@ def test_depth_still_has_a_ceiling(monkeypatch):
 def test_frontend_extras_are_served():
     assert client.get('/extras.js').status_code == 200
     assert client.get('/assets/panel-prueba.glb').content[:4] == b'glTF'
+
+
+def test_axia_asks_the_model_for_repeatable_answers(monkeypatch):
+    monkeypatch.delenv('AXIA_TEMPERATURE', raising=False)
+    monkeypatch.delenv('AXIA_SEED', raising=False)
+    assert web.sampling_params('gpt-4.1-mini', 1500) == {'max_tokens': 1500, 'seed': 0, 'temperature': 0.0}
+    # Los gpt-5.x y la serie o no aceptan temperatura distinta de la suya: solo va la semilla.
+    assert web.sampling_params('gpt-5.4-mini', 1500) == {'max_completion_tokens': 1500, 'seed': 0}
+
+
+def test_axia_sampling_can_be_tuned_or_turned_off(monkeypatch):
+    monkeypatch.setenv('AXIA_TEMPERATURE', '0.3')
+    monkeypatch.setenv('AXIA_SEED', '7')
+    assert web.sampling_params('gpt-4.1-mini', 1500) == {'max_tokens': 1500, 'seed': 7, 'temperature': 0.3}
+    monkeypatch.setenv('AXIA_TEMPERATURE', '')
+    monkeypatch.setenv('AXIA_SEED', '')
+    assert web.sampling_params('gpt-4.1-mini', 1500) == {'max_tokens': 1500}
