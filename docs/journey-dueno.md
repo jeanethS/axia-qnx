@@ -81,7 +81,8 @@ Prioridad: la etapa "Ve el estimado" es la que decide todo. Si el rango no se ex
 | Lectura del dictamen en voz | Existe: `demo/voz.py` |
 | Corrección por voz en la inspección | Existe: `demo/voz.py --escucha` |
 | Modelo local primero y nube de respaldo | Existe: `inspector/run.py --local-first` |
-| Juntar varias fotos en un dictamen y dar el rango | En construcción: `demo/escaneo.py` |
-| Captura guiada en el teléfono | Falta |
+| Juntar varias fotos en un dictamen y dar el rango | Existe: `demo/escaneo.py`, y en AXIA (`app.py`) |
+| Captura guiada en el teléfono | Existe: AXIA (`public/`), con guía por ángulo. Sin probar en un teléfono real |
+| Medir una abolladura en un escaneo 3D | Existe: `POST /api/depth` y `demo/depth/dent_depth.py`. Solo paneles casi planos |
 | Correcciones de la inspección como casos dev del auditor | Falta |
 | Cotización real de Kavak como entrada | Falta: hoy se teclea a mano |

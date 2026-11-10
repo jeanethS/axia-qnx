@@ -1,5 +1,6 @@
 import json, sys
-sys.path.insert(0, "/Users/gio/projects/deus-ex-machina-eval")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from eval import score
 rows = [json.loads(l) for f in sys.argv[1:] for l in open(f) if l.strip()]
 for v in dict.fromkeys(r["version"] for r in rows):

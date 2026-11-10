@@ -28,6 +28,7 @@ La app no necesita acceso a la cuenta de Vercel desde el navegador del teléfono
 | `GET /api/health` | Configuración del modelo, sin exponer secretos |
 | `POST /api/inspect?version=v1|v2` | Bytes de JPEG/PNG/WebP, hasta 4 MB; inspección real |
 | `POST /api/estimate` | JSON `results` (1–6 InspectionResult) y `quote_mxn` opcional; consolidación y rango |
+| `POST /api/depth` | Bytes de un escaneo GLB, hasta 200 MB (`MAX_SCAN_MB`); profundidad y área de la abolladura. No llama al modelo |
 | `GET /api/learning?experiment=cal|llm|tpl|g54mini` | Métricas y lecciones reales |
 | `GET /api/report` | Reporte completo del proyecto en JSON |
 | `GET /api/docs` | Contrato interactivo OpenAPI |

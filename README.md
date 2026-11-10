@@ -8,9 +8,11 @@ Un inspector de daños en fotos de autos que aprende de sus propios errores sin 
 
 ## Demo en línea
 
+- AXIA para el dueño del auto: https://axia-app.169.58.159.184.sslip.io. Fotos guiadas desde el teléfono, dictamen por pieza, rango sobre la cotización, medición de una abolladura en un escaneo 3D y el desglose de cómo aprendió el sistema. Corre completa en un servidor propio ([docs/despliegue-axia.md](docs/despliegue-axia.md)).
+- App del inspector, con chat sobre el dictamen: https://axia.169.58.159.184.sslip.io. La página está publicada, pero su backend en Vercel no tiene key configurada, así que en línea no inspecciona. En local sí: `uv run python -m inspector.ui --port 8765`.
 - Página del proyecto, pensada para teléfono: https://inspector-que-aprende.vercel.app
-- AXIA para el dueño, con escaneo 3D y desglose del aprendizaje: https://axia-app.169.58.159.184.sslip.io
-- App de inspección: https://inspector-que-aprende-live.vercel.app. Es un despliegue provisional de `inspector/ui.py`, sin login; solo inspecciona mientras el proyecto de Vercel tenga una `OPENAI_API_KEY` vigente.
+
+Ninguna tiene cuentas ni login. Son prototipos de hackathon, no un producto de Kavak.
 
 ## Para quién
 
@@ -38,6 +40,15 @@ uv run python demo/voz.py --json dictamen.json --corrige "quita la placa, te fal
 ```
 
 `--local-first` intenta primero un modelo local en Ollama y, si falla, usa el de la nube. La voz usa ElevenLabs con `ELEVENLABS_API_KEY`; sin key, la voz del sistema en macOS.
+
+AXIA en local, con las mismas rutas que en línea:
+
+```bash
+uv run python app.py   # http://127.0.0.1:8082
+```
+
+- El escaneo 3D (`POST /api/depth`) mide profundidad y área de una abolladura en un GLB de LiDAR con `demo/depth/dent_depth.py`. Asume un panel casi plano, como una puerta; el panel de ejemplo de la app es sintético.
+- El modelo local se probó en una Jetson Orin Nano con `qwen3-vl:2b-instruct`: tarda entre 9 y 23 segundos por foto, pero inventa y omite daños. Los resultados de abajo salen de `gpt-4.1-mini`.
 
 ## Resultados
 
@@ -95,9 +106,12 @@ Opciones del loop: `--dev-n`, `--test-n`, `--seeds`, `--rounds`, `--model`, `--t
 | `data/` | etiquetas, split y tabla de precios ([data/README.md](data/README.md)) |
 | `runs/` | corridas reales |
 | `versions/` | prompts por versión y estándares de lecciones |
-| `demo/` | vista de resultados, app de inspección, voz (`voz.py`) y escaneo del dueño (`escaneo.py`) |
+| `app.py`, `public/` | AXIA: la app del dueño, con su API y su interfaz |
+| `demo/` | vista de resultados, app del inspector, voz (`voz.py`), escaneo de varias fotos (`escaneo.py`) y medición 3D (`depth/`) |
 | `web/` | página estática del proyecto |
 | `api/` | entrada de Vercel para la app de inspección |
+| `deploy/` | configuración de Caddy y prueba de humo del despliegue |
+| `artifacts/` | experimentos fuera de la comparación principal: autos sin daño y LoRA local |
 | `finetune/` | extra: LoRA de Qwen3-VL en Colab, fuera de la comparación v1 contra v2 |
 | `docs/` | spec, arquitectura, ADRs, preregistro y journeys de los dos usuarios |
 

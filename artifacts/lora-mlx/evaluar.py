@@ -11,7 +11,7 @@ from mlx_vlm import generate, load
 from mlx_vlm.prompt_utils import apply_chat_template
 from PIL import Image
 
-REPO = Path("/Users/gio/projects/deus-ex-machina-eval")
+REPO = Path(__file__).resolve().parents[2]
 MODEL = "mlx-community/Qwen3-VL-2B-Instruct-4bit"
 DAMAGES = ["Broken part", "Corrosion", "Cracked", "Dent", "Flaking", "Missing part", "Paint chip", "Scratch"]
 CANON = {d.lower(): d for d in DAMAGES}

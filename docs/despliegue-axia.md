@@ -18,6 +18,8 @@ Ejecutar `uv run python deploy/check.py https://axia.169.58.159.184.sslip.io` pa
 
 El backend mantiene sus límites: chat en memoria efímera, sin cuentas ni autorización de producción. No usar datos de solicitantes reales. Publicar el HTML no entrena el modelo ni prueba la inferencia. El runtime actual de Vercel no incluye OpenCV para procesar video.
 
+Estado al 9 de noviembre de 2026: el proyecto de Vercel no tiene `OPENAI_API_KEY`, así que esta app publica la página pero `/api/inspect` responde error. Para inspeccionar con ella, usarla en local.
+
 ## AXIA para el dueño (`app.py`)
 
 La app de preinspección (`app.py` con `public/`) corre completa en el servidor, sin Vercel: https://axia-app.169.58.159.184.sslip.io
@@ -30,7 +32,7 @@ La app de preinspección (`app.py` con `public/`) corre completa en el servidor,
 Actualizar a `main`:
 
 ```bash
-ssh root@somas-vps 'cd /srv/axia-app && git pull -q --ff-only && docker restart axia-app'
+ssh <usuario>@<servidor> 'cd /srv/axia-app && git pull -q --ff-only && docker restart axia-app'
 ```
 
 Comprobar: `curl https://axia-app.169.58.159.184.sslip.io/api/health`.
