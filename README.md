@@ -65,6 +65,7 @@ Extras exploratorios, fuera de la comparación principal:
 
 - [artifacts/limpios/](artifacts/limpios/): falsas alarmas en 20 autos sin daño. El control inventa daños en el 100 %, v1 en el 55 % y v2-calibrado en el 35 %. 1 seed, diferencias dentro del ruido.
 - [artifacts/lora-mlx/](artifacts/lora-mlx/): LoRA local de Qwen3-VL-2B. Colapsó a la respuesta del control (0.362 contra 0.36), no aprendió a ver. El fine-tuning de OpenAI por API respondió 403.
+- `gate-cal`: compuerta de promoción en 100 fotos de validación. Promovió a v2 por F1 por imagen (+0.034), pero en macro-F1 del lote v2 queda abajo de v1 en validación (0.383 contra 0.418) y en test (0.389 contra 0.475). Detalle en [docs/preregistro-v2.md](docs/preregistro-v2.md).
 - [docs/prueba-real.md](docs/prueba-real.md): cómo probar con autos reales. Ninguna se ha corrido.
 
 ## Cómo funciona

@@ -1,0 +1,11 @@
+{
+  "champion": "v2",
+  "gate": {
+    "val_n": 100,
+    "candidate": "v2",
+    "images": 100,
+    "delta": 0.034,
+    "se": 0.016,
+    "promoted": true
+  }
+}

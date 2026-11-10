@@ -58,3 +58,22 @@ Fecha: 2026-11-09, 17:52. Estas corridas entraron a `runs/` con #56 y se registr
 - `oai-cal-j-*`: repetición de Joahan del writer calibrado con gpt-4.1-mini, 20 fotos, 3 seeds. Es una corrida distinta de `oai-cal` y no la reemplaza.
 
 Un dashboard que lea todo `runs/` las va a mostrar como tags separados. Para el pitch, la comparación principal se genera solo con los tres tags de arriba más la base.
+
+## Agregado: compuerta de promoción en val, `gate-cal` (exploratoria, registrada después)
+
+Fecha: 2026-11-09, 20:49, después de correrla y de ver sus resultados. No es parte de la comparación principal y no debe mostrarse junto a ella sin esta etiqueta.
+
+Comando, sobre `main` en `1dc04f6`: `loop.py --dev-n 20 --val-n 100 --seeds 3 --writer calibrated --tag gate-cal`, con gpt-4.1-mini. Las 20 fotos de test son las mismas de `oai-cal`. Las 100 de val son de dev, no se cruzan con test ni con las 20 que vio el auditor.
+
+| Conjunto | Métrica | v1 | v2 | v2 − v1 |
+|---|---|---|---|---|
+| test, 20 fotos × 3 seeds | macro-F1 del lote | 0.475 | 0.389 | −0.086 |
+| val, 100 fotos × 3 seeds | macro-F1 del lote | 0.418 | 0.383 | −0.035 |
+| val, 100 fotos × 3 seeds | F1 por imagen, promedio | 0.576 | 0.610 | +0.034 |
+
+En test, v2 sin L01 da 0.415. Ninguna corrida tuvo errores del modelo.
+
+La compuerta (`paired_gate` en `loop.py`) compara el F1 por imagen: diferencia de +0.034 con error estándar de 0.016, y promueve si la media menos dos errores estándar es mayor a cero. Aquí queda en +0.003, así que promovió a v2 por un margen mínimo. De las 100 fotos, v2 mejora en 49, empata en 20 y empeora en 31.
+
+Las dos métricas no coinciden. Con la métrica principal del proyecto, macro-F1 del lote, v2 queda abajo de v1 en las mismas 100 fotos de val y también en test. El F1 por imagen premia acertar las clases comunes; el macro-F1 del lote pesa igual a las raras. Con esta corrida no se puede afirmar que v2 sea mejor que v1: lo que muestra es que la decisión de la compuerta depende de la métrica que usa.
+
