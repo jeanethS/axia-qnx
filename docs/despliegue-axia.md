@@ -14,6 +14,6 @@ La configuración está en [`deploy/axia.Caddyfile`](../deploy/axia.Caddyfile). 
 
 El navegador usa las mismas rutas relativas. Caddy envía solo las rutas enumeradas de API y `/report` al backend fijo por HTTPS. Rechaza orígenes ajenos antes de normalizar el origen para el upstream. Reenvía únicamente la cookie `inspection_session` y elimina `Authorization`; no copia otras cookies ni claves al proveedor.
 
-Verificar `/api/state`, `/report`, una solicitud inválida de inspección y el rechazo 403 de un origen ajeno. El borrado de chat permite comprobar el paso de la cookie sin llamar al modelo.
+Ejecutar `uv run python deploy/check.py https://axia.169.58.159.184.sslip.io` para verificar `/api/state`, `/report`, el HTML publicado, una solicitud inválida de inspección y el rechazo 403 de un origen ajeno. Esta prueba necesita un despliegue real y queda fuera de la suite offline. El borrado de chat permite comprobar el paso de la cookie sin llamar al modelo. El bloque `route` conserva el orden del filtro de origen antes del proxy.
 
 El backend mantiene sus límites: chat en memoria efímera, sin cuentas ni autorización de producción. No usar datos de solicitantes reales. Publicar el HTML no entrena el modelo ni prueba la inferencia. El runtime actual de Vercel no incluye OpenCV para procesar video.

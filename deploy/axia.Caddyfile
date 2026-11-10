@@ -3,20 +3,20 @@ axia.169.58.159.184.sslip.io {
 		header Origin *
 		not header Origin https://axia.169.58.159.184.sslip.io
 	}
-	respond @foreignOrigin 403
-
 	@backend path /api/state /api/inspect /api/chat /api/chat/clear /report
-	handle @backend {
-		reverse_proxy https://inspector-que-aprende-live.vercel.app {
-			header_up Host inspector-que-aprende-live.vercel.app
-			header_up Origin https://inspector-que-aprende-live.vercel.app
-			header_up Cookie "inspection_session={http.request.cookie.inspection_session}"
-			header_up -Authorization
+	route {
+		respond @foreignOrigin 403
+		handle @backend {
+			reverse_proxy https://inspector-que-aprende-live.vercel.app {
+				header_up Host inspector-que-aprende-live.vercel.app
+				header_up Origin https://inspector-que-aprende-live.vercel.app
+				header_up Cookie "inspection_session={http.request.cookie.inspection_session}"
+				header_up -Authorization
+			}
 		}
-	}
-
-	handle {
-		root * /srv/axia
-		file_server
+		handle {
+			root * /srv/axia
+			file_server
+		}
 	}
 }
