@@ -9,6 +9,7 @@ A car damage inspector for photos that learns from its own mistakes without retr
 ## Live demo
 
 - Project page, built for phones: https://inspector-que-aprende.vercel.app
+- AXIA for car owners, with 3D scan and the learning breakdown: https://axia-app.169.58.159.184.sslip.io
 - Inspection app: https://inspector-que-aprende-live.vercel.app. A provisional deploy of `inspector/ui.py` with no login; it only inspects while the Vercel project holds a valid `OPENAI_API_KEY`.
 
 ## Who it is for

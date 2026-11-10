@@ -9,6 +9,7 @@ Un inspector de daños en fotos de autos que aprende de sus propios errores sin 
 ## Demo en línea
 
 - Página del proyecto, pensada para teléfono: https://inspector-que-aprende.vercel.app
+- AXIA para el dueño, con escaneo 3D y desglose del aprendizaje: https://axia-app.169.58.159.184.sslip.io
 - App de inspección: https://inspector-que-aprende-live.vercel.app. Es un despliegue provisional de `inspector/ui.py`, sin login; solo inspecciona mientras el proyecto de Vercel tenga una `OPENAI_API_KEY` vigente.
 
 ## Para quién
