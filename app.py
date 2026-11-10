@@ -89,6 +89,21 @@ def report():
     return build_summary(ROOT / 'runs', ROOT / 'versions/estandar-oai-cal.json')
 
 
+def sampling_params(model_id: str, max_tokens: int):
+    """Parámetros para que la misma foto dé el mismo dictamen, hasta donde el proveedor lo permite.
+
+    Solo aplica a esta app. Las corridas de eval/ no pasan por aquí y conservan su configuración.
+    AXIA_TEMPERATURE y AXIA_SEED vacíos apagan cada ajuste.
+    """
+    from inspector.run import model_params
+    seed = os.environ.get('AXIA_SEED', '0')
+    params = model_params(model_id, max_tokens, int(seed) if seed else None)
+    temperature = os.environ.get('AXIA_TEMPERATURE', '0')
+    if temperature and 'max_tokens' in params:  # los modelos que piden max_completion_tokens rechazan la temperatura
+        params['temperature'] = float(temperature)
+    return params
+
+
 def evaluate(image: bytes, version: str):
     from inspector.run import StrandsVisionClient, build_prompt, inspect_image
     from data.prices import dev_view, load_prices
@@ -106,6 +121,8 @@ def evaluate(image: bytes, version: str):
         prompt = build_prompt(ROOT / 'versions/v1', standard)
         client = StrandsVisionClient(prompt, lambda _: path, config['model'],
                                     int(os.environ.get('INSPECTOR_MAX_TOKENS', '1500')))
+        if hasattr(client, 'agent'):  # los clientes falsos de los tests no tienen modelo que configurar
+            client.agent.model.update_config(params=sampling_params(config['model'], int(os.environ.get('INSPECTOR_MAX_TOKENS', '1500'))))
         view = dev_view(load_prices(ROOT / 'data/precios.csv'))
         result = InspectionResult.model_validate(inspect_image('vehicle.jpg', client, view).model_dump())
         return dict(result.model_dump(), version=version, model=config['model'],
