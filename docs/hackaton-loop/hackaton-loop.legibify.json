@@ -1,98 +1,1066 @@
 {
-  "meta": {
-    "id": "hackaton-loop",
-    "rootLabel": "hackatón",
-    "title": "El loop cerrado: cómo estructurar la demo del hackatón",
-    "eyebrow": "Hackatón · 5 min por equipo · notas Granola 9-nov-2026",
-    "orientation": "auto",
-    "lang": "es"
+ "meta": {
+  "id": "hackaton-loop",
+  "rootLabel": "hackatón",
+  "title": "El loop cerrado: la demo del hackatón y el loop real del proyecto",
+  "eyebrow": "Hackatón · 5 min por equipo · notas Granola 9-nov-2026 · estado al cierre",
+  "orientation": "auto",
+  "lang": "es"
+ },
+ "nodes": [
+  {
+   "id": "hack",
+   "kind": "pr",
+   "title": "Presentación de hackatón",
+   "sub": "5 min por equipo · sin diapositivas",
+   "summary": "El formato anunciado hoy: cada equipo presenta 5 minutos ante los jueces. El contenido obligatorio es el diagrama del loop, las evals y un demo en video.",
+   "sources": []
   },
-  "nodes": [
-    {"id":"hack","kind":"pr","title":"Presentación de hackatón","sub":"5 min por equipo · sin diapositivas","summary":"El formato anunciado hoy: cada equipo presenta 5 minutos ante los jueces. El contenido obligatorio es el diagrama del loop, las evals y un demo en video.","sources":[]},
-
-    {"id":"loop","kind":"component","status":"context","title":"El loop que resuelves","sub":"diagrama obligatorio · se enciende 6:10","summary":"El diagrama del loop que tu sistema resuelve. Es lo más importante de la presentación: si el loop no está cerrado, falta la esencia del hackatón.","sources":["granola:transcript:0:12"]},
-    {"id":"l-entrada","kind":"part","status":"new","parent":"loop","title":"1 · Entrada","sub":"el problema real","summary":"El problema real entra al sistema: el mensaje, la solicitud, el caso que tu producto atiende.","sources":["granola:transcript:0:12"]},
-    {"id":"l-sistema","kind":"part","status":"new","parent":"loop","title":"2 · Tu sistema","sub":"procesa y actúa","summary":"Tu sistema o agente procesa la entrada y actúa: llama herramientas, decide, responde.","sources":["granola:transcript:0:12"]},
-    {"id":"l-resultado","kind":"part","status":"new","parent":"loop","title":"3 · Resultado","sub":"output medible","summary":"El output que produce el sistema: la respuesta, el match, la acción concreta. Tiene que ser medible.","sources":["granola:transcript:0:12"]},
-    {"id":"l-eval","kind":"part","status":"new","parent":"loop","title":"4 · Evals","sub":"mide el resultado","summary":"Las evals miden si el resultado fue bueno. Son el número que prueba que el sistema funciona.","sources":["granola:transcript:0:12"]},
-    {"id":"l-feedback","kind":"part","status":"new","parent":"loop","title":"5 · Realimentación","sub":"cierra el ciclo","summary":"El resultado y su medición alimentan la siguiente corrida del sistema. Esta arista es la que convierte un pipeline en un loop.","sources":["granola:transcript:0:12"]},
-
-    {"id":"pres","kind":"component","status":"context","title":"Los 5 minutos","sub":"orden de la presentación","summary":"El orden anunciado para los 5 minutos: primero el diagrama del loop, luego las evals, al final el demo en video.","sources":["granola:transcript:0:12"]},
-    {"id":"p-loop","kind":"part","status":"new","parent":"pres","title":"Loop","sub":"primero · ~1 min","summary":"Lo primero que se muestra: el diagrama del loop que el equipo resuelve. A las 6:10 se enciende.","sources":["granola:transcript:0:12"],"hunkTitle":"transcript 0:12 (excerpt)","hunk":"a las 6:10 encienden un diagrama del loop que están resolviendo, eso es lo más importante. Si no hay un loop cerrado [...] falta la mística de lo que estamos hablando en hackatón.\n"},
-    {"id":"p-evals","kind":"part","status":"new","parent":"pres","title":"Evals","sub":"después del loop","summary":"Después del diagrama: las evals del sistema, los números que muestran si el loop mejora.","sources":["granola:transcript:0:12"]},
-    {"id":"p-demo","kind":"part","status":"new","parent":"pres","title":"Demo en video","sub":"pregrabado · cierra","summary":"El cierre: un video pregrabado de qué hace el sistema. No corre en vivo; el final del video muestra el loop cerrándose.","sources":["granola:transcript:0:55","granola:transcript:1:13"]},
-
-    {"id":"rubrica","kind":"component","status":"context","title":"Rúbrica","sub":"4 criterios · en orden de peso","summary":"Los jueces pasan por cada equipo y evalúan con una rúbrica de cuatro criterios, en orden de peso según la nota del 7 de noviembre.","sources":["granola:summary:2026-11-07"]},
-    {"id":"r-problema","kind":"part","status":"context","parent":"rubrica","title":"1 · Problema y políticas","sub":"mayor peso","summary":"Análisis del problema y las políticas correspondientes. Es el criterio de mayor peso.","sources":["granola:summary:2026-11-07"]},
-    {"id":"r-solucion","kind":"part","status":"context","parent":"rubrica","title":"2 · Calidad y fiabilidad","sub":"segundo peso","summary":"Calidad y fiabilidad de la solución.","sources":["granola:summary:2026-11-07"]},
-    {"id":"r-story","kind":"part","status":"context","parent":"rubrica","title":"3 · Storytelling","sub":"tercer peso","summary":"Presentación y storytelling: cómo se cuenta lo que el sistema hace.","sources":["granola:summary:2026-11-07"]},
-    {"id":"r-ia","kind":"part","status":"context","parent":"rubrica","title":"4 · Uso responsable de IA","sub":"menor peso · cuenta","summary":"Uso responsable de IA. Pesa menos, pero cuenta.","sources":["granola:summary:2026-11-07"]},
-
-    {"id":"evitar","kind":"component","status":"context","title":"Lo que no ayuda","sub":"desaconsejado","summary":"Las dos prácticas descartadas en el anuncio: diapositivas y demo en vivo.","sources":["granola:transcript:0:50","granola:transcript:1:13"]},
-    {"id":"ev-slides","kind":"part","status":"deleted","parent":"evitar","title":"Diapositivas","sub":"no hacer","summary":"No hacer diapositivas: no ayudan mucho para este formato.","sources":["granola:transcript:0:50"]},
-    {"id":"ev-live","kind":"part","status":"deleted","parent":"evitar","title":"Demo en vivo","sub":"no hacer","summary":"No apostar a una demo en vivo: cualquiera podría falsear las cifras, y el sistema se puede caer.","sources":["granola:transcript:1:13"],"hunkTitle":"transcript 1:13 (excerpt)","hunk":"Porque cualquiera podría fakear las cifras, ¿no? Entonces, graben un video de cómo funciona y qué hace así.\n"},
-
-    {"id":"jueces","kind":"context","status":"context","title":"Jueces","summary":"Los jueces pasan por cada equipo durante las presentaciones.","sources":["granola:transcript:0:12"]},
-    {"id":"gpt","kind":"context","status":"context","title":"Gráfica con GPT","summary":"Una gráfica de mejoras y ciudades seleccionadas generada con GPT. Se muestra pregrabada; no necesita correr en vivo.","sources":["granola:transcript:0:55"]}
-  ],
-  "edges": [
-    {"id":"e-h1","from":"hack","to":"loop","type":"incluye","label":"incluye","summary":"La presentación abre con el diagrama del loop.","inferred":true,"source":"granola:transcript:0:12"},
-    {"id":"e-h2","from":"hack","to":"pres","type":"incluye","label":"incluye","summary":"El formato de 5 minutos ordena loop, evals y demo.","inferred":true,"source":"granola:transcript:0:12"},
-    {"id":"e-h3","from":"hack","to":"evitar","type":"incluye","label":"descarta","summary":"El anuncio descarta diapositivas y demo en vivo.","inferred":true,"source":"granola:transcript:0:50"},
-
-    {"id":"e-l1","from":"l-entrada","to":"l-sistema","type":"flujo","label":"procesa","order":1,"summary":"El problema real entra y el sistema lo procesa.","source":"granola:transcript:0:12"},
-    {"id":"e-l2","from":"l-sistema","to":"l-resultado","type":"flujo","label":"produce","order":2,"summary":"El sistema produce un resultado medible.","source":"granola:transcript:0:12"},
-    {"id":"e-l3","from":"l-resultado","to":"l-eval","type":"flujo","label":"mide","order":3,"summary":"Las evals miden si el resultado fue bueno.","source":"granola:transcript:0:12"},
-    {"id":"e-l4","from":"l-eval","to":"l-feedback","type":"flujo","label":"alimenta","order":4,"summary":"La medición se convierte en aprendizaje para el sistema.","source":"granola:transcript:0:12"},
-    {"id":"e-l5","from":"l-feedback","to":"l-entrada","type":"cierra","label":"cierra el loop","order":5,"summary":"La siguiente corrida arranca con lo aprendido. Sin esta arista el loop queda abierto y falta la esencia del hackatón.","source":"granola:transcript:0:12"},
-
-    {"id":"e-p1","from":"p-loop","to":"p-evals","type":"luego","label":"luego","order":1,"summary":"Después del diagrama del loop vienen las evals.","source":"granola:transcript:0:12"},
-    {"id":"e-p2","from":"p-evals","to":"p-demo","type":"luego","label":"luego","order":2,"summary":"Después de las evals, el demo en video cierra los 5 minutos.","source":"granola:transcript:0:12"},
-    {"id":"e-p3","from":"p-demo","to":"l-feedback","type":"cierra","label":"el demo cierra","order":3,"summary":"El final del video muestra el loop cerrándose: el resultado realimentando al sistema que el diagrama abrió.","source":"granola:transcript:0:55"},
-
-    {"id":"e-replace","from":"ev-live","to":"p-demo","type":"reemplaza","label":"reemplazada por","summary":"La demo en vivo se reemplaza por video pregrabado: en vivo las cifras se pueden falsear.","source":"granola:transcript:1:13"},
-    {"id":"e-jueces","from":"jueces","to":"rubrica","type":"usa","label":"evalúan con","summary":"Los jueces pasan por equipo y evalúan con la rúbrica de cuatro criterios.","source":"granola:transcript:0:12"},
-    {"id":"e-gpt","from":"gpt","to":"p-evals","type":"apoya","label":"apoya","summary":"La gráfica de GPT apoya las evals con mejoras y ciudades seleccionadas, mostrada pregrabada.","source":"granola:transcript:0:55"}
-  ],
-  "steps": [
-    {"title":"Primero se enciende el loop","body":"Los 5 minutos abren con el diagrama del loop que el equipo resuelve. A las 6:10 se enciende. Es lo más importante de la presentación.","view":"pres","focus":["p-loop","e-p1"]},
-    {"title":"El loop se recorre completo","body":"Entrada, sistema, resultado, evals y realimentación: las cinco estaciones del ciclo que tu sistema resuelve.","view":"loop","focus":["l-entrada","l-sistema","l-resultado","l-eval","l-feedback"]},
-    {"title":"La arista que cierra","body":"La realimentación vuelve a la entrada. Sin esta arista el loop queda abierto, y un loop abierto pierde la esencia del hackatón.","view":"loop","focus":["e-l5","l-feedback","l-entrada"]},
-    {"title":"Después: las evals","body":"Luego del diagrama, las evals del sistema: los números que muestran si el loop mejora.","view":"pres","focus":["p-evals","e-p2"]},
-    {"title":"Al final: el demo en video","body":"Video pregrabado de qué hace el sistema. Nada de demo en vivo: las cifras en vivo se pueden falsear.","view":"pres","focus":["p-demo","e-replace"]},
-    {"title":"El video termina cerrando el loop","body":"El cierre del demo muestra el resultado realimentando al sistema. El diagrama que abrió la presentación se ve cerrarse en el video.","view":"loop","focus":["e-p3","l-feedback"]},
-    {"title":"Mientras tanto: la rúbrica","body":"Los jueces pasan por equipo con cuatro criterios en orden de peso. El análisis del problema y las políticas pesa más.","view":"rubrica","focus":["r-problema","r-solucion","r-story","r-ia"]}
-  ],
-  "sidebar": {
-    "verdict": {
-      "what": "El formato de la presentación del hackatón: 5 minutos por equipo, primero el diagrama del loop cerrado, luego las evals y al final un video demo que termina cerrando el loop.",
-      "why": "El loop cerrado es lo que los jueces buscan; sin él falta la esencia del hackatón.",
-      "risk": "Llegar con un loop abierto o con una demo en vivo: el primero pierde la esencia y la segunda expone cifras falseables y un sistema que se puede caer."
-    },
-    "observation": [
-      "Cada equipo presenta 5 minutos y los jueces pasan por equipo (transcript 0:12).",
-      "El orden anunciado: diagrama del loop, luego evals, luego demo; con eso se llenan los 5 minutos (transcript 0:12-0:50).",
-      "Las diapositivas no ayudan; no se recomiendan (transcript ~0:50).",
-      "El demo se graba en video porque cualquiera podría falsear las cifras en vivo (transcript ~1:13).",
-      "La gráfica de mejoras y ciudades seleccionadas se genera con GPT y se muestra pregrabada; no necesita correr en vivo (transcript ~0:55).",
-      "La evaluación se explica a las 6:00 y el diagrama del loop se enciende a las 6:10 (transcript 0:12 y ~1:20).",
-      "En este modelo, verde = elemento obligatorio de la presentación, rojo = práctica desaconsejada, gris = contexto."
-    ],
-    "hypothesis": [
-      "El loop de cinco estaciones (entrada, sistema, resultado, evals, realimentación) es una plantilla genérica: cada equipo dibuja el loop que su sistema resuelve.",
-      "Que el demo cierre el loop se interpreta como: el final del video muestra el resultado realimentando al sistema, no solo el output."
-    ],
-    "verify": [
-      "Hora exacta de la rúbrica: el transcript menciona la explicación de la evaluación a las 6:00 y el diagrama a las 6:10.",
-      "Los pesos de los cuatro criterios vienen de la nota-resumen del 7-nov; confirmar contra la rúbrica que se comparta a los equipos.",
-      "Qué loop resuelve cada equipo: no hay un loop único en la grabación; el diagrama es por equipo."
-    ]
+  {
+   "id": "loop",
+   "kind": "component",
+   "status": "context",
+   "title": "El loop que resuelves",
+   "sub": "diagrama obligatorio · se enciende 6:10",
+   "summary": "El diagrama del loop que tu sistema resuelve. Es lo más importante de la presentación: si el loop no está cerrado, falta la esencia del hackatón.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
   },
-  "checks": [
-    {"q":"¿Qué pasa si el diagrama no muestra un loop cerrado?","a":"Falta la esencia del hackatón: el loop cerrado es lo más importante de la presentación, según el anuncio.","view":"loop","focus":["e-l5"],"source":"granola:transcript:0:12"},
-    {"q":"¿Por qué video grabado y no demo en vivo?","a":"Porque cualquiera podría falsear las cifras en vivo. El video muestra cómo funciona el sistema y qué hace.","view":"pres","focus":["p-demo","e-replace"],"source":"granola:transcript:1:13"},
-    {"q":"¿Cuánto dura cada presentación y en qué orden va?","a":"5 minutos por equipo: primero el diagrama del loop, luego las evals, al final el demo en video.","view":"pres","focus":["p-loop","e-p1","e-p2"],"source":"granola:transcript:0:12"},
-    {"q":"¿Se necesitan diapositivas?","a":"No. El anuncio dice que no ayudan mucho para este formato.","view":"evitar","focus":["ev-slides"],"source":"granola:transcript:0:50"},
-    {"q":"¿Qué criterio pesa más en la rúbrica?","a":"El análisis del problema y las políticas correspondientes. Uso responsable de IA pesa menos, pero cuenta.","view":"rubrica","focus":["r-problema","r-ia"],"source":"granola:summary:2026-11-07"}
-  ]
+  {
+   "id": "l-entrada",
+   "kind": "part",
+   "status": "new",
+   "parent": "loop",
+   "title": "1 · Entrada",
+   "sub": "el problema real",
+   "summary": "El problema real entra al sistema: el mensaje, la solicitud, el caso que tu producto atiende.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "l-sistema",
+   "kind": "part",
+   "status": "new",
+   "parent": "loop",
+   "title": "2 · Tu sistema",
+   "sub": "procesa y actúa",
+   "summary": "Tu sistema o agente procesa la entrada y actúa: llama herramientas, decide, responde.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "l-resultado",
+   "kind": "part",
+   "status": "new",
+   "parent": "loop",
+   "title": "3 · Resultado",
+   "sub": "output medible",
+   "summary": "El output que produce el sistema: la respuesta, el match, la acción concreta. Tiene que ser medible.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "l-eval",
+   "kind": "part",
+   "status": "new",
+   "parent": "loop",
+   "title": "4 · Evals",
+   "sub": "mide el resultado",
+   "summary": "Las evals miden si el resultado fue bueno. Son el número que prueba que el sistema funciona.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "l-feedback",
+   "kind": "part",
+   "status": "new",
+   "parent": "loop",
+   "title": "5 · Realimentación",
+   "sub": "cierra el ciclo",
+   "summary": "El resultado y su medición alimentan la siguiente corrida del sistema. Esta arista es la que convierte un pipeline en un loop.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "pres",
+   "kind": "component",
+   "status": "context",
+   "title": "Los 5 minutos",
+   "sub": "orden de la presentación",
+   "summary": "El orden anunciado para los 5 minutos: primero el diagrama del loop, luego las evals, al final el demo en video.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "p-loop",
+   "kind": "part",
+   "status": "new",
+   "parent": "pres",
+   "title": "Loop",
+   "sub": "primero · ~1 min",
+   "summary": "Lo primero que se muestra: el diagrama del loop que el equipo resuelve. A las 6:10 se enciende.",
+   "sources": [
+    "granola:transcript:0:12"
+   ],
+   "hunkTitle": "transcript 0:12 (excerpt)",
+   "hunk": "a las 6:10 encienden un diagrama del loop que están resolviendo, eso es lo más importante. Si no hay un loop cerrado [...] falta la mística de lo que estamos hablando en hackatón.\n"
+  },
+  {
+   "id": "p-evals",
+   "kind": "part",
+   "status": "new",
+   "parent": "pres",
+   "title": "Evals",
+   "sub": "después del loop",
+   "summary": "Después del diagrama: las evals del sistema, los números que muestran si el loop mejora.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "p-demo",
+   "kind": "part",
+   "status": "new",
+   "parent": "pres",
+   "title": "Demo en video",
+   "sub": "pregrabado · cierra",
+   "summary": "El cierre: un video pregrabado de qué hace el sistema. No corre en vivo; el final del video muestra el loop cerrándose.",
+   "sources": [
+    "granola:transcript:0:55",
+    "granola:transcript:1:13"
+   ]
+  },
+  {
+   "id": "rubrica",
+   "kind": "component",
+   "status": "context",
+   "title": "Rúbrica",
+   "sub": "4 criterios · en orden de peso",
+   "summary": "Los jueces pasan por cada equipo y evalúan con una rúbrica de cuatro criterios, en orden de peso según la nota del 7 de noviembre.",
+   "sources": [
+    "granola:summary:2026-11-07"
+   ]
+  },
+  {
+   "id": "r-problema",
+   "kind": "part",
+   "status": "context",
+   "parent": "rubrica",
+   "title": "1 · Problema y políticas",
+   "sub": "mayor peso",
+   "summary": "Análisis del problema y las políticas correspondientes. Es el criterio de mayor peso.",
+   "sources": [
+    "granola:summary:2026-11-07"
+   ]
+  },
+  {
+   "id": "r-solucion",
+   "kind": "part",
+   "status": "context",
+   "parent": "rubrica",
+   "title": "2 · Calidad y fiabilidad",
+   "sub": "segundo peso",
+   "summary": "Calidad y fiabilidad de la solución.",
+   "sources": [
+    "granola:summary:2026-11-07"
+   ]
+  },
+  {
+   "id": "r-story",
+   "kind": "part",
+   "status": "context",
+   "parent": "rubrica",
+   "title": "3 · Storytelling",
+   "sub": "tercer peso",
+   "summary": "Presentación y storytelling: cómo se cuenta lo que el sistema hace.",
+   "sources": [
+    "granola:summary:2026-11-07"
+   ]
+  },
+  {
+   "id": "r-ia",
+   "kind": "part",
+   "status": "context",
+   "parent": "rubrica",
+   "title": "4 · Uso responsable de IA",
+   "sub": "menor peso · cuenta",
+   "summary": "Uso responsable de IA. Pesa menos, pero cuenta.",
+   "sources": [
+    "granola:summary:2026-11-07"
+   ]
+  },
+  {
+   "id": "evitar",
+   "kind": "component",
+   "status": "context",
+   "title": "Lo que no ayuda",
+   "sub": "desaconsejado",
+   "summary": "Las dos prácticas descartadas en el anuncio: diapositivas y demo en vivo.",
+   "sources": [
+    "granola:transcript:0:50",
+    "granola:transcript:1:13"
+   ]
+  },
+  {
+   "id": "ev-slides",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "evitar",
+   "title": "Diapositivas",
+   "sub": "no hacer",
+   "summary": "No hacer diapositivas: no ayudan mucho para este formato.",
+   "sources": [
+    "granola:transcript:0:50"
+   ]
+  },
+  {
+   "id": "ev-live",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "evitar",
+   "title": "Demo en vivo",
+   "sub": "no hacer",
+   "summary": "No apostar a una demo en vivo: cualquiera podría falsear las cifras, y el sistema se puede caer.",
+   "sources": [
+    "granola:transcript:1:13"
+   ],
+   "hunkTitle": "transcript 1:13 (excerpt)",
+   "hunk": "Porque cualquiera podría fakear las cifras, ¿no? Entonces, graben un video de cómo funciona y qué hace así.\n"
+  },
+  {
+   "id": "jueces",
+   "kind": "context",
+   "status": "context",
+   "title": "Jueces",
+   "summary": "Los jueces pasan por cada equipo durante las presentaciones.",
+   "sources": [
+    "granola:transcript:0:12"
+   ]
+  },
+  {
+   "id": "gpt",
+   "kind": "context",
+   "status": "context",
+   "title": "Gráfica con GPT",
+   "summary": "Una gráfica de mejoras y ciudades seleccionadas generada con GPT. Se muestra pregrabada; no necesita correr en vivo.",
+   "sources": [
+    "granola:transcript:0:55"
+   ]
+  },
+  {
+   "id": "real",
+   "kind": "component",
+   "status": "new",
+   "title": "Nuestro loop, tal como corre",
+   "sub": "código del repo",
+   "summary": "El loop de Deus ex machina implementado en el repo: v1 inspecciona fotos de autos, el evaluador mide, el auditor escribe lecciones solo con casos dev, el builder arma v2 y `loop.py` lo corre en orden.",
+   "sources": [
+    "README.md:61-65"
+   ]
+  },
+  {
+   "id": "c-inspect",
+   "kind": "part",
+   "status": "new",
+   "parent": "real",
+   "title": "Inspector v1",
+   "sub": "inspector/run.py",
+   "summary": "`inspect_image` manda la foto a un modelo de visión con el prompt de `versions/v1/` y regresa daños validados contra 8 clases cerradas, con precio de la tabla de dev.",
+   "sources": [
+    "inspector/run.py:149"
+   ]
+  },
+  {
+   "id": "c-score",
+   "kind": "part",
+   "status": "new",
+   "parent": "real",
+   "title": "Evaluador",
+   "sub": "eval/score.py",
+   "summary": "`macro_f1` mide contra las etiquetas. `constant_baseline` arma la base que responde siempre los mismos 4 daños sin ver la foto.",
+   "sources": [
+    "eval/score.py:29",
+    "eval/score.py:63"
+   ]
+  },
+  {
+   "id": "c-audit",
+   "kind": "part",
+   "status": "new",
+   "parent": "real",
+   "title": "Auditor",
+   "sub": "learn/audit.py",
+   "summary": "`audit` compara los errores de v1 en dev y escribe lecciones con su evidencia. Si recibe una imagen que no es de dev, lanza un error.",
+   "sources": [
+    "learn/audit.py:178",
+    "learn/audit.py:179-181"
+   ]
+  },
+  {
+   "id": "c-build",
+   "kind": "part",
+   "status": "new",
+   "parent": "real",
+   "title": "Builder de v2",
+   "sub": "build/generate.py",
+   "summary": "`generate_from_template` arma v2 con las lecciones. `ablate_files` quita una lección para medir si ayudaba.",
+   "sources": [
+    "build/generate.py:46",
+    "build/generate.py:71"
+   ]
+  },
+  {
+   "id": "c-run",
+   "kind": "part",
+   "status": "new",
+   "parent": "real",
+   "title": "Orquestador y reporte",
+   "sub": "loop.py · demo/report.py",
+   "summary": "`run` ejecuta todo en orden y escribe `runs/{tag}-{versión}-{split}.jsonl`. `build_summary` arma la vista de resultados desde esos archivos.",
+   "sources": [
+    "loop.py:127",
+    "demo/report.py:191"
+   ]
+  },
+  {
+   "id": "resultados",
+   "kind": "component",
+   "status": "new",
+   "title": "Resultados reales",
+   "sub": "20 fotos · 3 seeds",
+   "summary": "Los números que van en la parte de evals. Se muestran ganen o pierdan.",
+   "sources": [
+    "demo/pitch.md:1-14"
+   ]
+  },
+  {
+   "id": "m-base",
+   "kind": "part",
+   "status": "new",
+   "parent": "resultados",
+   "title": "Control constante",
+   "sub": "macro-F1 0.36",
+   "summary": "Una base que siempre responde los mismos 4 daños sin ver la foto saca 0.36.",
+   "sources": [
+    "demo/pitch.md:12"
+   ]
+  },
+  {
+   "id": "m-v1",
+   "kind": "part",
+   "status": "new",
+   "parent": "resultados",
+   "title": "v1 le gana al control",
+   "sub": "macro-F1 0.45 a 0.51",
+   "summary": "v1 saca 0.51 (template), 0.45 (LLM) y 0.47 (calibrado) con 20 fotos de test y 3 seeds. Supera a la base de 0.36.",
+   "sources": [
+    "demo/pitch.md:9-11"
+   ]
+  },
+  {
+   "id": "m-v2",
+   "kind": "part",
+   "status": "new",
+   "parent": "resultados",
+   "title": "Ninguna v2 mejora a v1",
+   "sub": "más allá del ruido",
+   "summary": "v2 saca 0.32 (template), 0.46 (LLM) y 0.43 (calibrado). El ruido entre corridas de la misma v1 va de 0.45 a 0.51. La ablación sugiere qué lección estorba; no lo prueba.",
+   "sources": [
+    "demo/pitch.md:9-14"
+   ],
+   "hunkTitle": "demo/pitch.md:14",
+   "hunk": "Ninguna v2 mejora a v1 más allá del ruido entre corridas de la misma v1 (0.45 a 0.51). La ablación sugiere qué lección estorba; no lo prueba.\n"
+  },
+  {
+   "id": "m-60",
+   "kind": "part",
+   "status": "new",
+   "parent": "resultados",
+   "title": "Exploración con 60 fotos",
+   "sub": "no preregistrada",
+   "summary": "Con 60 fotos de test el margen de v1 sobre la base se achica: 0.43 y 0.45 contra 0.37. v2 saca 0.40 y 0.47. No reemplaza a la comparación principal.",
+   "sources": [
+    "demo/pitch.md:31-33",
+    "README.md:51"
+   ]
+  },
+  {
+   "id": "usuarios",
+   "kind": "component",
+   "status": "new",
+   "title": "Dos usuarios",
+   "sub": "AXIA",
+   "summary": "Sobre el loop se armó un flujo con dos usuarios: el dueño se preinspecciona con su teléfono y el mecánico o inspector confirma en la inspección.",
+   "sources": [
+    "docs/journey-dueno.md:5-12",
+    "docs/journey-mecanico.md:1-3"
+   ]
+  },
+  {
+   "id": "u-dueno",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Dueño: AXIA",
+   "sub": "app.py + public/",
+   "summary": "App FastAPI con cuatro fotos guiadas. Cada foto pasa por `inspect_image`, `consolidate` junta los daños en un dictamen y `estimate` da un rango sobre la cotización que el dueño teclea.",
+   "sources": [
+    "app.py:92",
+    "app.py:116",
+    "public/app.js:11-14",
+    "demo/escaneo.py:24",
+    "demo/escaneo.py:37"
+   ]
+  },
+  {
+   "id": "u-3d",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Escaneo 3D",
+   "sub": "POST /api/depth",
+   "summary": "`/api/depth` mide la profundidad de una abolladura en un GLB con `measure`, leído con `read_glb_vertices`. El visor está en `public/extras.js`. Solo paneles casi planos; el panel de ejemplo es sintético.",
+   "sources": [
+    "app.py:156",
+    "demo/depth/dent_depth.py:30",
+    "demo/depth/dent_depth.py:57",
+    "public/extras.js:16"
+   ]
+  },
+  {
+   "id": "u-aprendio",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Cómo aprendió el sistema",
+   "sub": "dentro del dictamen",
+   "summary": "Un bloque del dictamen cuenta el experimento g54mini-40: el error de precio baja de 2,878.70 MXN en v1 a 698.84 en v3. Es exploratorio, con costos sintéticos, y no demuestra mejora de detección.",
+   "sources": [
+    "public/extras.js:22-40"
+   ]
+  },
+  {
+   "id": "u-mecanico",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Mecánico: voz",
+   "sub": "demo/voz.py",
+   "summary": "`dictamen_text` lee el dictamen en voz. `apply_correction` aplica órdenes habladas (quita, agrega, cambia) con una gramática fija. Cada corrección se agrega a `demo/correcciones.jsonl`.",
+   "sources": [
+    "demo/voz.py:53",
+    "demo/voz.py:80",
+    "demo/voz.py:176"
+   ]
+  },
+  {
+   "id": "u-cadena",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Modelo local primero",
+   "sub": "--local-first",
+   "summary": "`FallbackClient` prueba un modelo local y, si falla, usa la nube. Se probó con un modelo local chico en una Jetson Orin Nano: inventa y omite daños. Los números salen de gpt-4.1-mini.",
+   "sources": [
+    "inspector/run.py:119",
+    "inspector/run.py:164-177",
+    "demo/pitch.md:3"
+   ]
+  },
+  {
+   "id": "u-deploy",
+   "kind": "part",
+   "status": "new",
+   "parent": "usuarios",
+   "title": "Servidor propio",
+   "sub": "Caddy",
+   "summary": "AXIA corre en un servidor propio detrás de Caddy. URL pública: https://axia-app.169.58.159.184.sslip.io",
+   "sources": [
+    "docs/despliegue-axia.md:23-27"
+   ]
+  },
+  {
+   "id": "sig",
+   "kind": "component",
+   "status": "modified",
+   "title": "Siguiente paso",
+   "sub": "no implementado",
+   "summary": "La arista que falta en el diagrama del producto: lo que corrige el mecánico todavía no vuelve al auditor.",
+   "sources": [
+    "README.md:32",
+    "docs/journey-mecanico.md:48"
+   ]
+  },
+  {
+   "id": "s-corr",
+   "kind": "part",
+   "status": "modified",
+   "parent": "sig",
+   "title": "Correcciones como casos dev",
+   "sub": "no implementado",
+   "summary": "Las correcciones se guardan en `demo/correcciones.jsonl`, pero ningún código del auditor las lee. Conectarlas haría que la diferencia entre lo estimado y lo inspeccionado se vuelva una lección.",
+   "sources": [
+    "demo/voz.py:176",
+    "docs/journey-mecanico.md:48",
+    "docs/journey-dueno.md:86"
+   ]
+  },
+  {
+   "id": "limites",
+   "kind": "component",
+   "status": "deleted",
+   "title": "Límites que siguen visibles",
+   "sub": "lo que no se promete",
+   "summary": "Lo que el producto no promete y lo que el experimento no mostró.",
+   "sources": [
+    "docs/journey-dueno.md:66-73"
+   ]
+  },
+  {
+   "id": "x-estimado",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "limites",
+   "title": "Es un estimado, no una oferta",
+   "sub": "precio final: la inspección",
+   "summary": "El rango no es una oferta. El precio lo fija la inspección.",
+   "sources": [
+    "docs/journey-dueno.md:68"
+   ]
+  },
+  {
+   "id": "x-valua",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "limites",
+   "title": "No valúa ni calcula crédito",
+   "sub": "parte de la cotización",
+   "summary": "El sistema parte de la cotización de Kavak y solo estima el descuento por daños visibles. El monto de un préstamo no se calcula.",
+   "sources": [
+    "docs/journey-dueno.md:69-70"
+   ]
+  },
+  {
+   "id": "x-precios",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "limites",
+   "title": "Tabla de costos sintética",
+   "sub": "data/precios.csv",
+   "summary": "Los costos por pieza y daño son estimaciones del equipo, no cotizaciones.",
+   "sources": [
+    "docs/journey-dueno.md:72"
+   ]
+  },
+  {
+   "id": "x-lecciones",
+   "kind": "part",
+   "status": "deleted",
+   "parent": "limites",
+   "title": "Las lecciones no mejoran la detección",
+   "sub": "todavía",
+   "summary": "Ninguna v2 mejora a v1 más allá del ruido. Lo aprendido hoy no sube el macro-F1.",
+   "sources": [
+    "README.md:48",
+    "demo/pitch.md:14"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-h1",
+   "from": "hack",
+   "to": "loop",
+   "type": "incluye",
+   "label": "incluye",
+   "summary": "La presentación abre con el diagrama del loop.",
+   "inferred": true,
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-h2",
+   "from": "hack",
+   "to": "pres",
+   "type": "incluye",
+   "label": "incluye",
+   "summary": "El formato de 5 minutos ordena loop, evals y demo.",
+   "inferred": true,
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-h3",
+   "from": "hack",
+   "to": "evitar",
+   "type": "incluye",
+   "label": "descarta",
+   "summary": "El anuncio descarta diapositivas y demo en vivo.",
+   "inferred": true,
+   "source": "granola:transcript:0:50"
+  },
+  {
+   "id": "e-l1",
+   "from": "l-entrada",
+   "to": "l-sistema",
+   "type": "flujo",
+   "label": "procesa",
+   "order": 1,
+   "summary": "El problema real entra y el sistema lo procesa.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-l2",
+   "from": "l-sistema",
+   "to": "l-resultado",
+   "type": "flujo",
+   "label": "produce",
+   "order": 2,
+   "summary": "El sistema produce un resultado medible.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-l3",
+   "from": "l-resultado",
+   "to": "l-eval",
+   "type": "flujo",
+   "label": "mide",
+   "order": 3,
+   "summary": "Las evals miden si el resultado fue bueno.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-l4",
+   "from": "l-eval",
+   "to": "l-feedback",
+   "type": "flujo",
+   "label": "alimenta",
+   "order": 4,
+   "summary": "La medición se convierte en aprendizaje para el sistema.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-l5",
+   "from": "l-feedback",
+   "to": "l-entrada",
+   "type": "cierra",
+   "label": "cierra el loop",
+   "order": 5,
+   "summary": "La siguiente corrida arranca con lo aprendido. Sin esta arista el loop queda abierto y falta la esencia del hackatón.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-p1",
+   "from": "p-loop",
+   "to": "p-evals",
+   "type": "luego",
+   "label": "luego",
+   "order": 1,
+   "summary": "Después del diagrama del loop vienen las evals.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-p2",
+   "from": "p-evals",
+   "to": "p-demo",
+   "type": "luego",
+   "label": "luego",
+   "order": 2,
+   "summary": "Después de las evals, el demo en video cierra los 5 minutos.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-p3",
+   "from": "p-demo",
+   "to": "l-feedback",
+   "type": "cierra",
+   "label": "el demo cierra",
+   "order": 3,
+   "summary": "El final del video muestra el loop cerrándose: el resultado realimentando al sistema que el diagrama abrió.",
+   "source": "granola:transcript:0:55"
+  },
+  {
+   "id": "e-replace",
+   "from": "ev-live",
+   "to": "p-demo",
+   "type": "reemplaza",
+   "label": "reemplazada por",
+   "summary": "La demo en vivo se reemplaza por video pregrabado: en vivo las cifras se pueden falsear.",
+   "source": "granola:transcript:1:13"
+  },
+  {
+   "id": "e-jueces",
+   "from": "jueces",
+   "to": "rubrica",
+   "type": "usa",
+   "label": "evalúan con",
+   "summary": "Los jueces pasan por equipo y evalúan con la rúbrica de cuatro criterios.",
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "id": "e-gpt",
+   "from": "gpt",
+   "to": "p-evals",
+   "type": "apoya",
+   "label": "apoya",
+   "summary": "La gráfica de GPT apoya las evals con mejoras y ciudades seleccionadas, mostrada pregrabada.",
+   "source": "granola:transcript:0:55"
+  },
+  {
+   "id": "e-c1",
+   "from": "c-inspect",
+   "to": "c-score",
+   "type": "código",
+   "label": "predice",
+   "summary": "Cada predicción de v1 se compara con las etiquetas por imagen.",
+   "source": "eval/score.py:29",
+   "order": 1
+  },
+  {
+   "id": "e-c2",
+   "from": "c-score",
+   "to": "c-audit",
+   "type": "código",
+   "label": "errores dev",
+   "summary": "El auditor solo recibe errores de casos dev.",
+   "source": "learn/audit.py:179-181",
+   "order": 2
+  },
+  {
+   "id": "e-c3",
+   "from": "c-audit",
+   "to": "c-build",
+   "type": "código",
+   "label": "lecciones",
+   "summary": "Las lecciones con su evidencia van al builder.",
+   "source": "build/generate.py:46",
+   "order": 3
+  },
+  {
+   "id": "e-c4",
+   "from": "c-build",
+   "to": "c-inspect",
+   "type": "cierra",
+   "label": "v2 pasa a v1",
+   "summary": "v2 pasa a ser el nuevo v1 y el ciclo vuelve a empezar.",
+   "source": "README.md:7",
+   "order": 4
+  },
+  {
+   "id": "e-i1",
+   "from": "c-inspect",
+   "to": "l-sistema",
+   "type": "implementa",
+   "label": "implementa",
+   "summary": "El inspector es el sistema que procesa la entrada y actúa.",
+   "source": "inspector/run.py:149",
+   "constraint": false
+  },
+  {
+   "id": "e-m2",
+   "from": "c-run",
+   "to": "m-v1",
+   "type": "escribe",
+   "label": "mide en test",
+   "summary": "`loop.py` corre v1 y v2 en test y deja las corridas en `runs/`.",
+   "source": "loop.py:127",
+   "constraint": false
+  },
+  {
+   "id": "e-m3",
+   "from": "m-v1",
+   "to": "p-evals",
+   "type": "alimenta",
+   "label": "números de las evals",
+   "summary": "Estos resultados son los números que se muestran en la parte de evals.",
+   "source": "demo/pitch.md:5-14",
+   "constraint": false
+  },
+  {
+   "id": "e-u1",
+   "from": "u-dueno",
+   "to": "c-inspect",
+   "type": "llama",
+   "label": "inspecciona",
+   "summary": "Cada foto del dueño pasa por `inspect_image` con v1 o v2.",
+   "source": "app.py:92",
+   "constraint": false
+  },
+  {
+   "id": "e-u2",
+   "from": "u-dueno",
+   "to": "u-mecanico",
+   "type": "dictamen",
+   "label": "dictamen",
+   "summary": "El dictamen que arma el dueño se le lee en voz al mecánico.",
+   "source": "demo/voz.py:53",
+   "order": 1
+  },
+  {
+   "id": "e-u3",
+   "from": "u-dueno",
+   "to": "u-3d",
+   "type": "abre",
+   "label": "abre",
+   "summary": "Desde el dictamen se puede subir un escaneo.",
+   "source": "public/extras.js:16",
+   "constraint": false
+  },
+  {
+   "id": "e-u5",
+   "from": "u-cadena",
+   "to": "c-inspect",
+   "type": "envuelve",
+   "label": "envuelve",
+   "summary": "La cadena prueba el modelo local y luego la nube; no se usa en las corridas de eval.",
+   "source": "inspector/run.py:119-122",
+   "constraint": false
+  },
+  {
+   "id": "e-u6",
+   "from": "u-deploy",
+   "to": "u-dueno",
+   "type": "sirve",
+   "label": "sirve",
+   "summary": "Caddy publica la app con `reverse_proxy` al contenedor.",
+   "source": "docs/despliegue-axia.md:25-27",
+   "constraint": false
+  },
+  {
+   "id": "e-s1",
+   "from": "u-mecanico",
+   "to": "s-corr",
+   "type": "siguiente",
+   "label": "aún no llega",
+   "summary": "La corrección queda en `demo/correcciones.jsonl` y no entra a ningún paso del auditor.",
+   "source": "demo/voz.py:176",
+   "inferred": true,
+   "order": 2
+  },
+  {
+   "id": "e-s2",
+   "from": "s-corr",
+   "to": "c-audit",
+   "type": "siguiente",
+   "label": "alimentaría",
+   "summary": "Es el siguiente paso del diagrama: las correcciones del mecánico llegarían al auditor. No está implementado.",
+   "source": "README.md:32",
+   "inferred": true,
+   "order": 3
+  },
+  {
+   "id": "e-i2",
+   "from": "c-score",
+   "to": "l-eval",
+   "type": "implementa",
+   "label": "implementa",
+   "summary": "El evaluador es la estación de evals del diagrama.",
+   "source": "eval/score.py:29",
+   "constraint": false
+  },
+  {
+   "id": "e-i3",
+   "from": "c-build",
+   "to": "l-feedback",
+   "type": "implementa",
+   "label": "implementa",
+   "summary": "Lecciones, v2 y re-corrida son la realimentación que cierra el loop.",
+   "source": "build/generate.py:46",
+   "constraint": false
+  }
+ ],
+ "steps": [
+  {
+   "title": "Primero se enciende el loop",
+   "body": "Los 5 minutos abren con el diagrama del loop que el equipo resuelve. A las 6:10 se enciende. Es lo más importante de la presentación.",
+   "view": "pres",
+   "focus": [
+    "p-loop",
+    "e-p1"
+   ]
+  },
+  {
+   "title": "Cinco estaciones, un loop cerrado",
+   "body": "Entrada, sistema, resultado, evals y realimentación. La realimentación vuelve a la entrada: sin esa arista el loop queda abierto y falta la esencia del hackatón.",
+   "view": "loop",
+   "focus": [
+    "l-entrada",
+    "l-sistema",
+    "l-resultado",
+    "l-eval",
+    "l-feedback",
+    "e-l5"
+   ]
+  },
+  {
+   "title": "Así corre en nuestro repo",
+   "body": "v1 inspecciona, el evaluador mide, el auditor escribe lecciones con casos dev y el builder arma v2. v2 pasa a ser el nuevo v1.",
+   "view": "real",
+   "focus": [
+    "c-inspect",
+    "c-score",
+    "c-audit",
+    "c-build",
+    "e-c1",
+    "e-c2",
+    "e-c3",
+    "e-c4"
+   ]
+  },
+  {
+   "title": "Qué dicen las evals",
+   "body": "v1 le gana al control constante en macro-F1 con 20 fotos de test y 3 seeds. Ninguna v2 mejora a v1 más allá del ruido. Con 60 fotos el margen se achica.",
+   "view": "resultados",
+   "focus": [
+    "m-base",
+    "m-v1",
+    "m-v2",
+    "m-60"
+   ]
+  },
+  {
+   "title": "Entran dos usuarios",
+   "body": "El dueño toma cuatro fotos guiadas y recibe un rango sobre su cotización. El mecánico oye el dictamen y lo corrige por voz. Los dos pasan por el mismo inspector.",
+   "view": "usuarios",
+   "focus": [
+    "u-dueno",
+    "u-mecanico",
+    "e-u1",
+    "e-u2"
+   ]
+  },
+  {
+   "title": "Siguiente paso, no implementado",
+   "body": "Las correcciones del mecánico se guardan, pero no llegan al auditor. Esa arista del diagrama es el siguiente paso y no se midió.",
+   "view": null,
+   "focus": [
+    "sig",
+    "e-s1",
+    "e-s2"
+   ]
+  },
+  {
+   "title": "Límites que siguen visibles",
+   "body": "Es un estimado y no una oferta. No se valúa el auto ni se calcula crédito. La tabla de costos es sintética. Las lecciones todavía no mejoran la detección.",
+   "view": "limites",
+   "focus": [
+    "x-estimado",
+    "x-valua",
+    "x-precios",
+    "x-lecciones"
+   ]
+  },
+  {
+   "title": "Al final: evals y demo en video",
+   "body": "Luego del diagrama van las evals. El demo es un video pregrabado y no corre en vivo: las cifras en vivo se pueden falsear.",
+   "view": "pres",
+   "focus": [
+    "p-evals",
+    "p-demo",
+    "e-p2",
+    "e-replace"
+   ]
+  },
+  {
+   "title": "Mientras tanto: la rúbrica",
+   "body": "Los jueces pasan por equipo con cuatro criterios en orden de peso. El análisis del problema y las políticas pesa más.",
+   "view": "rubrica",
+   "focus": [
+    "r-problema",
+    "r-solucion",
+    "r-story",
+    "r-ia"
+   ]
+  }
+ ],
+ "sidebar": {
+  "verdict": {
+   "what": "El formato de la presentación (5 minutos: diagrama del loop, evals y video) y el loop real de Deus ex machina: ya corre, tiene resultados medidos, dos usuarios y una arista pendiente.",
+   "why": "El loop cerrado es lo que los jueces buscan. Aquí se ve qué parte del diagrama es código que corre y cuál todavía no.",
+   "risk": "Que se lea el loop como si ya mejorara la detección. v1 le gana al control constante, pero ninguna v2 mejora a v1 más allá del ruido, y las correcciones del mecánico aún no llegan al auditor."
+  },
+  "observation": [
+   "Cada equipo presenta 5 minutos y los jueces pasan por equipo (transcript 0:12).",
+   "El orden anunciado: diagrama del loop, luego evals, luego demo; con eso se llenan los 5 minutos (transcript 0:12-0:50).",
+   "Las diapositivas no ayudan; no se recomiendan (transcript ~0:50).",
+   "El demo se graba en video porque cualquiera podría falsear las cifras en vivo (transcript ~1:13).",
+   "La gráfica de mejoras y ciudades seleccionadas se genera con GPT y se muestra pregrabada; no necesita correr en vivo (transcript ~0:55).",
+   "La evaluación se explica a las 6:00 y el diagrama del loop se enciende a las 6:10 (transcript 0:12 y ~1:20).",
+   "El loop del proyecto corre en el repo: `inspector/run.py`, `eval/score.py`, `learn/audit.py`, `build/generate.py` y `loop.py` (`README.md:61-65`).",
+   "En 20 fotos de test con 3 seeds y gpt-4.1-mini, la base constante saca 0.36 y v1 entre 0.45 y 0.51. v2 saca 0.32, 0.46 y 0.43 (`demo/pitch.md:9-14`).",
+   "Las correcciones del mecánico se guardan en `demo/correcciones.jsonl` y ningún archivo Python del repo las lee.",
+   "En este modelo, verde = obligatorio de la presentación o implementado en el repo, ámbar = siguiente paso no implementado, rojo = práctica desaconsejada o límite, gris = contexto."
+  ],
+  "hypothesis": [
+   "El loop de cinco estaciones (entrada, sistema, resultado, evals, realimentación) es una plantilla genérica: cada equipo dibuja el loop que su sistema resuelve.",
+   "Que el demo cierre el loop se interpreta como: el final del video muestra el resultado realimentando al sistema, no solo el output.",
+   "Las correcciones reales del mecánico serían mejores lecciones que las etiquetas del dataset (`docs/journey-dueno.md:37`). No hay datos todavía."
+  ],
+  "verify": [
+   "Hora exacta de la rúbrica: el transcript menciona la explicación de la evaluación a las 6:00 y el diagrama a las 6:10.",
+   "Los pesos de los cuatro criterios vienen de la nota-resumen del 7-nov; confirmar contra la rúbrica que se comparta a los equipos.",
+   "Qué loop resuelve cada equipo: no hay un loop único en la grabación; el diagrama es por equipo.",
+   "La prueba del modelo local en una Jetson Orin Nano la reportó el equipo y el repo no la documenta: `docs/prueba-real.md:23` todavía la lista como pendiente.",
+   "Los números se leyeron de `demo/pitch.md` y del README. Para regenerarlos: `uv run python demo/report.py --runs runs --out demo`."
+  ],
+  "prBody": "Explainer del loop del hackatón y del loop real de Deus ex machina: el loop corre, v1 le gana al control constante, ninguna v2 mejora a v1 más allá del ruido, y las correcciones del mecánico todavía no llegan al auditor."
+ },
+ "checks": [
+  {
+   "q": "¿Qué pasa si el diagrama no muestra un loop cerrado?",
+   "a": "Falta la esencia del hackatón: el loop cerrado es lo más importante de la presentación, según el anuncio.",
+   "view": "loop",
+   "focus": [
+    "e-l5"
+   ],
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "q": "¿Por qué video grabado y no demo en vivo?",
+   "a": "Porque cualquiera podría falsear las cifras en vivo. El video muestra cómo funciona el sistema y qué hace.",
+   "view": "pres",
+   "focus": [
+    "p-demo",
+    "e-replace"
+   ],
+   "source": "granola:transcript:1:13"
+  },
+  {
+   "q": "¿Cuánto dura cada presentación y en qué orden va?",
+   "a": "5 minutos por equipo: primero el diagrama del loop, luego las evals, al final el demo en video.",
+   "view": "pres",
+   "focus": [
+    "p-loop",
+    "e-p1",
+    "e-p2"
+   ],
+   "source": "granola:transcript:0:12"
+  },
+  {
+   "q": "¿Qué parte del diagrama del producto no está implementada?",
+   "a": "La arista del mecánico al auditor. Las correcciones se guardan en `demo/correcciones.jsonl`, pero ningún código del auditor las lee.",
+   "view": null,
+   "focus": [
+    "sig",
+    "e-s1",
+    "e-s2"
+   ],
+   "source": "demo/voz.py:176"
+  },
+  {
+   "q": "¿Qué dicen las evals sobre v2 contra v1?",
+   "a": "Ninguna v2 mejora a v1 más allá del ruido entre corridas de v1. v1 sí le gana al control constante en macro-F1.",
+   "view": "resultados",
+   "focus": [
+    "m-v1",
+    "m-v2"
+   ],
+   "source": "demo/pitch.md:14"
+  }
+ ]
 }
