@@ -26,6 +26,12 @@ Two users, one flow. The car owner photographs the car and gets an estimated ran
 
 Later exploration, not pre-registered: with 60 test photos the margin of v1 over the baseline shrinks (0.43 and 0.45 vs 0.37). [Chart](docs/assets/resultados-60.png) and [dashboard screenshot](docs/assets/dashboard-60.png).
 
+Exploratory extras, outside the main comparison:
+
+- [artifacts/limpios/](artifacts/limpios/): false alarms on 20 cars without damage. The control invents damage on 100 %, v1 on 55 % and calibrated v2 on 35 %. 1 seed, differences within noise.
+- [artifacts/lora-mlx/](artifacts/lora-mlx/): local LoRA of Qwen3-VL-2B. It collapsed to the control answer (0.362 vs 0.36) and did not learn to see. OpenAI's fine-tuning API returned 403.
+- [docs/prueba-real.md](docs/prueba-real.md): how to test on real cars (Spanish). None has been run.
+
 ## How it works
 
 1. `inspector/run.py` (`inspect_image`) sends the photo to a vision model with the prompt in `versions/v1/` and returns damages validated against a closed list of 8 classes, priced from the dev price table.

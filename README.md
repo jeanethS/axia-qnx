@@ -49,6 +49,12 @@ uv run python demo/voz.py --json dictamen.json --corrige "quita la placa, te fal
 
 Exploración posterior, no preregistrada: con 60 fotos de test el margen de v1 sobre la base se achica (0.43 y 0.45 contra 0.37). [Gráfica](docs/assets/resultados-60.png) y [captura del dashboard](docs/assets/dashboard-60.png).
 
+Extras exploratorios, fuera de la comparación principal:
+
+- [artifacts/limpios/](artifacts/limpios/): falsas alarmas en 20 autos sin daño. El control inventa daños en el 100 %, v1 en el 55 % y v2-calibrado en el 35 %. 1 seed, diferencias dentro del ruido.
+- [artifacts/lora-mlx/](artifacts/lora-mlx/): LoRA local de Qwen3-VL-2B. Colapsó a la respuesta del control (0.362 contra 0.36), no aprendió a ver. El fine-tuning de OpenAI por API respondió 403.
+- [docs/prueba-real.md](docs/prueba-real.md): cómo probar con autos reales. Ninguna se ha corrido.
+
 ## Cómo funciona
 
 1. `inspector/run.py` (`inspect_image`) manda la foto a un modelo de visión con el prompt de `versions/v1/` y regresa daños validados contra una lista cerrada de 8 clases, con precio de la tabla de dev.
