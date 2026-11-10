@@ -126,8 +126,25 @@ def test_depth_rejects_files_that_are_not_scans():
     response = client.post('/api/depth', content=b'no es un glb', headers={'Content-Type': 'model/gltf-binary'})
     assert response.status_code == 400 and 'GLB' in response.json()['error']
     assert client.post('/api/depth', content=b'').status_code == 400
-    big = client.post('/api/depth', content=b'glTF' + b'0' * web.MAX_SCAN_BYTES)
-    assert big.status_code == 413
+
+
+def test_depth_accepts_a_phone_sized_scan(tmp_path):
+    from tests.test_dent_depth import write_glb
+    import numpy as np
+
+    # Un escaneo real con textura pasa fácil de 4 MB; este pesa unos 6 MB.
+    xs, ys = np.meshgrid(np.linspace(0, 0.5, 710), np.linspace(0, 0.5, 710))
+    z = -0.015 * np.exp(-((xs - 0.25) ** 2 + (ys - 0.25) ** 2) / (2 * 0.04 ** 2))
+    scan = write_glb(tmp_path / 'grande.glb', np.column_stack([xs.ravel(), ys.ravel(), z.ravel()])).read_bytes()
+    assert len(scan) > 6_000_000
+    response = client.post('/api/depth', content=scan, headers={'Content-Type': 'model/gltf-binary'})
+    assert response.status_code == 200 and response.json()['is_dent'] is True
+
+
+def test_depth_still_has_a_ceiling(monkeypatch):
+    monkeypatch.setattr(web, 'MAX_SCAN_BYTES', 1000)
+    big = client.post('/api/depth', content=b'glTF' + b'0' * 2000)
+    assert big.status_code == 413 and 'supera' in big.json()['error']
 
 
 def test_frontend_extras_are_served():
