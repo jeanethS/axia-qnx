@@ -1,7 +1,7 @@
 | Sistema | Macro-F1 | Imágenes con F1 ≥ 0.6 | Recall Broken part | Recall Corrosion | Recall Cracked | Recall Dent | Recall Flaking | Recall Missing part | Recall Paint chip | Recall Scratch |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Base · oai-llm60 | 0.37 | 72 % | 100 % | 0 % | 0 % | 100 % | 0 % | 100 % | 0 % | 100 % |
-| Base · oai-tpl60 | 0.37 | 72 % | 100 % | 0 % | 0 % | 100 % | 0 % | 100 % | 0 % | 100 % |
+| Control sin ver la foto · oai-llm60 | 0.37 | 72 % | 100 % | 0 % | 0 % | 100 % | 0 % | 100 % | 0 % | 100 % |
+| Control sin ver la foto · oai-tpl60 | 0.37 | 72 % | 100 % | 0 % | 0 % | 100 % | 0 % | 100 % | 0 % | 100 % |
 | v1 · oai-llm60 | 0.45 | 52 % | 28 % | 52 % | 30 % | 87 % | 0 % | 28 % | 10 % | 80 % |
 | v2 · oai-llm60 | 0.47 | 53 % | 24 % | 57 % | 27 % | 87 % | 0 % | 43 % | 20 % | 76 % |
 | v1 · oai-tpl60 | 0.43 | 47 % | 27 % | 52 % | 30 % | 83 % | 0 % | 19 % | 8 % | 76 % |
