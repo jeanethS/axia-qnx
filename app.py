@@ -22,7 +22,8 @@ from demo.lidar.needs_depth import depth_requests
 from demo.depth.dent_depth import measure, read_glb_vertices, summary_line
 
 MAX_IMAGE_BYTES = 4_000_000
-MAX_SCAN_BYTES = 4_000_000
+# Techo y no límite práctico: un escaneo de teléfono con textura pesa decenas de MB. Se ajusta con MAX_SCAN_MB.
+MAX_SCAN_BYTES = int(os.environ.get('MAX_SCAN_MB', '200')) * 1_000_000
 EXPERIMENTS = {'cal': 'Calibrado', 'llm': 'Writer LLM', 'tpl': 'Template', 'g54mini': 'g54mini · calibrado'}
 app = FastAPI(title='AXIA Vehicle Intelligence', docs_url='/api/docs')
 
@@ -155,18 +156,20 @@ async def inspect(request: Request, version: str = 'v2'):
 @app.post('/api/depth')
 async def depth(request: Request):
     """Mide la abolladura de un escaneo GLB de un panel casi plano. No llama al modelo."""
-    data = bytearray()
-    async for chunk in request.stream():
-        data.extend(chunk)
-        if len(data) > MAX_SCAN_BYTES:
-            return JSONResponse({'error': 'El escaneo supera 4 MB. Recorta el panel o exporta con menos detalle.'}, status_code=413)
-    if not data:
-        return JSONResponse({'error': 'Selecciona un escaneo en formato GLB.'}, status_code=400)
+    # Se escribe a disco conforme llega, para no tener el escaneo completo en memoria varias veces.
     with tempfile.TemporaryDirectory(prefix='axia-') as directory:
         path = Path(directory) / 'escaneo.glb'
-        path.write_bytes(bytes(data))
+        size = 0
+        with open(path, 'wb') as scan:
+            async for chunk in request.stream():
+                size += len(chunk)
+                if size > MAX_SCAN_BYTES:
+                    return JSONResponse({'error': f'El escaneo supera {MAX_SCAN_BYTES // 1_000_000} MB. Recorta el panel o exporta con menos detalle.'}, status_code=413)
+                scan.write(chunk)
+        if not size:
+            return JSONResponse({'error': 'Selecciona un escaneo en formato GLB.'}, status_code=400)
         try:
-            result = measure(read_glb_vertices(path))
+            result = await run_in_threadpool(lambda: measure(read_glb_vertices(path)))
         except (ValueError, KeyError, IndexError):
             return JSONResponse({'error': 'No se pudo leer el escaneo. Usa un archivo GLB sin compresión Draco.'}, status_code=400)
     result['summary'] = summary_line(result)
