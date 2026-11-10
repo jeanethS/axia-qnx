@@ -6,16 +6,10 @@
 <title>Inspector que aprende · Resultados</title>
 <style>
   :root {
-    --bg: #f6f6f4; --surface: #ffffff; --ink: #16181d; --muted: #5d6370; --faint: #8b909b;
-    --line: #e3e3df; --track: #ecece8; --base: #a3a8b3; --accent: #1f4fd8; --accent-soft: #e6ecfb;
-    --good: #17794a; --bad: #b42318; --bad-soft: #fdecea;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111317; --surface: #181b21; --ink: #eceef2; --muted: #a2a8b4; --faint: #737a87;
-      --line: #2a2e36; --track: #252930; --base: #6b7280; --accent: #7aa2ff; --accent-soft: #1c2740;
-      --good: #4cc38a; --bad: #ff7a6b; --bad-soft: #3a1f1d;
-    }
+    color-scheme: light;
+    --bg: #f5f8fc; --surface: #ffffff; --ink: #17212f; --muted: #43536c; --faint: #52627a;
+    --line: #cbd5e1; --track: #e2e8f0; --base: #64748b; --accent: #1d4ed8; --accent-soft: #eaf1ff;
+    --good: #146c43; --bad: #a61b1b; --bad-soft: #fff0ee;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -41,8 +35,14 @@
   .up { color: var(--good); font-weight: 600; } .down { color: var(--bad); font-weight: 600; }
 
   .bars { display: grid; gap: 14px; }
-  .bar-row { display: grid; grid-template-columns: 44px 1fr 132px; gap: 12px; align-items: center; }
+  .bar-row { display: grid; grid-template-columns: minmax(150px,210px) minmax(100px,1fr) 132px; gap: 12px; align-items: center; }
   .bar-label { font-weight: 600; }
+  @media (max-width: 760px) {
+    .bar-row { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; }
+    .bar-label { grid-column: 1; grid-row: 1; }
+    .bar-value { grid-column: 2; grid-row: 1; }
+    .bar-row > .track { grid-column: 1/-1; grid-row: 2; }
+  }
   .track { position: relative; height: 22px; background: var(--track); border-radius: 4px; }
   .fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--base); }
   .fill.latest { background: var(--accent); }

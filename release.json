@@ -47,7 +47,7 @@
     },
     "template": {
       "path": "demo/template.html",
-      "sha256": "d0a4e89402b42f70d2cd4f0fb711fa8d86bf25644cdb357b898a4ef312259e91"
+      "sha256": "84d984b0f7ea0b25b2f9912d334043255d5fb442f9c820a7e76392c6ac27c410"
     },
     "score": {
       "path": "eval/score.py",
