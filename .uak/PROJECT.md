@@ -23,7 +23,7 @@
 ## Event
 | Field | Value |
 |---|---|
-| Event / challenge | Hackathon Kavak × OpenAI: Self-Improving AI Systems (with Primero AI), Capital Reforma, CDMX · theme: RSI (recursive self-improvement) · luma.com/6ejxfvva · contact: hackathon@kavak.com |
+| Event / challenge | Hackathon Kavak × OpenAI: Self-Improving AI Systems (with Primero AI), Capital Reforma, CDMX · theme: RSI (recursive self-improvement) · luma.com/6ejxfvva · contact: <contacto del evento> |
 | Start | 2026-11-09 12:00 America/Mexico_City |
 | Official deadline | 2026-11-09 18:10 America/Mexico_City (cierre confirmado por Gio) · platforms: this GitHub repo (private), with Iñaki Fernández (Kavak) as collaborator |
 | Freeze | 2026-11-09 18:10 America/Mexico_City, confirmado por Gio → `Freeze-Epoch` |
