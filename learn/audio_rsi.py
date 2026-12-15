@@ -3,16 +3,23 @@ import math
 import random
 
 RHYTHM = ("modulation", "periodic")
-BASE = {"min_count": 0, "min_regular": 0, "min_hz": 0.0, "max_hz": 34.0}
-STEP = {"min_count": 1, "min_regular": 5, "min_hz": 0.5, "max_hz": 0.5}
+# nombre de la medición, máximo, paso de exploración
+LIMITS = {
+    "min_count": ("count", 134, 1), "max_count": ("count", 134, 1),
+    "min_regular": ("regular_pct", 100, 5), "min_support": ("support", 100, 5),
+    "min_balance": ("balance", 100, 5), "min_hz": ("hz", 34., .5), "max_hz": ("hz", 34., .5),
+}
+BASE = {k: hi if k.startswith("max") else 0 for k, (_, hi, _) in LIMITS.items()}
 PROPOSALS, BATCH, UCB_C = 6, 4, 0.5
 
 
 def keep(policy, f):
     """Conservar como indicio o pedir otra toma. Puede haber modulación sin golpes."""
     return (f["finding"] in RHYTHM and f["hz"] > 0
-            and f["count"] >= policy["min_count"]
-            and f["regular_pct"] >= policy["min_regular"]
+            and policy["min_count"] <= f["count"] <= policy.get("max_count", 134)
+            and (f["finding"] != "modulation" or f.get("support", 0) >= policy.get("min_support", 0))
+            and f.get("balance", 0) >= policy.get("min_balance", 0)
+            and (f["finding"] != "periodic" or f["regular_pct"] >= policy["min_regular"])
             and policy["min_hz"] <= f["hz"] <= policy["max_hz"])
 
 
@@ -21,63 +28,85 @@ def score(policy, examples):
 
 
 def family(f):
-    if not keep(BASE, f):
-        return "sin_ritmo"
     count = f["count"]
     band = "0" if not count else "1-5" if count < 6 else "6-14" if count < 15 else "15+"
     return f"{f['finding']}/{band}"
 
 
-def _cuts(policy, f, want):
-    """Mover un solo límite para corregir el error observado."""
-    if not keep(BASE, f):
-        return []
-    if want:
-        edits = [("min_count", f["count"]), ("min_regular", f["regular_pct"]),
-                 ("min_hz", f["hz"]), ("max_hz", f["hz"])]
-    else:
-        edits = [("min_count", f["count"] + 1), ("min_regular", f["regular_pct"] + 1),
-                 ("min_hz", round(f["hz"] + .001, 3)), ("max_hz", round(f["hz"] - .001, 3))]
-    return [(k, v) for k, v in edits if keep({**policy, k: v}, f) == want]
-
-
-def _proposals(policy, errors, rng):
-    edits = list(dict.fromkeys(edit for f, t in errors for edit in _cuts(policy, f, t)))
-    rng.shuffle(edits)
-    candidates = dict.fromkeys(edits, "error")
-    for key, initial in BASE.items():
-        if policy[key] != initial:
-            candidates.setdefault((key, initial), "revert")
-    # Mismo presupuesto incluso cuando la muestra no contiene errores.
-    steps = [(k, policy[k] + scale * step) for k, step in STEP.items()
-             for scale in (-4, -2, -1, 1, 2, 4)]
-    rng.shuffle(steps)
-    for key, value in steps:
-        candidates.setdefault((key, round(value, 3)), "step")
-    result = []
-    for (key, value), origin in candidates.items():
-        p = {**policy, key: value}
-        if 0 <= p["min_hz"] <= p["max_hz"] <= 34 and 0 <= p["min_regular"] <= 100 and p["min_count"] >= 0:
-            result.append((key, value, origin))
-            if len(result) == PROPOSALS:
-                return result
-    raise RuntimeError("Presupuesto de propuestas incompleto")
+def _priority(stats, key):
+    if key not in stats:
+        return math.inf
+    total = sum(entry["n"] for entry in stats.values())
+    return stats[key]["mean"] + UCB_C * math.sqrt(math.log(total) / stats[key]["n"])
 
 
 def _ucb(stats, arms):
-    """UCB1 sobre las familias presentes; familias nuevas primero (orden estable)."""
-    for a in arms:
-        if a not in stats:
-            return a
-    total = sum(stats[a]["n"] for a in arms)
-    return max(arms, key=lambda a: stats[a]["mean"] + UCB_C * math.sqrt(math.log(total) / stats[a]["n"]))
+    return max(arms, key=lambda key: _priority(stats, key))
 
 
-def train(dev, *, adaptive, seed, rounds):
+def _update(stats, key, reward):
+    entry = stats.setdefault(key, {"n": 0, "mean": 0.0})
+    entry["n"] += 1
+    entry["mean"] += (reward - entry["mean"]) / entry["n"]
+
+
+def _applies(key, f):
+    return not ((key == "min_regular" and f["finding"] != "periodic")
+                or (key == "min_support" and f["finding"] != "modulation"))
+
+
+def _bounds(protected):
+    bounds = {}
+    for key, (field, high, _) in LIMITS.items():
+        values = [f.get(field, 0) for f in protected if _applies(key, f)]
+        bounds[key] = min(values, default=high) if key.startswith("min") else max(values, default=0)
+    return bounds
+
+
+def _proposals(policy, errors, rng, ranking, bounds):
+    # Las repeticiones se protegen en todo desarrollo. Solo se corrigen falsas aceptaciones.
+    edits = {}
+    for f in errors:
+        for key, (field, _, _) in LIMITS.items():
+            if not _applies(key, f):
+                continue
+            unit = .5 if field == "hz" else 1
+            scaled = f.get(field, 0) / unit
+            value = unit * (math.floor(scaled) + 1 if key.startswith("min") else math.ceil(scaled) - 1)
+            edits[key, round(value, 3)] = "error"
+    for key, initial in BASE.items():
+        if policy[key] != initial:
+            edits.setdefault((key, initial), "revert")
+    for key, (_, _, step) in LIMITS.items():
+        for scale in (-4, -2, -1, 1, 2, 4):
+            edits.setdefault((key, round(policy[key] + scale * step, 3)), "step")
+    valid = []
+    for (key, value), origin in edits.items():
+        if not 0 <= value <= LIMITS[key][1] or value == policy[key]:
+            continue
+        p = {**policy, key: value}
+        if p["min_hz"] <= p["max_hz"] and p["min_count"] <= p["max_count"]:
+            valid.append((key, value, origin))
+    rng.shuffle(valid)
+
+    def order(edit):
+        key, value, origin = edit
+        blocked = value > bounds[key] if key.startswith("min") else value < bounds[key]
+        priority = _priority(ranking, key) if ranking is not None else 0
+        return blocked, ("error", "revert", "step").index(origin), -priority
+
+    valid.sort(key=order)
+    return valid[:PROPOSALS]
+
+
+def train(dev, *, adaptive, seed, rounds, rank_keys=None):
     """En cada ronda se practica uniformemente o se prioriza una familia según su ganancia previa."""
     if len(dev) < 6 or rounds < 0:
         raise ValueError("se requieren >= 6 ejemplos de desarrollo y rounds >= 0")
+    rank_keys = adaptive if rank_keys is None else rank_keys
+    key_stats = {}
     protected = [x for x, y in dev if y and keep(BASE, x)]
+    bounds = _bounds(protected)
     policy, stats, history = dict(BASE), {}, []
     for rnd in range(rounds):
         rng = random.Random(f"axia-rsi/{seed}/{rnd}")  # misma separación práctica/verificación en B y C
@@ -85,14 +114,17 @@ def train(dev, *, adaptive, seed, rounds):
         rng.shuffle(idx)
         half = len(dev) // 2
         verify, practice = [dev[i] for i in idx[:half]], [dev[i] for i in idx[half:]]
+        pool = [f for f, target in practice if not target and keep(policy, f)]
         fams = {}
-        for ex in practice:
-            fams.setdefault(family(ex[0]), []).append(ex)
+        for f in pool:
+            fams.setdefault(family(f), []).append(f)
         meta_before = {a: dict(st) for a, st in stats.items()}
-        arm = _ucb(stats, sorted(fams)) if adaptive else "uniform"
-        batch = rng.choices(fams[arm] if adaptive else practice, k=BATCH)
-        errors = [(f, t) for f, t in batch if keep(policy, f) != t]
-        cands = _proposals(policy, errors, rng)
+        arm, population = "uniform", pool
+        if adaptive:
+            arm = _ucb(stats, sorted(fams)) if fams else "explore"
+            population = fams.get(arm, [])
+        errors = rng.choices(population, k=BATCH) if population else []
+        cands = _proposals(policy, errors, rng, key_stats if rank_keys else None, bounds)
         before = score(policy, verify)
         gains, losses = [], []
         for key, value, _ in cands:
@@ -111,17 +143,18 @@ def train(dev, *, adaptive, seed, rounds):
         err_gains = [(-1 if loss else g) for (_, _, o), g, loss in zip(cands, gains, losses)
                      if o == "error"]
         reward = max(err_gains) if err_gains else 0.0
-        st = stats.setdefault(arm, {"n": 0, "mean": 0.0})  # B solo lo registra, nunca lo usa
-        st["n"] += 1
-        st["mean"] = round(st["mean"] + (reward - st["mean"]) / st["n"], 6)
+        if errors:
+            _update(stats, arm, reward)
+        for (key, _, _), g, loss in zip(cands, gains, losses):
+            _update(key_stats, key, -1 if loss else g)
         history.append({
-            "round": rnd, "variant": "C" if adaptive else "B",
-            "strategy": {"arm": arm, "families": sorted(fams), "batch_errors": len(errors)},
+            "round": rnd, "key_stats": {k: dict(v) for k, v in key_stats.items()},
+            "strategy": {"arm": arm, "rank_keys": rank_keys, "families": sorted(fams), "batch_errors": len(errors)},
             "proposal": proposal, "gain": round(gain, 6), "accepted": accepted, "reward": round(reward, 6),
             "candidates": [[k, v, o, round(g, 6), loss] for (k, v, o), g, loss in zip(cands, gains, losses)],
             "verify": {"before": round(before, 6), "after": round(before + (gain if accepted else 0), 6)},
             "meta_before": meta_before, "meta_after": {a: dict(x) for a, x in stats.items()},
-            "budget": {"practice": BATCH, "proposals": len(cands), "verify_evals": (len(cands) + 1) * len(verify),
+            "budget": {"practice": len(errors), "proposals": len(cands), "verify_evals": (len(cands) + 1) * len(verify),
                        "guard_evals": len(cands) * len(protected)},
             "policy": dict(policy),
         })

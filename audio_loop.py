@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import struct
 import subprocess
 import time
@@ -15,12 +16,33 @@ ENGINE = Path(__file__).resolve().parent / "qnx/dist/axia"
 FRAMES = 4 * 16000
 
 
+def evidence(peaks, hz):
+    """Soporte del periodo y equilibrio de amplitud, solo en la ventana inicial."""
+    if hz <= 0:
+        return 0, 0
+    lag = round(200 / hz)
+    halves = peaks[:400], peaks[400:]
+    correlations, energies = [], []
+    for half in halves:
+        mean = sum(half) / len(half)
+        centered = [v - mean for v in half]
+        left, right = centered[:-lag], centered[lag:]
+        norm = math.sqrt(sum(x*x for x in left) * sum(x*x for x in right))
+        dot = sum(x*y for x, y in zip(left, right))
+        correlations.append(max(0, dot / norm) if norm else 0)
+        energies.append(sum(x*x for x in centered))
+    balance = math.sqrt(min(energies) / max(energies)) if max(energies) else 0
+    return round(100 * min(correlations)), round(100 * balance)
+
+
 def measure(pcm):
     # Igual que el navegador: máximo absoluto de cada intervalo de 5 ms.
     peaks = bytes((max(map(abs, block)) * 255 + 16384) // 32768
                   for block in struct.iter_unpack("<80h", pcm))
     trace = struct.pack("<4sHBB", b"AX01", 0, 0, 40) + peaks.ljust(1200, b"\0") + b"\xff" * 1200
-    return json.loads(subprocess.check_output([ENGINE], input=trace))
+    result = json.loads(subprocess.check_output([ENGINE], input=trace))
+    result["support"], result["balance"] = evidence(peaks, result.get("hz", 0))
+    return result
 
 
 def pair(path):
@@ -82,14 +104,18 @@ def improves(metrics, reference):
             and any(metrics[k] < reference[k] for k in errors))
 
 
-def experiment(sets, rounds=12):
+def experiment(sets, rounds=12, *, ablate=False):
     # El aprendiz solo recibe desarrollo. Se cierran las políticas antes de puntuar.
     runs = []
+    versions = ["base", "fixed", "adaptive"]
+    if ablate:
+        versions.extend(["family", "keys"])
     for seed in (0, 1, 2):
-        for version in ("base", "fixed", "adaptive"):
+        for version in versions:
             start = time.perf_counter()
             policy, history = (BASE, []) if version == "base" else train(
-                sets["dev"], adaptive=version == "adaptive", seed=seed, rounds=rounds)
+                sets["dev"], adaptive=version in ("adaptive", "family"),
+                rank_keys=version in ("adaptive", "keys"), seed=seed, rounds=rounds)
             runs.append(dict(task_id="audio-repeat", version=version, seed=seed,
                              policy=policy, history=history, cost_usd=0, human_intervention=None,
                              duration_s=time.perf_counter() - start))
@@ -99,7 +125,8 @@ def experiment(sets, rounds=12):
             metrics = evaluate(run["policy"], sets[split])
             prior = references.setdefault(run["seed"], [])
             success = all(improves(metrics, ref) for ref in prior) if prior else None
-            prior.append(metrics)
+            if run["version"] in ("base", "fixed"):
+                prior.append(metrics)
             yield dict(run, split=split, metrics=metrics, success=success)
 
 
@@ -107,8 +134,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--out", type=Path, default=Path("runs/audio/experiment.jsonl"))
+    parser.add_argument("--ablate", action="store_true", help="Aísla el efecto de cada selector")
     args = parser.parse_args()
-    rows = list(experiment(load(args.manifest)))
+    rows = list(experiment(load(args.manifest), ablate=args.ablate))
     args.out.parent.mkdir(exist_ok=True, parents=True)
     with args.out.open("x", encoding="utf-8") as out:
         for row in rows:

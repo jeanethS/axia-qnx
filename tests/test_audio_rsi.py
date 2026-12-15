@@ -123,3 +123,61 @@ def test_no_credit_for_a_tie_or_trading_errors():
     assert not loop.improves(a, a)
     assert not loop.improves(dict(a, false_keep=0, missed=1), a)
     assert loop.improves(dict(a, false_keep=1), a)
+
+
+def test_rhythm_evidence_needs_both_halves():
+    beat = bytes([90] + [10] * 19) * 20
+    silence = bytes(400)
+    assert loop.evidence(beat * 2, 10) == (100, 100)
+    assert loop.evidence(beat + silence, 10) == (0, 0)
+    assert loop.evidence(silence * 2, 0) == (0, 0)
+
+
+def test_support_separates_cases_with_same_global_frequency():
+    dev = [(dict(signal(), support=i, balance=75), i >= 45) for i in range(0, 95, 5)]
+    policy, history = train(dev, adaptive=True, seed=0, rounds=12)
+    assert policy["min_support"] > 0
+    assert all(keep(policy, x) for x, y in dev if y)
+    assert history[-1]["key_stats"]
+
+
+def test_factorial_ablation_keeps_splits_and_budget_identical():
+    dev = [(dict(signal(i), support=i * 3, balance=80), i > 6) for i in range(20)]
+    cases = dict(dev=dev, val=dev[:4], test=dev[4:10])
+    runs = list(loop.experiment(cases, ablate=True))
+    assert len(runs) == 30
+    arms = {r["version"]: r for r in runs if r["seed"] == 0 and r["split"] == "test"}
+    assert set(arms) == {"base", "fixed", "family", "keys", "adaptive"}
+    for arm in ("fixed", "family", "keys", "adaptive"):
+        for step in arms[arm]["history"]:
+            assert step["budget"]["proposals"] == 6
+            assert step["budget"]["verify_evals"] == 70
+            assert step["strategy"]["rank_keys"] == (arm in ("keys", "adaptive"))
+            assert (step["strategy"]["arm"] == "uniform") == (arm in ("fixed", "keys"))
+
+
+def test_click_regularity_and_modulation_support_are_distinct():
+    policy = dict(BASE, min_regular=90, min_support=25)
+    assert keep(policy, dict(signal(), support=55))
+    assert not keep(policy, dict(signal(), support=10))
+    assert keep(policy, dict(signal(finding="periodic"), regular_pct=95, support=0))
+    assert not keep(policy, dict(signal(finding="periodic"), regular_pct=82, support=80))
+
+
+def test_parameter_credit_changes_the_next_search():
+    import random
+    from learn.audio_rsi import LIMITS, _bounds, _proposals
+    stats = {key: {"n": 4, "mean": 0} for key in LIMITS}
+    for winner in ("min_support", "max_hz"):
+        stats[winner]["mean"] = .25
+        proposals = _proposals(BASE, [], random.Random(2), stats, _bounds([]))
+        assert proposals[0][0] == winner
+        assert len(proposals) == len({(k, v) for k, v, _ in proposals}) == 6
+        stats[winner]["mean"] = 0
+
+
+def test_inactive_families_do_not_receive_credit():
+    dev = [(signal(finding="inconclusive"), False)] * 8
+    _, records = train(dev, adaptive=True, seed=5, rounds=3)
+    assert all(not step["meta_after"] and step["strategy"]["arm"] == "explore"
+               for step in records)
