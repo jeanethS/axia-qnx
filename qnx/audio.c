@@ -30,6 +30,11 @@ static int modulation(const unsigned char *peak, int n) {
     return lag ? HZ * 1000 / lag : 0;
 }
 
+#ifdef __wasm__
+static unsigned short positions[BINS / 6 + 1];
+const unsigned short *peaks(void) { return positions; }
+#endif
+
 void analyze(const Trace *t, Result *r) {
     *r = (Result){.finding = INVALID, .motion_pct = -1};
     int rpm = t->rpm_lo + 256 * t->rpm_hi;
@@ -56,6 +61,9 @@ void analyze(const Trace *t, Result *r) {
         if (first < 0) first = i;
         else gaps[r->count-1] = i - last;
         last = i;
+#ifdef __wasm__
+        positions[r->count] = i;
+#endif
         r->count++;
         int motion = -1;
         for (int j = i-4; j <= i+4; j++)
