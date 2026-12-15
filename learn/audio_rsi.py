@@ -55,16 +55,23 @@ def _applies(key, f):
                 or (key == "min_support" and f["finding"] != "modulation"))
 
 
+def _allowed(protected):
+    """Repeticiones que una política puede perder: 10 % de las protegidas, pues algunas son fortuitas."""
+    return len(protected) // 10
+
+
 def _bounds(protected):
-    bounds = {}
+    bounds, skip = {}, _allowed(protected)
     for key, (field, high, _) in LIMITS.items():
         values = [f.get(field, 0) for f in protected if _applies(key, f)]
-        bounds[key] = min(values, default=high) if key.startswith("min") else max(values, default=0)
+        lower = key.startswith("min")
+        values.sort(reverse=not lower)
+        bounds[key] = values[min(skip, len(values) - 1)] if values else high if lower else 0
     return bounds
 
 
 def _proposals(policy, errors, rng, ranking, bounds):
-    # Las repeticiones se protegen en todo desarrollo. Solo se corrigen falsas aceptaciones.
+    # Las repeticiones se protegen en todo desarrollo, con tolerancia. Solo se corrigen falsas aceptaciones.
     edits = {}
     for f in errors:
         for key, (field, _, _) in LIMITS.items():
@@ -106,7 +113,7 @@ def train(dev, *, adaptive, seed, rounds, rank_keys=None):
     rank_keys = adaptive if rank_keys is None else rank_keys
     key_stats = {}
     protected = [x for x, y in dev if y and keep(BASE, x)]
-    bounds = _bounds(protected)
+    bounds, allowed = _bounds(protected), _allowed(protected)
     policy, stats, history = dict(BASE), {}, []
     for rnd in range(rounds):
         rng = random.Random(f"axia-rsi/{seed}/{rnd}")  # misma separación práctica/verificación en B y C
@@ -132,21 +139,21 @@ def train(dev, *, adaptive, seed, rounds, rank_keys=None):
             gains.append(score(candidate, verify) - before)
             # Evita ganar por rechazarlo todo si muy pocos ritmos se repiten.
             losses.append(sum(not keep(candidate, x) for x in protected))
-        best = max(range(len(cands)), key=lambda i: (not losses[i], gains[i]))
+        best = max(range(len(cands)), key=lambda i: (losses[i] <= allowed, gains[i]))
         gain = gains[best]
         k, v, origin = cands[best]
         proposal = {"key": k, "from": policy[k], "to": v, "origin": origin}
-        accepted = gain > 0 and losses[best] == 0
+        accepted = gain > 0 and losses[best] <= allowed
         if accepted:
             policy = {**policy, k: v}
         # La familia solo recibe crédito por ediciones derivadas de sus propios errores.
-        err_gains = [(-1 if loss else g) for (_, _, o), g, loss in zip(cands, gains, losses)
+        err_gains = [(-1 if loss > allowed else g) for (_, _, o), g, loss in zip(cands, gains, losses)
                      if o == "error"]
         reward = max(err_gains) if err_gains else 0.0
         if errors:
             _update(stats, arm, reward)
         for (key, _, _), g, loss in zip(cands, gains, losses):
-            _update(key_stats, key, -1 if loss else g)
+            _update(key_stats, key, -1 if loss > allowed else g)
         history.append({
             "round": rnd, "key_stats": {k: dict(v) for k, v in key_stats.items()},
             "strategy": {"arm": arm, "rank_keys": rank_keys, "families": sorted(fams), "batch_errors": len(errors)},
