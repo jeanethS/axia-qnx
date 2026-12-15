@@ -80,6 +80,14 @@ function pulses() {
     assert.match(await page.innerText('#brief'), /no coincide/i);
     await page.selectOption('#verdict','rejected');
     assert(await page.isDisabled('#parts'));
+    await page.selectOption('#mode','2');
+    await page.fill('#rpm','900');
+    await page.goto('about:blank');
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector('#file').onchange !== null);
+    assert.equal(await page.inputValue('#mode'),'0');
+    assert.equal(await page.inputValue('#rpm'),'');
+    assert.equal(await page.inputValue('#verdict'),'pending');
     console.log('Inspección, traza y cotización verificadas.');
   } finally {
     await browser.close();
