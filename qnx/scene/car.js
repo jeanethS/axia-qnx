@@ -5,10 +5,10 @@ window.createCar = function(canvas){
   renderer.setPixelRatio(Math.min(2,devicePixelRatio));
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-3,3,3,-3,.1,50);
   scene.add(new T.HemisphereLight(0xf4faff,0x81919f,1.8));
-  for(const [x,y,z,k] of [[-3,6,4,2.1],[3,3,-5,2.4]]){
+  for(const [x,y,z,k] of [[-3,6,4,2.5],[3,3,-5,2.4]]){
     const light=new T.DirectionalLight(0xfffdf8,k);light.position.set(x,y,z);scene.add(light);
   }
-  const dark=0x263441, metal=0x728695,bright=0xbac8ce, rubber=0x18212a,steel=0x465968;
+  const dark=0x263441, metal=0x848d7d,bright=0xc6d1b1, rubber=0x18212a,steel=0x67735c;
   const body=new T.Group(); scene.add(body);
   const markers={},active=new T.MeshStandardMaterial({color:0xff6a1d,emissive:0xef4105,emissiveIntensity:.68,roughness:.45,depthTest:false});
   function make(g,color,x,y,z,zone){
@@ -61,7 +61,7 @@ window.createCar = function(canvas){
   for(const x of [-1.82,-1.01,.24,1.36,1.82])box(x,.29,0,.1,.105,1.13,steel);
   box(.08,.29,0,1.78,.062,.95,metal);
   box(1.41,.37,0,.55,.2,.76,steel);
-  wire([[-1.34,.5,.25],[-1.02,.2,.19],[0,.185,.19],[1.14,.19,.13],[1.73,.19,.38],[2.18,.21,.38]],bright,.045);
+  wire([[-1.34,.5,.25],[-1.02,.2,.19],[0,.185,.19],[1.14,.19,.13],[1.73,.19,.38],[2.18,.21,.38]],bright,.045,scene,'exhaust');
   box(1.79,.2,.37,.45,.16,.32,metal);
   // Steering linkage, front half shafts and column.
   shaft(-1.06,.415,0,1.33,.036,bright,'rack');
@@ -98,15 +98,17 @@ window.createCar = function(canvas){
   wire([[-1.545,.48,.42],[-1.588,.625,.42],[-1.59,.75,.42]],metal,.034,scene,'guide');
   rod([-1.73,.74,-.25],[-1.73,.86,-.25],.058,metal,'turbo');
   box(-1.73,.845,-.18,.07,.065,.095,dark,'turbo');
+  shaft(-1.35,.67,.51,.052,.08,bright,'pulley');
+  wire([[-1.41,.42,.51],[-1.27,.66,.51],[-1.36,.75,.51],[-1.74,.70,.51],[-1.76,.57,.51],[-1.49,.39,.51],[-1.41,.42,.51]],rubber,.016,scene,'belt');
   // Cross-sections along the vehicle form a translucent shell.
   const profile=[[-2.16,.77,.585],[-2.05,.875,.748],[-1.7,.916,.868],[-.91,.908,.966],[-.26,.867,1.422],[.06,.858,1.476],[.75,.866,1.455],[1.16,.883,1.31],[1.63,.903,1.008],[2.01,.862,.888],[2.105,.8,.72]];
   const contours=profile.map(([x,w,y])=>{
     const half=[[0,y+.033],[w*.65,y],[w*.795,y-.055],[w*.975,Math.min(y-.11,.898)],[w,Math.min(y-.19,.706)],[w*.95,.245]];
     return [...half.slice(1).reverse().map(([z,h])=>[x,h,-z]),...half.map(([z,h])=>[x,h,z])];
   });
-  const clear=new T.MeshBasicMaterial({color:0x80afbe,transparent:true,opacity:.12,side:T.DoubleSide,depthWrite:false});
-  const glass=new T.MeshBasicMaterial({color:0x396579,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false});
-  const trim=new T.MeshBasicMaterial({color:0x577788,transparent:true,opacity:.58,depthWrite:false});
+  const clear=new T.MeshBasicMaterial({color:0xcdeaa0,transparent:true,opacity:.17,side:T.DoubleSide,depthWrite:false});
+  const glass=new T.MeshBasicMaterial({color:0x3b5215,transparent:true,opacity:.29,side:T.DoubleSide,depthWrite:false});
+  const trim=new T.MeshBasicMaterial({color:0xe1f3b0,transparent:true,opacity:.74,depthWrite:false});
   for(let i=1;i<contours.length;i++){
     for(let j=0;j<10;j++){
       const a=contours[i-1],b=contours[i];
@@ -137,17 +139,19 @@ window.createCar = function(canvas){
   for (const side of [-1,1]) {
     const z=.406*side;
     for (const x of [.025,.91]) {
-      box(x,.51,z,.46,.146,.54,0x34545e,null,.07);
-      box(x+.21,.775,z,.128,.57,.54,0x42616b,null,.06).rotation.z=-.16;
-      box(x+.256,1.122,z,.15,.19,.32,0x294b54,null,.055);
+      box(x,.51,z,.46,.146,.54,0x677354,null,.07);
+      box(x+.21,.775,z,.128,.57,.54,0x46533a,null,.06).rotation.z=-.16;
+      box(x+.256,1.122,z,.15,.19,.32,0x3c4732,null,.055);
       for(const offset of [-.09,.09])rod([x+.25,1,z+offset],[x+.25,1.13,z+offset],.012,bright);
-      for(const d of [-1,1])box(x+.12,.8,z+.24*d,.14,.46,.08,0x284453,null,.035).rotation.z=-.14;
+      for(const d of [-1,1])box(x+.12,.8,z+.24*d,.14,.46,.08,0x59644a,null,.035).rotation.z=-.14;
     }
   }
-  box(-.62,.77,0,.24,.18,1.47,0x30515c,null,.06);
+  box(-.62,.77,0,.24,.18,1.47,0x515c40,null,.06);
   box(.12,.51,0,1.12,.19,.165,metal);
   const pin=new T.MeshBasicMaterial({color:0xfa6816,transparent:true,opacity:.86,depthTest:false});
   const targets=[
+    ['inject',-1.65,.81,0],['rod',-1.46,.45,0],['pump',-1.69,.63,.42],
+    ['belt',-1.55,.56,.51],['pulley',-1.35,.67,.52],['exhaust',.33,.17,.21],
     ['guide',-1.5,.69,.42],['rear',axle,.355,.89],['rear',axle,.355,-.89],
     ['frontRight',-axle,.355,-.89],['frontLeft',-axle,.355,.89]
   ].map(([id,x,y,z])=>{
@@ -160,7 +164,7 @@ window.createCar = function(canvas){
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    const size=focus?Math.max(1.45,1.24*w/h):Math.max(5.1,(2.65+1.45*Math.abs(Math.sin(angle)))*w/h);
+    const size=focus?Math.max(1.45,1.24*w/h):Math.max(5.28,(2.9+1.42*Math.abs(Math.sin(angle)))*w/h);
     camera.left=-size/2;camera.right=size/2;camera.top=size*h/(2*w);camera.bottom=-camera.top;
     camera.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch)).multiplyScalar(9).add(center);
     camera.lookAt(center);camera.updateProjectionMatrix();
@@ -168,9 +172,9 @@ window.createCar = function(canvas){
     renderer.render(scene,camera);
   }
   function pose(){
-    angle=zone==='frontRight'?-2.65:-.51;
+    angle=zone==='frontRight'?-2.65:-.76;
     if(zone==='wheels'||zone==='rear')angle=-.16;
-    pitch=zone==='wheels'||zone==='rear'?1.40:.48;
+    pitch=zone==='wheels'||zone==='rear'?1.40:.73;
     const point=targets.find(t=>t.ring.visible);
     if(focus&&point)center.copy(point.ring.position);
     else center.set(0,.64,0);
@@ -179,7 +183,7 @@ window.createCar = function(canvas){
   function mark(key,reported=false){
     zone=key;focus=false;
     const selected=id=>key===id || (key==='wheels'&&['rear','frontRight','frontLeft'].includes(id));
-    pin.color.setHex(reported?0x008376:0xef5700);
+    pin.color.setHex(reported?0x008376:0xd1ff15);
     active.color.copy(pin.color);active.emissive.copy(pin.color);
     for(const [id,list] of Object.entries(markers))for(const {obj,mat} of list){
       obj.material=selected(id)?active:mat;obj.renderOrder=selected(id)?4:0;
