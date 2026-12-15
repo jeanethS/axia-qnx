@@ -15,10 +15,13 @@ dist/axia: cli.c audio.c audio.h | dist
 qnx: | dist
 	qcc -V$(TARGET) -std=gnu11 -Wall -O2 cli.c audio.c service.c -o dist/axia-qnx
 
-web: dist/audio.html
+web: dist/audio.html dist/iphone.html
 
 dist/audio.wasm: audio.c audio.h | dist
 	$(ZIG) cc -target wasm32-freestanding -Oz -nostdlib -Wl,--no-entry -Wl,--export=buffer -Wl,--export=inspect -Wl,--export-memory audio.c -o $@
 
-dist/audio.html: index.html classifier.js model.json build.py dist/audio.wasm
-	python3 build.py
+dist/iphone.html: iphone/index.html iphone/app.js iphone/tone.js iphone/capture.js
+dist/audio.html: index.html
+
+dist/%.html: classifier.js model.json build.py dist/audio.wasm
+	python3 build.py $*

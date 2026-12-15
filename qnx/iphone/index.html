@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; media-src blob:; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AXIA · Estetoscopio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;font:16px/1.4 system-ui,sans-serif;color:#152f37;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:690px;margin:auto;padding:15px}header,.row,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:12px 0 18px;justify-content:space-between}header b{letter-spacing:2px;font-size:19px}header i{display:inline-block;width:14px;height:15px;transform:skew(-23deg);border-inline:5px solid #097f73;margin-right:7px}
+small,p,footer,label{font-size:14px;color:#415c63}p{margin:7px 0}h1{font-size:clamp(24px,5.5vw,30px);letter-spacing:-1px;margin:0;line-height:1.15}h2{font-size:18px;margin:0 0 8px}
+button,a,select,input{font:inherit;font-size:16px;color:inherit;border:1px solid #c3d3d6;background:white;padding:10px 11px;border-radius:11px;min-height:45px;cursor:pointer}button,a{font-weight:600;text-decoration:none;text-align:center}input,select{width:100%;margin-top:4px}input{cursor:text}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #df8430;outline-offset:2px}
+nav{margin:16px 0 12px;background:#dce7e8;padding:4px;border-radius:15px;gap:4px}
+nav button{background:none;border:none;color:#4c646c;font-size:15px}nav button[aria-pressed=true]{background:white;color:#114b4c;box-shadow:0 1px 5px #23444324}
+nav button,.row>*{flex:1;min-width:0}.row{margin-top:10px}
+section,details{padding:16px;border-radius:18px;border:1px solid #d9e3e5;background:white;margin:12px 0}
+#meter{background:#102e36;color:#fff;border:0}#meter small{color:#bececf}#meter .row:first-child{margin:0}#seconds{text-align:right;color:#6af1d9;font:16px ui-monospace,monospace}canvas{display:block;width:100%;height:94px;margin:10px 0}#record,#save{background:#62ebcf;color:#0c383b;border:none}#record{flex:1.5}#record.live{background:#ffc197}#openAudio{background:#24434b;color:white;border-color:#527178}#status{color:#d7eaeb;display:block;font-size:14px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}dl{margin:0}dt{font-size:13px;color:#4d6269}dd{margin:0;font-size:16px;font-weight:650}label{display:block}summary{font-weight:650;cursor:pointer}#photo{width:100%;max-height:220px;object-fit:contain;margin-top:12px}#result{color:#145d56}
+#pair{border-left:5px solid #1d8279}audio{width:100%;display:block;margin-top:12px}footer{justify-content:space-between;padding:10px 0 28px}footer button{font-size:14px}#reset{color:#93370d}#caseid{font:12px ui-monospace,monospace}
+[hidden]{display:none!important}fieldset{min-width:0;border:0;margin:0;padding:0}#note{color:#924313}#warning{padding:8px 12px;background:#fff1cf;color:#624212;border-radius:10px}#part{margin-bottom:10px}
+@media(max-width:380px){main{padding:10px}section,details{padding:12px}button,a{padding:10px 6px;font-size:15px}.row{gap:6px}}
+</style></head>
+<body><main>
+<header><b><i></i>AXIA</b><small>Solo en este dispositivo</small></header>
+<h1>Estetoscopio digital</h1>
+<p>Con el coche estacionado, mantén el teléfono quieto y lejos de piezas calientes o móviles.</p>
+<p id="warning" hidden></p>
+<nav><button id="before" aria-pressed="true">1 · Antes</button><button id="after" aria-pressed="false">2 · Después</button></nav>
+<section id="meter"><div class="row"><b id="source">Micrófono</b><output id="seconds">0,0 / 6 s</output></div>
+<canvas id="wave" width="960" height="200" aria-label="Amplitud de audio en el tiempo"></canvas>
+<div class="row"><button id="record">● Grabar 6 s</button><button id="openAudio">Abrir audio</button></div>
+<span id="status" role="status">Permite el micrófono y, si quieres, el movimiento.</span>
+<audio controls id="listen" hidden></audio></section>
+<fieldset id="controls">
+<section id="readings" hidden><h2 id="result"></h2><dl class="grid">
+<div><dt>Tono destacado</dt><dd id="tone"></dd></div><div><dt>Prominencia</dt><dd id="prom"></dd></div><div><dt>Ritmo de volumen</dt><dd id="hz"></dd></div><div><dt>Picos candidatos</dt><dd id="hits"></dd></div>
+<div><dt>Aceleración RMS</dt><dd id="acc"></dd></div><div><dt>Giro RMS</dt><dd id="gyro"></dd></div>
+<div><dt>Movimiento en picos</dt><dd id="coincide"></dd></div><div><dt>Nivel de audio</dt><dd id="level"></dd></div>
+</dl><h2>Similitud acústica experimental</h2><p role="status" id="match"></p><p id="quality"></p><div class="row"><a download id="wav">WAV</a><a download id="trace">Traza AX01</a></div></section>
+<section><h2>Condiciones de la toma</h2>
+<div class="grid">
+<label>Posición<select id="zone"><option>Sin indicar</option><option>Cabina</option><option>Motor</option><option>Delantera izq.</option><option>Delantera der.</option><option>Trasera izq.</option><option>Trasera der.</option><option>Escape</option></select></label>
+<label>Estado<select id="mode"><option>Sin indicar</option><option>Ralentí</option><option>Arranque</option><option>Motor estable</option><option>Apagado</option><option>Otro</option><option>Frenado (archivo)</option></select></label>
+<label>RPM manuales<input type="number" inputmode="numeric" id="rpm" min="300" max="12000" step="1" placeholder="Opcional"></label>
+<label>Distancia en cm<input type="number" inputmode="numeric" id="distance" min="1" max="500" step="1" placeholder="Opcional"></label></div>
+<img id="photo" alt="Referencia de posición del teléfono" hidden>
+<div class="row"><button id="camera">Foto de posición</button><button id="remove" hidden>Quitar foto</button></div>
+<p>Repite posición, distancia y régimen. Evita rostros, voces y matrículas.</p></section>
+<section id="pair" hidden><h2>Antes y después</h2><p id="delta"></p><p id="note"></p></section>
+<details id="repair"><summary>Documentar la reparación</summary>
+<label>Componente y lado<input id="part" maxlength="90" placeholder="Ej. rodamiento delantero derecho"></label>
+<label>Evidencia<select id="proof"><option>Sin confirmar</option><option>Reporte del propietario</option><option>Informe del taller</option><option>Inspección de la pieza</option></select></label>
+<label>Intervención<select id="scope"><option>Sin especificar</option><option>Una pieza</option><option>Varias piezas</option></select></label>
+<p>Es una etiqueta que introduces tú. AXIA no diagnostica la pieza.</p></details>
+<section><div class="row"><h2>Archivo del caso</h2><span id="caseid"></span></div>
+<p>Guarda antes de cerrar. El JSON incluye el sonido, los sensores, las fotos y el contexto. No se sube automáticamente.</p>
+<div class="row"><button id="save" disabled>Guardar</button><button id="restore">Recuperar</button></div>
+<p id="state" role="status"></p></section>
+<footer><button id="reset">Nuevo caso</button><small>AXIA · Captura local 01</small></footer>
+</fieldset>
+<input type="file" id="audioFile" accept="audio/*,.wav,.m4a" hidden><input id="photoFile" type="file" accept="image/*" capture="environment" hidden><input type="file" id="caseFile" accept=".json,application/json" hidden>
+</main>
+<script>/*classifier*/
+const model=MODEL_JSON;
+/*tone.js*/
+/*capture.js*/</script><script>/*app.js*/</script></body></html>
