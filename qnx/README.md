@@ -68,10 +68,27 @@ Para probar en Chromium con Playwright disponible ejecuta `make test web` y lueg
 
 ## Comparar reparaciones sin micrófono
 
-Abre `/casos.html` o elige “Probar con 3 reparaciones reales”. Escucha antes y después, pulsa “Analizar con AXIA” y abre la intervención reportada. La página reproduce los originales desde Interworld y YouTube. La escucha requiere conexión. La segunda toma de TestingAutos se abre en YouTube en el segundo 74. El análisis funciona sin acceder al reproductor.
+Abre `/casos.html` o elige “Probar con 3 reparaciones reales”. Escucha antes y después, pulsa “Analizar con AXIA” y abre la intervención reportada. La edición para jueces reproduce las seis tomas dentro de la página. La compilación básica de make web conserva las fuentes externas si no dispones de los WAV.
 
 Se comparan cuatro segundos por toma. En el [Honda Civic](https://www.interworldna.com/pico/Auto/honda_rattle_idle.php) se usan 0:16 y 0:32 de los respectivos WAV para evitar el silencio inicial de la segunda toma. Esto difiere de la [prueba inicial](clasificador.md). Los tramos de [TestingAutos](https://www.youtube.com/watch?v=SdskUMHc7wQ) comienzan aproximadamente en 0:21 y 1:14. Los del [Audi A4](https://www.youtube.com/watch?v=9n0q44GNlSs) empiezan en 0:08 y 0:28. La grabación y las RPM pueden variar entre tomas. Solo el Honda tiene informe técnico y hubo varias intervenciones.
 
-El navegador ejecuta el clasificador sobre dos ventanas completas de 1,5 s por fragmento. Los gráficos, picos, niveles y tonos se calcularon antes de publicar. La gráfica comparte escala dentro de cada par. La diferencia de prominencia usa 3 dB como umbral exploratorio. No se infiere una pieza a partir de la reparación reportada.
+El navegador ejecuta el clasificador sobre dos ventanas completas de 1,5 s por fragmento. La edición para jueces también calcula el ritmo, el tono y el nivel sobre los cuatro segundos de audio al pulsar Analizar. La compilación básica usa mediciones previas. La gráfica comparte escala dentro de cada par. La diferencia de prominencia usa 3 dB como umbral exploratorio. No se infiere una pieza a partir de la reparación reportada.
 
 Para reproducir las mediciones desde qnx se necesitan FFmpeg, Node y los seis WAV de investigación fuera de Git. Conserva las tomas completas del Honda como a1.wav y a2.wav. Para los videos usa los recortes de TestingAutos (w1.wav, w2.wav) y Audi (au1.wav, au2.wav), a 16 kHz mono. Ejecuta `make test`, `node examples.cjs /ruta/de/audios > dist/examples.json` y compara con `examples.json`. Las cifras dependen de los recortes y del decodificador. El archivo de mediciones carece de audio reproducible.
+
+## Preparar la demo 3D
+
+Desde qnx, con los WAV de investigación en mono PCM16 a 16 kHz en una carpeta local, ejecuta los siguientes comandos.
+
+```sh
+npm ci --prefix scene
+make demo SAMPLES=/ruta/de/audios
+node --test classifier.test.cjs
+node scene/check.cjs
+```
+
+El último comando usa Playwright y Chromium. Con FULL=1 comprueba los seis clips hasta el final. El directorio dist/demo contiene el sitio estático, con el motor WebAssembly, el modelo y seis extractos de cuatro segundos. El HTML contiene audio recuperable. Mantén los archivos de entrada y dist fuera de Git. La imagen del coche es esquemática y usa Three.js con licencia MIT incluida en la compilación.
+
+El naranja señala una hipótesis de inspección. La regla de motor combina el traqueteo descrito con una modulación que desaparece después. La de rodadura pide una caída de al menos 3 dB de prominencia del zumbido. Si falta evidencia, no se marca una pieza. Estas reglas se diseñaron viendo los casos y no acreditan precisión independiente. El clasificador de nueve categorías se presenta por separado. Ninguna de sus etiquetas identifica la cadena o un rodamiento.
+
+Al abrir el reporte, el verde muestra las piezas documentadas por la fuente, sin inferir el lado si no se conoce. Las indicaciones para el taller se basan en el [estudio del Honda de Pico](https://www.picoauto.com/library/case-studies/honda-civic-fk2-8th-generation-engine-rattle-at-idle-speed) y la [guía de TestingAutos sobre rodamientos](https://www.testingautos.com/car_care/when-replace-wheel-bearing.html).
