@@ -18,6 +18,16 @@ Graba con el auto estacionado y el teléfono inmóvil, o abre un audio de al men
 
 Descarga la traza y guárdala como `axia.ax01`. Puedes contrastar el resultado con `./dist/axia < axia.ax01`. Para probar sin grabación, genera una entrada sintética de 10 Hz con `python3 -c 'from test import trace; import sys; sys.stdout.buffer.write(trace(motion=True))' > prueba.ax01`. El resultado esperado es `engine_order`, 60 picos y 100 % de coincidencia.
 
+## Inspección y cotización
+
+Después del análisis, recorre los picos para ver cuándo se detectó cada uno. Marca la zona donde percibiste el ruido o elige «No sé». El azul representa lo que indicó el conductor. Los anillos naranjas muestran posibles zonas de revisión. El dibujo supone tracción delantera en el ejemplo de clics durante el giro. La zona marcada, la cotización y el dictamen del taller quedan fuera del archivo AX01.
+
+Registra el importe de la revisión. Si el taller confirmó la causa, elige «Confirmado» y anota la pieza y el trabajo. Escribe importes finales en MXN con IVA incluido. Usa 0 para conceptos ya incluidos o sin costo. Agrega el total anterior para ver cuánto cambia la cotización. La app no verifica quién llenó el formulario ni autoriza pagos.
+
+Cambiar de pieza o trabajo borra los importes de refacciones y mano de obra. Cambiar la zona, el audio o las condiciones reinicia el dictamen y los importes. Los datos solo duran mientras tengas abierta la página.
+
+Para probar el flujo con Playwright y Chromium disponibles, ejecuta `make web` y luego `node inspection.test.cjs` desde esta carpeta. Si Chromium está instalado fuera de Playwright, indica su ejecutable en `CHROMIUM`. La prueba genera el audio en memoria.
+
 ## QNX OS 8.0 en QEMU x86_64
 
 En un host con QNX SDP 8.0 activa el entorno del SDK. Define QNX_SDP con la ruta de instalación.

@@ -20,6 +20,30 @@ dt{color:#485a72;font-size:14px}dd{font-weight:600;margin:0;text-align:right;fon
 aside{background:#eef4ff;padding:18px;border-radius:12px;font-size:14px}aside p{margin:6px 0 0}a{font-size:14px;font-weight:600}
 footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}summary{cursor:pointer}
 @media(max-width:760px){.grid{grid-template-columns:1fr}header small{font-size:12px}h1{margin-top:24px}.row{gap:8px}button{font-size:14px;padding:12px 6px}}
+.insp[hidden],.insp [hidden]{display:none!important}
+.split{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:20px;align-items:start}
+.car{position:relative;width:min(100%,220px);aspect-ratio:200/380;margin:0 auto}
+.car svg{position:absolute;inset:0;width:100%;height:100%}
+.tire{fill:#1f2a3a}.body{fill:#dfe7f2;stroke:#7d8fa8;stroke-width:2}.hood,.roof{fill:#cbd7e6;stroke:#9aabc2}
+.glass{fill:#9fb4cf}.lamp{fill:#fff4bf;stroke:#7d8fa8}.tail{fill:#d9535b}.arrow{fill:#055bdd}
+.car text{font:700 9px system-ui,sans-serif;fill:#485a72;text-anchor:middle}
+.ref{display:none}.ref.on{display:inline}.car .ref text{fill:#b45309}
+.ring{fill:none;stroke:#c2410c;stroke-width:3;stroke-dasharray:5 3}.shaft{stroke:#485a72;stroke-width:3}.joint{fill:#485a72}
+.insp button{flex:none;background:#fff;color:#0b1425;border:2px solid #8aa0bd;font-weight:700}
+.car button{position:absolute;transform:translate(-50%,-50%);width:44px;height:58px;padding:0;background:#ffffffe0;font-size:13px}
+.car [data-zone=fl]{left:16.5%;top:26.3%}.car [data-zone=fr]{left:83.5%;top:26.3%}
+.car [data-zone=rl]{left:16.5%;top:76.3%}.car [data-zone=rr]{left:83.5%;top:76.3%}
+.car [data-zone=engine]{left:50%;top:20%;width:32%;height:32px}
+.insp [data-zone=unknown]{display:block;width:100%;margin-top:10px}
+.insp button[aria-pressed=true]{background:#055bdd;color:#fff;border-color:#055bdd}
+.insp :focus-visible{outline:3px solid #0b1425;outline-offset:2px}
+.insp ul{margin:8px 0 16px;padding-left:18px;font-size:14px;color:#485a72}
+.insp .legend{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.pin{background:#055bdd}.hl{border:2px dashed #c2410c}
+.insp input:disabled{background:#eef2f7;cursor:not-allowed}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:520px),(min-width:761px) and (max-width:940px){.split{grid-template-columns:1fr}}
 </style>
 <header><b>A<span>X</span>IA</b><small>Inspección acústica · Procesamiento local</small></header>
 <main>
@@ -30,6 +54,10 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <figure><div class="row"><span>AMPLITUD</span><span id="source">Sin señal</span></div>
 <canvas width="960" height="240" aria-label="Picos de volumen en seis segundos"></canvas>
 <div class="row"><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 s</span></div></figure>
+<div id="peak-nav" hidden>
+<label for="peak-picker">Recorrer picos <output id="peak-time"></output></label>
+<input id="peak-picker" type="range" min="1" value="1">
+</div>
 <div class="row"><button id="record">Grabar 6 s</button><button id="upload">Abrir audio</button></div>
 <input id="file" type="file" accept="audio/*" hidden style="display:none">
 <small id="status" role="status">Audio de 4 a 6 s. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
@@ -50,6 +78,61 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <details><summary>Cómo leer la medición</summary><p>Para sonidos suaves buscamos repeticiones del volumen a uno y dos periodos. Contamos ataques de volumen separados al menos 30 ms. La regularidad indica cuántos intervalos se acercan al promedio. La vibración indica cuántos golpes medidos coinciden con movimiento del teléfono. También puede deberse a la mano.</p></details>
 <a id="save" hidden download="axia.ax01">Descargar traza para QNX</a>
 </section></div>
+<div class="grid insp" id="insp" hidden>
+<section aria-labelledby="insp-h">
+<div class="tag">03 / INSPECCIÓN EN TALLER</div>
+<h2 id="insp-h">¿Dónde lo escucha el conductor?</h2>
+<p>Marca dónde lo escuchaste. La medición sigue igual aunque cambies de zona.</p>
+<div class="split"><div>
+<div class="car">
+<svg viewBox="0 0 200 380" role="img" aria-labelledby="car-t"><title id="car-t">Auto visto desde arriba, con el frente hacia arriba</title>
+<path class="arrow" d="M100 2l7 10H93z"/><text x="100" y="24">FRENTE</text>
+<text x="13" y="214">IZQ</text><text x="187" y="214">DER</text>
+<rect class="tire" x="20" y="74" width="26" height="52" rx="7"/><rect class="tire" x="154" y="74" width="26" height="52" rx="7"/>
+<rect class="tire" x="20" y="264" width="26" height="52" rx="7"/><rect class="tire" x="154" y="264" width="26" height="52" rx="7"/>
+<rect class="body" x="22" y="150" width="14" height="9" rx="3"/><rect class="body" x="164" y="150" width="14" height="9" rx="3"/>
+<path class="body" d="M100 30C140 30 158 42 162 72l4 60v190c0 28-16 38-66 38s-66-10-66-38V132l4-60c4-30 22-42 62-42z"/>
+<path class="hood" d="M54 80Q100 66 146 80l-1 48q-45-8-90 0z"/>
+<path class="glass" d="M52 142q48-14 96 0l-8 36q-40-8-80 0z"/>
+<rect class="roof" x="60" y="184" width="80" height="90" rx="10"/>
+<path class="glass" d="M60 282q40 6 80 0l6 30q-46 10-92 0z"/>
+<path class="lamp" d="M56 48l18-10v10l-15 9z"/><path class="lamp" d="M144 48l-18-10v10l15 9z"/>
+<rect class="tail" x="46" y="338" width="22" height="6" rx="2"/><rect class="tail" x="132" y="338" width="22" height="6" rx="2"/>
+<g id="ref-eng" class="ref"><rect class="ring" x="48" y="56" width="104" height="80" rx="12"/><text x="100" y="375">ÁREA MOTOR / ACCESORIOS</text></g>
+<g id="ref-cv" class="ref"><path class="shaft" d="M50 100H150"/><rect class="joint" x="88" y="92" width="24" height="16" rx="3"/>
+<circle class="joint" cx="64" cy="100" r="6"/><circle class="joint" cx="136" cy="100" r="6"/>
+<circle class="ring" cx="64" cy="100" r="12"/><circle class="ring" cx="136" cy="100" r="12"/>
+<text x="100" y="375">EJEMPLO: TRACCIÓN DELANTERA</text></g>
+</svg>
+<button type="button" data-zone="fl" aria-pressed="false">DI<span class="vh"> rueda delantera izquierda</span></button>
+<button type="button" data-zone="fr" aria-pressed="false">DD<span class="vh"> rueda delantera derecha</span></button>
+<button type="button" data-zone="rl" aria-pressed="false">TI<span class="vh"> rueda trasera izquierda</span></button>
+<button type="button" data-zone="rr" aria-pressed="false">TD<span class="vh"> rueda trasera derecha</span></button>
+<button type="button" data-zone="engine" aria-pressed="false">Motor</button>
+</div>
+<button type="button" data-zone="unknown" aria-pressed="false">No sé</button>
+<ul class="legend"><li><i class="pin"></i>Marca del conductor</li><li><i class="hl"></i>Zona por revisar</li></ul>
+</div><div>
+<strong id="ref"></strong>
+<ul id="checks"></ul>
+<aside><strong>Nota para el mecánico</strong><p id="brief" aria-live="polite"></p></aside>
+</div></div>
+</section>
+<section aria-labelledby="conf-h">
+<div class="tag">04 / CONFIRMACIÓN DEL TALLER</div>
+<h2 id="conf-h">Hallazgo y costos</h2>
+<p>Usa los importes del taller. Si la revisión ya está incluida, escribe 0. Cambiar la zona, la toma o las condiciones borra el dictamen y los importes.</p>
+<label>Revisión adicional con IVA (MXN)<input id="inspection-fee" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato"></label>
+<label>Dictamen del taller<select id="verdict"><option value="pending">Pendiente</option><option value="confirmed">Confirmado</option><option value="rejected">No confirmado</option></select></label>
+<label>Pieza y trabajo confirmados por el taller<input id="finding" disabled maxlength="120" autocomplete="off" placeholder="Lo que confirmó el taller"></label>
+<label>Refacciones, IVA incluido (MXN)<input id="parts" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato" disabled></label>
+<label>Mano de obra, IVA incluido (MXN)<input id="labor" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato" disabled></label>
+<label>Total anterior con todo incluido (opcional, MXN)<input id="previous" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato" disabled></label>
+<p id="quote" role="status"></p>
+<dl><div hidden><dt>Total con revisión incluida</dt><dd id="total" aria-live="polite" hidden></dd></div>
+<div hidden><dt>Diferencia contra el total anterior</dt><dd id="delta" aria-live="polite" hidden></dd></div></dl>
+</section>
+</div>
 <footer><small>La traza incluye amplitudes, movimiento y contexto. No contiene la grabación. Compártela solo con quien elijas.</small></footer>
 </main>
 <script type="module">
@@ -59,7 +142,7 @@ const trace = new Uint8Array(engine.memory.buffer, engine.buffer(), 2408);
 trace.set([65,88,48,49]);
 const audio = trace.subarray(8,1208), motion = trace.subarray(1208);
 const ctx = document.querySelector('canvas').getContext('2d');
-function draw(){
+function draw(selected){
   ctx.clearRect(0,0,960,240);
   ctx.fillStyle='#273f5c';
   for(let x=0;x<960;x+=160) ctx.fillRect(x,10,2,220);
@@ -73,7 +156,20 @@ function draw(){
     const h=Math.max(...audio.subarray(i*5,i*5+5))*.44;
     ctx.fillRect(i*4,120-h,3,2*h);
   }
+  if(selected!==undefined){
+    ctx.fillStyle='#ffc353';
+    ctx.fillRect(Math.round(selected*.8),0,3,240);
+  }
 }
+let peakBins=[];
+function showPeak(){
+  const index=Number(el('peak-picker').value);
+  const bin=peakBins[index-1];
+  el('peak-time').textContent=index+' de '+peakBins.length+' · '+(bin/200).toFixed(3)+' s';
+  el('peak-picker').setAttribute('aria-valuetext',el('peak-time').textContent);
+  draw(bin);
+}
+el('peak-picker').oninput=showPeak;
 let ready=false;
 draw();
 const notes = [
@@ -88,6 +184,8 @@ const notes = [
 ];
 function reset(){
   ready=false;
+  resetInspection();
+  el('peak-nav').hidden=true;
   URL.revokeObjectURL(el('save').href);
   el('save').hidden=true;
   audio.fill(0); motion.fill(255); draw();
@@ -102,6 +200,9 @@ function update(){
   el('save').hidden=true;
   const rpm=el('rpm');
   if(!rpm.validity.valid){
+    resetInspection();
+    el('peak-nav').hidden=true;
+    draw();
     el('title').textContent='Revisa las RPM';
     el('why').textContent='Indica un entero entre 300 y 12 000 o deja el campo vacío.';
     el('next').textContent='';
@@ -115,8 +216,16 @@ function update(){
   el('hz').textContent=mhz?(mhz/1000).toFixed(2)+' Hz':'Sin patrón';
   el('regular').textContent=regular?regular+' %':'Sin datos';
   el('motion').textContent=vibration<0?'Sin lectura':vibration+' %';
+  peakBins=new Uint16Array(engine.memory.buffer,engine.peaks(),n);
+  el('peak-nav').hidden=!n;
+  if(n){
+    el('peak-picker').max=n;
+    el('peak-picker').value=1;
+    showPeak();
+  }else draw();
   el('save').href=URL.createObjectURL(new Blob([trace]));
   el('save').hidden=false;
+  renderInspection(code);
 }
 for(const id of ['mode','rpm']) el(id).oninput=update;
 function movement({acceleration:a}){
@@ -178,4 +287,81 @@ async function read(file){
 el('record').onclick=()=>read();
 el('upload').onclick=()=>el('file').click();
 el('file').onchange=e=>{const file=e.target.files[0];if(file)read(file);e.target.value=''};
+const insp=el('insp'), zones=[...insp.querySelectorAll('[data-zone]')];
+const fee=el('inspection-fee'), verdict=el('verdict'), finding=el('finding'), priced=['parts','labor','previous'].map(id=>el(id));
+const zoneNames={fl:'rueda delantera izquierda',fr:'rueda delantera derecha',rl:'rueda trasera izquierda',rr:'rueda trasera derecha',engine:'área de motor',unknown:'sin ubicación precisa'};
+const guides={
+  5:['Motor y accesorios. Una sola lectura de RPM no identifica la pieza.',
+    ['Pide al taller comparar el ruido a las mismas RPM.','Conviene descartar ruidos de accesorios o soportes antes de cotizar.']],
+  6:['Juntas homocinéticas exteriores. El ejemplo supone tracción delantera.',
+    ['Pide al taller confirmar el tipo de tracción y de qué lado viene el ruido.','Conviene revisar ambas juntas y sus guardapolvos.','Antes de cotizar, descarta piedras en la llanta y roces con el protector.']],
+  bad:['Se necesita otra toma.',['Pide una grabación más clara antes de revisar.','Inspecciona según la marca del conductor.']],
+  none:['La medición no indica qué zona revisar.',['Revisa según la marca del conductor y una prueba controlada.','Los ruidos continuos pueden pasar inadvertidos.']]
+};
+let zone='', lastKey='', lastCode=0;
+function cents(raw){
+  let v=raw.trim();
+  if(!v) return null;
+  if(/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(v)) v=v.replace(/,/g,'');
+  const m=/^(\d{1,7})(?:\.(\d{1,2}))?$/.exec(v);
+  return m?Number(m[1])*100+Number((m[2]||'').padEnd(2,'0')):NaN;
+}
+const money=c=>(c<0?'-':'')+'$'+Math.floor(Math.abs(c)/100).toLocaleString('es-MX')+'.'+String(Math.abs(c)%100).padStart(2,'0')+' MXN';
+function show(id,text){const d=el(id);d.textContent=text;d.hidden=d.parentElement.hidden=!text}
+function quote(){
+  finding.disabled=verdict.value!=='confirmed';
+  if(finding.disabled) finding.value='';
+  const ok=verdict.value==='confirmed'&&finding.value.trim()!=='';
+  for(const i of priced){if(!ok)i.value='';i.disabled=!ok}
+  const [f,p,l,prev]=[fee,...priced].map(i=>cents(i.value));
+  let msg,total=null;
+  if([f,p,l,prev].some(Number.isNaN)) msg='Usa importes entre 0 y 9,999,999.99 MXN con dos decimales como máximo.';
+  else if(!ok) msg=(verdict.value==='confirmed'?'Escribe el componente y alcance confirmados para cotizar. ':verdict.value==='rejected'?'El taller no confirmó el hallazgo. ':'')
+    +(f==null?'Solo se cotiza la revisión.':'Solo se cotiza la revisión por '+money(f)+'.');
+  else if(f==null||p==null||l==null) msg='Completa revisión, refacciones y mano de obra. Escribe 0 si algún concepto no tiene costo.';
+  else{total=f+p+l;msg='El total incluye revisión, refacciones y mano de obra con IVA.'}
+  show('total',total==null?'':money(total));
+  show('delta',total==null||prev==null?'':(total>prev?'+':'')+money(total-prev));
+  el('quote').textContent=msg;
+}
+function invalidate(){verdict.value='pending';for(const i of [fee,finding,...priced])i.value='';quote()}
+function resetInspection(){
+  if(!ready) zone='';
+  lastKey='';
+  insp.hidden=true;
+  invalidate();
+}
+function renderInspection(code){
+  lastCode=code;
+  const mode=el('mode'), rpm=el('rpm').value, key=[code,mode.value,rpm,zone].join();
+  if(key!==lastKey){lastKey=key;invalidate()}
+  for(const b of zones) b.setAttribute('aria-pressed',String(b.dataset.zone===zone));
+  el('ref-cv').classList.toggle('on',code===6);
+  el('ref-eng').classList.toggle('on',code===5);
+  const [ref,checks]=guides[code]||(code<3?guides.bad:guides.none);
+  el('ref').textContent=ref;
+  el('checks').replaceChildren(...checks.map(text=>Object.assign(document.createElement('li'),{textContent:text})));
+  const marked=zone&&zone!=='unknown', front=zone==='fl'||zone==='fr';
+  const match=code===6?(!marked||front?'La medición no indica de qué lado viene el ruido.':'La marca no coincide con la zona sugerida. Confirma el origen.')
+    :code===5?(!marked?'':zone==='engine'?'La marca coincide con la zona sugerida. Falta confirmar la pieza.':'La marca no coincide con la zona sugerida. Confirma el origen.')
+    :marked?'Solo el conductor señaló esta zona.':'';
+  const t=id=>el(id).textContent;
+  const location=marked?'El conductor señala '+(zone==='engine'?'el ':'la ')+zoneNames[zone]+'.':
+    zone?'El conductor no ubica el ruido.':'El conductor aún no ha marcado una zona.';
+  el('brief').textContent=[
+    location, mode.value==='0'?'Situación sin especificar.':mode.selectedOptions[0].text+'.',
+    rpm?'Lectura de '+rpm+' RPM.':'', t('title')+'.',
+    code>=3?'Se detectaron '+t('count')+' picos.':'',
+    t('hz').endsWith('Hz')?'El ritmo es de '+t('hz')+'.':'',
+    t('motion').endsWith('%')?'La vibración coincide en el '+t('motion')+' de los picos medidos.':'',
+    match
+  ].filter(Boolean).join(' ');
+  insp.hidden=false;
+}
+finding.addEventListener('input',()=>{
+  el('parts').value=el('labor').value='';
+});
+for(const i of [fee,verdict,finding,...priced]) i.addEventListener('input',quote);
+for(const b of zones) b.onclick=()=>{zone=zone===b.dataset.zone?'':b.dataset.zone;renderInspection(lastCode)};
+
 </script></html>
