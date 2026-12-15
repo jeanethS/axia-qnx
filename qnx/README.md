@@ -68,10 +68,42 @@ Para probar en Chromium con Playwright disponible ejecuta `make test web` y lueg
 
 ## Comparar reparaciones sin micrófono
 
-Abre `/casos.html` o elige “Probar con 3 reparaciones reales”. Escucha antes y después, pulsa “Analizar con AXIA” y abre la intervención reportada. La página reproduce los originales desde Interworld y YouTube. La escucha requiere conexión. La segunda toma de TestingAutos se abre en YouTube en el segundo 74. El análisis funciona sin acceder al reproductor.
+Abre `/casos.html` o elige “Probar con 3 reparaciones reales”. En la demo pulsa “Analizar solo el antes”. Después puedes escuchar la segunda toma y revelar la reparación. “Subir audio” procesa un archivo local de 4 segundos o más, hasta 12 MB. La edición para jueces reproduce las seis tomas dentro de la página. La compilación básica de make web conserva las fuentes externas si no dispones de los WAV.
 
 Se comparan cuatro segundos por toma. En el [Honda Civic](https://www.interworldna.com/pico/Auto/honda_rattle_idle.php) se usan 0:16 y 0:32 de los respectivos WAV para evitar el silencio inicial de la segunda toma. Esto difiere de la [prueba inicial](clasificador.md). Los tramos de [TestingAutos](https://www.youtube.com/watch?v=SdskUMHc7wQ) comienzan aproximadamente en 0:21 y 1:14. Los del [Audi A4](https://www.youtube.com/watch?v=9n0q44GNlSs) empiezan en 0:08 y 0:28. La grabación y las RPM pueden variar entre tomas. Solo el Honda tiene informe técnico y hubo varias intervenciones.
 
-El navegador ejecuta el clasificador sobre dos ventanas completas de 1,5 s por fragmento. Los gráficos, picos, niveles y tonos se calcularon antes de publicar. La gráfica comparte escala dentro de cada par. La diferencia de prominencia usa 3 dB como umbral exploratorio. No se infiere una pieza a partir de la reparación reportada.
+El navegador ejecuta el clasificador sobre dos ventanas completas de 1,5 s por fragmento. La edición para jueces también calcula el ritmo, el tono y el nivel sobre los cuatro segundos de audio al pulsar Analizar. La compilación básica usa mediciones previas. La gráfica comparte escala dentro de cada par. La diferencia de prominencia usa 3 dB como umbral exploratorio. No se infiere una pieza a partir de la reparación reportada.
 
 Para reproducir las mediciones desde qnx se necesitan FFmpeg, Node y los seis WAV de investigación fuera de Git. Conserva las tomas completas del Honda como a1.wav y a2.wav. Para los videos usa los recortes de TestingAutos (w1.wav, w2.wav) y Audi (au1.wav, au2.wav), a 16 kHz mono. Ejecuta `make test`, `node examples.cjs /ruta/de/audios > dist/examples.json` y compara con `examples.json`. Las cifras dependen de los recortes y del decodificador. El archivo de mediciones carece de audio reproducible.
+
+## Preparar la demo 3D
+
+Desde qnx, con los WAV de investigación en mono PCM16 a 16 kHz en una carpeta local, ejecuta los siguientes comandos.
+
+```sh
+npm ci --prefix scene
+make demo SAMPLES=/ruta/de/audios
+node --test classifier.test.cjs
+node scene/check.cjs
+```
+
+El último comando usa Playwright y Chromium. Con FULL=1 comprueba los seis clips hasta el final. El directorio dist/demo contiene el sitio estático, con el motor WebAssembly, el modelo y seis extractos de cuatro segundos. El HTML contiene audio recuperable. Mantén los archivos de entrada y dist fuera de Git. La imagen del coche es esquemática y usa Three.js con licencia MIT incluida en la compilación.
+
+La demo clasifica únicamente los primeros cuatro segundos de audio. La predicción se conserva al explorar otras piezas o revelar el reporte. El verde lima marca una hipótesis o una referencia elegida manualmente. El verde oscuro marca lo que describe la fuente. Los tres casos ya eran conocidos y quedan fuera de la evaluación.
+
+## Prueba ciega
+
+De 43 archivos de ajuste se obtuvieron 42 referencias válidas de nueve clases. Se promedian los rasgos de las ventanas de cada archivo y se calcula la escala solo en ajuste. Para cada toma de prueba se compara la referencia más cercana por clase en tres ventanas de 1,5 s que empiezan en 0, 1,25 y 2,5 s. Se exige unanimidad y distancia media inferior a 1,2 y al 90 % de la segunda distancia. Los votos no son probabilidades.
+
+Se reservaron 14 archivos de [AwaisSabit](https://github.com/AwaisSabit/Car-Engine-Sounds-Dataset) y 7 de [safa39652](https://github.com/safa39652/Car-Engine-Fault-Detection). Solo la primera colección se excluyó entera del ajuste. La separación es por archivo. No se ha confirmado que sean vehículos diferentes ni que un taller haya verificado las etiquetas. Tres tomas de taqués carecen de clase. No se usaron versiones aumentadas de la segunda colección.
+
+La primera categoría coincidió en 3/21. Con los filtros hubo 17 abstenciones y 1 acierto entre 4 respuestas, un control normal. No se identificó ninguna de las 14 fallas. Dos controles se confundieron con la bomba y una toma de inyector con un motor normal. [Resultados por archivo](benchmark/results.csv). No usar para decidir reparaciones.
+
+Para reproducir la prueba con FFmpeg 9.0.2, guarda cada fuente con URL del [manifiesto](benchmark/manifest.json) como `$DIR/media/<id>` sin extensión en un directorio temporal. Usa el ZIP local de Kaggle Car Diagnostics para los archivos con campo `filename`. El evaluador verifica los hashes PCM y rechaza ventanas iniciales duplicadas.
+
+```sh
+python3 benchmark/prepare.py "$DIR" /ruta/archive.zip
+node blind-eval.cjs "$DIR"
+cmp "$DIR/bank.json" scene/bank.json
+cmp "$DIR/results.csv" benchmark/results.csv
+```

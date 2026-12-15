@@ -57,6 +57,7 @@ def audio_page():
     return ROOT / 'qnx/dist/audio.html'
 
 
+@app.get('/audio.html')
 @app.get('/audio')
 def audio():
     if not audio_page().is_file():
@@ -74,7 +75,9 @@ def stethoscope():
 
 @app.get('/casos.html')
 def repair_examples():
-    page = audio_page().with_name('casos.html')
+    page = audio_page().parent / 'demo/casos.html'
+    if not page.is_file():
+        page = audio_page().with_name('casos.html')
     if not page.is_file():
         return JSONResponse({'error': 'Casos no disponibles.'}, status_code=404)
     return FileResponse(page)
