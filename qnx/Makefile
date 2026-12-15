@@ -20,5 +20,5 @@ web: dist/audio.html
 dist/audio.wasm: audio.c audio.h | dist
 	$(ZIG) cc -target wasm32-freestanding -Oz -nostdlib -Wl,--no-entry -Wl,--export=buffer -Wl,--export=inspect -Wl,--export=peaks -Wl,--export-memory audio.c -o $@
 
-dist/audio.html: index.html dist/audio.wasm
-	python3 -c 'import base64,pathlib as p; print(p.Path("index.html").read_text().replace("WASM_BASE64",base64.b64encode(p.Path("dist/audio.wasm").read_bytes()).decode()))' > $@
+dist/audio.html: index.html classifier.js model.json build.py dist/audio.wasm
+	python3 build.py

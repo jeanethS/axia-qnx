@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const {features,rankWindow,classify,describeMatch} = require('./classifier.js');
+const model = require('./model.json');
+
+test('rechaza silencio, recorte, datos inválidos y clips incompletos',()=>{
+  for(const v of [0,1,NaN]) assert.equal(classify(model,new Float32Array(24000).fill(v)),null);
+  assert.equal(classify(model,new Float32Array(23999).fill(.2)),null);
+});
+
+test('cada centro conserva su etiqueta y requiere la situación correcta',()=>{
+  assert.equal(new Set(model.classes.map(r=>r.label)).size,9);
+  for(const row of model.classes){
+    const x=row.center.map((v,i)=>v*model.scale[i]+model.mean[i]);
+    assert.deepEqual(rankWindow(model,x),{row,accepted:true});
+    assert.ok(describeMatch(row,row.phase).includes(row.name));
+    for(const phase of ['', 'other']) assert.ok(!describeMatch(row,phase).includes(row.name));
+  }
+});
+
+test('una ventana inválida impide mostrar una coincidencia parcial',()=>{
+  const wave=Float32Array.from({length:24000},(_,i)=>.2*Math.sin(i*.3));
+  const x=features(wave);
+  assert.equal(x.length,model.mean.length);
+  const row={w:x.map(()=>0),b:4,center:x,radius2:1};
+  const fixture={mean:x.map(()=>0),scale:x.map(()=>1),classes:[row,{...row,b:0}]};
+  assert.equal(classify(fixture,wave),row);
+  const pair=new Float32Array(48000);
+  pair.set(wave);
+  assert.equal(classify(fixture,pair),null);
+  assert.equal(classify(model,wave),null);
+});

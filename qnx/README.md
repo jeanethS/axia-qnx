@@ -14,7 +14,7 @@ open dist/audio.html
 
 En Linux abre el HTML en Chromium. Con uv y sin Zig instalado, sustituye el segundo comando por `make web ZIG='uv run --isolated --with ziglang==0.14.1 python -m ziglang'`. La app FastAPI de AXIA también muestra el enlace en Mi evaluación cuando encuentra el HTML generado.
 
-Graba con el auto estacionado y el teléfono inmóvil, o abre un audio de al menos 4 segundos y hasta 10 MB. Para grabar, usa localhost o HTTPS si el navegador restringe el micrófono. La app usa hasta 6 segundos y descarta la fracción final inferior a 100 ms. El acelerómetro es opcional y solo se lee al grabar. Indica el contexto y las RPM estables que viste en el tablero o lector OBD. No hay conexión directa al bus del vehículo.
+Graba con el auto estacionado y el teléfono inmóvil, o abre un audio de al menos 1,5 segundos y hasta 10 MB. Elige arranque, ralentí o frenado para ver la [similitud acústica experimental](clasificador.md). El análisis del ritmo y la descarga de AX01 requieren al menos 4 segundos. Para grabar, usa localhost o HTTPS si el navegador restringe el micrófono. La app usa hasta 6 segundos y descarta la fracción final inferior a 100 ms. El acelerómetro es opcional y solo se lee al grabar. Indica el contexto y las RPM estables que viste en el tablero o lector OBD. No hay conexión directa al bus del vehículo.
 
 Descarga la traza y guárdala como `axia.ax01`. Puedes contrastar el resultado con `./dist/axia < axia.ax01`. Para probar sin grabación, genera una entrada sintética de 10 Hz con `python3 -c 'from test import trace; import sys; sys.stdout.buffer.write(trace(motion=True))' > prueba.ax01`. El resultado esperado es `engine_order`, 60 picos y 100 % de coincidencia.
 
