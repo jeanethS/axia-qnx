@@ -1,0 +1,16 @@
+{
+  "Sin coincidencia estable. Se necesitan al menos 1,5 s de audio claro.": "No stable match. Use at least 1.5 seconds of clear audio.",
+  "Indica si grabaste al arrancar, al ralentí o al frenar.": "Choose whether the recording is from startup, idling or braking.",
+  "Sin coincidencia para esta situación.": "No match for this driving condition.",
+  "Sonido parecido a la categoría «": "The sound resembles “",
+  "». No confirma una avería ni descarta daños.": "”. A similar sound cannot confirm or rule out damage.",
+  "arranque de referencia": "reference startup",
+  "batería descargada": "discharged battery",
+  "ralentí de referencia": "reference idle",
+  "dirección asistida": "power steering",
+  "desgaste de frenos": "brake wear",
+  "nivel bajo de aceite": "low oil level",
+  "frenado de referencia": "reference braking",
+  "banda de accesorios": "accessory belt",
+  "problema de encendido": "ignition problem"
+}

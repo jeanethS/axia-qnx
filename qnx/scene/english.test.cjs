@@ -12,9 +12,12 @@ const read = name => readFileSync(page(name), 'utf8');
 test('English pages preserve Spanish, audio excerpts and the WebAssembly module', () => {
   for (const name of ['casos', 'audio', 'iphone']) {
     assert.ok(existsSync(page('en/' + name)), 'missing English ' + name);
-    const original = read(name), en = read('en/' + name);
+    const original = read(name);
+    let en = read('en/' + name);
     assert.ok(original.includes('lang="es"') && en.includes('lang="en"'));
     assert.deepEqual(en.match(/[A-Za-z0-9+/]{1000,}/g), original.match(/[A-Za-z0-9+/]{1000,}/g));
+    // Base64 audio can contain currency codes by chance. Check the UI separately.
+    en = en.replace(/[A-Za-z0-9+/]{1000,}/g, '');
     assert.ok(!/Analizar solo el antes|Estetoscopio|Sin coincidencia|MXN|Grabación activa/.test(en));
   }
   const config = JSON.parse(readFileSync(resolve(dir, 'vercel.json')));
