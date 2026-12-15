@@ -32,11 +32,15 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <div class="row"><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 s</span></div></figure>
 <div class="row"><button id="record">Grabar 6 s</button><button id="upload">Abrir audio</button></div>
 <input id="file" type="file" accept="audio/*" hidden style="display:none">
-<small id="status" role="status">Audio de 4 a 6 s. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
+<small id="status" role="status">Desde 1,5 s para comparar sonidos y 4 s para medir el ritmo. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
 <label>Situación de la grabación
-<select id="mode"><option value="0">Sin especificar</option><option value="1">Estacionado, motor estable</option><option value="2">En movimiento, al girar</option></select></label>
+<select id="mode" autocomplete="off"><option value="0">Sin especificar</option>
+<option value="1">Estacionado, al ralentí</option>
+<option value="startup">Arranque</option><option value="braking">Frenado</option>
+<option value="steady">Estacionado, motor estable por encima del ralentí</option>
+<option value="2">En movimiento, al girar</option><option value="other">Otra situación</option></select></label>
 <label>RPM estables del tablero u OBD (opcional)
-<input id="rpm" type="number" min="300" max="12000" placeholder="Sin lectura"></label>
+<input id="rpm" autocomplete="off" type="number" min="300" max="12000" placeholder="Sin lectura"></label>
 <small>El acelerómetro es opcional y solo se usa al grabar. El audio se procesa en este dispositivo.</small>
 </section><section aria-live="polite">
 <div class="tag">02 / PISTAS PARA EL TALLER</div>
@@ -46,6 +50,8 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <div><dt>Frecuencia</dt><dd id="hz">Sin datos</dd></div>
 <div><dt>Intervalos regulares</dt><dd id="regular">Sin datos</dd></div>
 <div><dt>Vibración coincidente</dt><dd id="motion">Sin datos</dd></div></dl>
+<strong>Similitud acústica experimental</strong>
+<p id="match">Compara con nueve categorías de arranque, ralentí y frenado. No distingue rodamientos ni distribución.</p>
 <aside><strong>Qué revisar</strong><p id="next">Un patrón acústico orienta la revisión. No confirma una avería ni indica que sea seguro circular.</p></aside>
 <details><summary>Cómo leer la medición</summary><p>Para sonidos suaves buscamos repeticiones del volumen a uno y dos periodos. Contamos ataques de volumen separados al menos 30 ms. La regularidad indica cuántos intervalos se acercan al promedio. La vibración indica cuántos golpes medidos coinciden con movimiento del teléfono. También puede deberse a la mano.</p></details>
 <a id="save" hidden download="axia.ax01">Descargar traza para QNX</a>
@@ -53,6 +59,9 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <footer><small>La traza incluye amplitudes, movimiento y contexto. No contiene la grabación. Compártela solo con quien elijas.</small></footer>
 </main>
 <script type="module">
+/*classifier*/
+const model=MODEL_JSON;
+let match;
 const el = id => document.getElementById(id);
 const {instance:{exports:engine}} = await WebAssembly.instantiate(Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0)));
 const trace = new Uint8Array(engine.memory.buffer, engine.buffer(), 2408);
@@ -88,6 +97,8 @@ const notes = [
 ];
 function reset(){
   ready=false;
+  match=undefined;
+  el('match').textContent='Sin audio para comparar.';
   URL.revokeObjectURL(el('save').href);
   el('save').hidden=true;
   audio.fill(0); motion.fill(255); draw();
@@ -97,6 +108,8 @@ function reset(){
   el('why').textContent=el('next').textContent='';
 }
 function update(){
+  const mode=el('mode').value;
+  if(match!==undefined) el('match').textContent=describeMatch(match,mode==='1'?'idle':mode==='0'?'':mode);
   if(!ready) return;
   URL.revokeObjectURL(el('save').href);
   el('save').hidden=true;
@@ -108,7 +121,7 @@ function update(){
     return;
   }
   new DataView(trace.buffer,trace.byteOffset).setUint16(4,Number(rpm.value),true);
-  trace[6]=Number(el('mode').value);
+  trace[6]=({steady:1,1:1,2:2})[mode] || 0;
   const [code,n,mhz,regular,vibration]=new Int32Array(engine.memory.buffer,engine.inspect(),5);
   [el('title').textContent,el('why').textContent,el('next').textContent]=notes[code];
   el('count').textContent=code<3?'Sin datos':n;
@@ -147,7 +160,7 @@ async function capture(){
   }
 }
 async function read(file){
-  if(ready){
+  if(ready || match!==undefined){
     el('mode').value='0';
     el('rpm').value='';
   }
@@ -158,7 +171,20 @@ async function read(file){
     const blob=file || await capture();
     if(blob.size>10000000){el('status').textContent='Elige un archivo de hasta 10 MB.';return}
     const decoded=await new OfflineAudioContext(1,1,16000).decodeAudioData(await blob.arrayBuffer());
-    if(decoded.duration<4){el('status').textContent='Se necesitan al menos 4 segundos.';return}
+    if(decoded.length<24000){el('status').textContent='Se necesitan al menos 1,5 segundos.';return}
+    const mono=new Float32Array(Math.min(96000,decoded.length));
+    for(let c=0;c<decoded.numberOfChannels;c++){
+      const data=decoded.getChannelData(c);
+      for(let i=0;i<mono.length;i++) mono[i]+=data[i]/decoded.numberOfChannels;
+    }
+    match=classify(model,mono);
+    if(decoded.duration<4){
+      el('title').textContent='Clip corto';
+      el('source').textContent='Sin traza';
+      el('next').textContent='Graba 4 a 6 segundos para buscar un patrón de golpes.';
+      el('status').textContent='Solo similitud acústica. El ritmo y la traza requieren 4 segundos.';
+      update();return;
+    }
     trace[7]=Math.min(60,Math.floor(decoded.duration*10));
     for(let c=0;c<decoded.numberOfChannels;c++){
       const samples=decoded.getChannelData(c);
