@@ -31,6 +31,10 @@ def translate(page, source):
                             '<span>Camera + LiDAR</span><span>Methods</span></button></div>', 1)
     else:
         text = tokens.sub(lambda m: labels[m[0]], source)
+        styles = (LOCALE / "inspection.css").read_text(encoding="utf-8")
+        text = text.replace("</style>", styles + "</style>", 1)
+        brand = '<header><b><svg aria-hidden="true" viewBox="0 0 38 34"><path d="M1 31 15 4a5 5 0 0 1 9 0l13 27H26L19 15l-7 16zm15 0 4-8 4 8z"/></svg>AXIA</b>'
+        text = re.sub(r"<header><b>.*?</b>", brand, text, count=1)
     if 'lang="en"' not in text:
         raise ValueError(f"Expected the Spanish source for {page}")
     return text
