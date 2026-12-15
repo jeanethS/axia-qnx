@@ -52,3 +52,15 @@ test('las pistas requieren contexto y cambio acústico, sin usar la reparación'
   assert.equal(inspect('engine',[...motor].reverse()).zone,'');
   assert.equal(inspect('rolling',[road[0],road[0]]).zone,'');
 });
+
+const {matchSound,segments}=require('./blind.js');
+test('solo acepta tres ventanas concordantes, cercanas y sin empate',()=>{
+  const bank={scale:[1],refs:[{label:'belt',x:[0]},{label:'rod',x:[1]}]};
+  const run=xs=>matchSound(bank,xs.map(v=>[v])).pick;
+  assert.equal(run([0,.1,.2]),'belt');
+  assert.equal(run([0,0,.6]),null);
+  assert.equal(run([.5,.5,.5]),null);
+  assert.equal(run([4,4,4]),null);
+  assert.equal(matchSound(bank,segments(new Float32Array(64000),features)).pick,null);
+  assert.deepEqual(segments(new Float32Array(95000),x=>x.byteOffset/4),[0,20000,40000]);
+});

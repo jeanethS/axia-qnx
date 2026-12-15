@@ -26,11 +26,23 @@ def excerpt(row):
 
 clips = [[excerpt(row) for row in pair] for pair in data]
 car = subprocess.check_output(['node', 'scene/build.cjs'], text=True)
-page = Path('dist/casos.html')
-html = page.read_text().replace('/*car*/', car).replace('const clips=null;', 'const clips=' + json.dumps(clips) + ';')
+html = Path('scene/panel.html').read_text()
+for marker, file in {
+    '/*style*/': 'scene/panel.css',
+    '/*classifier*/': 'classifier.js',
+    '/*tone.js*/': 'iphone/tone.js',
+    '/*measure*/': 'measure.js',
+    '/*blind*/': 'blind.js',
+    'BANK_JSON': 'scene/bank.json',
+    '/*app*/': 'scene/panel.js',
+}.items():
+    html = html.replace(marker, Path(file).read_text())
+html = html.replace('WASM_BASE64', base64.b64encode(Path('dist/audio.wasm').read_bytes()).decode())
+html = html.replace('/*car*/', car).replace('const clips=null;', 'const clips=' + json.dumps(clips) + ';')
 out = Path('dist/demo')
 out.mkdir(exist_ok=True)
 (out / 'casos.html').write_text(html)
-(out / 'index.html').write_bytes(Path('dist/audio.html').read_bytes())
-(out / 'iphone.html').write_bytes(Path('dist/iphone.html').read_bytes())
+(out / 'index.html').write_text(html)
+for name in ('audio.html','iphone.html'):
+    (out / name).write_bytes((Path('dist') / name).read_bytes())
 (out / 'vercel.json').write_bytes(Path('vercel.json').read_bytes())

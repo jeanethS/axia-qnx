@@ -21,3 +21,8 @@ def test_audio_only_when_built(tmp_path, monkeypatch):
     cases = page.with_name('casos.html')
     cases.write_text('<title>Casos</title>')
     assert client.get('/casos.html').text == cases.read_text()
+    assert client.get('/audio.html').text == page.read_text()
+    demo = page.parent / 'demo/casos.html'
+    demo.parent.mkdir()
+    demo.write_text('<title>Solo audio</title>')
+    assert client.get('/casos.html').text == demo.read_text()

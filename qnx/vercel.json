@@ -3,11 +3,7 @@
   "rewrites": [
     {
       "source": "/audio",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/audio.html",
-      "destination": "/index.html"
+      "destination": "/audio.html"
     },
     {
       "source": "/iphone",
