@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AXIA · Reparaciones reales</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f1f5f6;color:#102930}
+main{width:min(92%,860px);margin:auto;padding-bottom:36px}
+header,article>div,.source,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:18px 0;border-bottom:1px solid #cbd9da}header b{font-size:22px;letter-spacing:2px}b span,a{color:#086b67}
+a{font-weight:620;font-size:14px;text-underline-offset:3px}
+h1,h2,p{margin:0}h1{margin-top:24px;font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.04em}
+p,small{color:#455f66;font-size:14px}p{margin-top:7px}
+button{font:inherit;cursor:pointer;font-weight:650;border:none;border-radius:12px;padding:11px 14px;min-height:46px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db8200;outline-offset:3px}
+nav{margin:21px 0 16px;padding:5px;background:#dfe9ea;border-radius:16px;gap:4px}
+nav button{flex:1;background:none;color:#405b60;padding:8px 3px;font-size:14px}
+nav button[aria-pressed=true]{background:white;color:#0b4d4a;box-shadow:0 1px 5px #16283820}
+.source{flex-wrap:wrap;margin-bottom:12px;gap:4px}h2{font-size:20px;letter-spacing:-.03em}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{background:#112c34;color:white;padding:18px;border-radius:17px;min-width:0;--ink:#ffc481}
+article+article{--ink:#63e4c4}article strong{font-size:18px;color:var(--ink)}
+article span{font-size:13px;font-variant-numeric:tabular-nums}canvas{width:100%;height:85px;display:block;margin:8px 0}
+article a{display:block;text-align:center;padding:12px 0;border-radius:12px;text-decoration:none}article button,article a{background:#23454e;color:white;font-size:15px;width:100%}article button:hover,article a:hover{background:#2b535d}
+article button[aria-pressed=true]{background:var(--ink);color:#102930}
+#player{margin:10px auto;max-width:520px;text-align:center}iframe{display:block;width:100%;aspect-ratio:16/9;min-height:205px;border:0;border-radius:12px}
+#run{background:#066e64;color:white;width:100%;margin:16px 0 0}#run:hover{background:#06534d}
+#results,details{background:white;border-radius:15px;padding:16px 20px;margin-top:14px;border:1px solid #d2dfe0}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{font-size:14px;text-align:right;border-bottom:1px solid #e0eaeb;padding:6px 0}th:first-child{text-align:left;font-weight:500}
+summary{cursor:pointer;font-weight:650}#repair{color:#102930}
+@media(max-width:580px){nav button{font-size:13px}#pair{gap:8px}article{padding:12px}article strong{font-size:16px}article button{font-size:14px;padding:8px 2px}canvas{height:62px}article>div{flex-wrap:wrap;gap:2px}#results,details{padding:13px}}
+#stage{margin-top:14px;background:#e1ebed;border:1px solid #ccdada;border-radius:16px;overflow:hidden}
+#model{display:block;width:100%;height:clamp(206px,42vw,342px);touch-action:none;cursor:grab}
+#model:active{cursor:grabbing}
+#controls{display:flex;gap:6px;justify-content:center;padding:0 6px 10px}
+#controls button{padding:6px 11px;min-height:40px;font-size:13px;background:#ffffffdb;color:#15444b}
+#hint{padding:14px 16px;background:white}#hint strong{display:block;font-size:18px}
+#kind{display:block;font-size:12px;letter-spacing:.05em;font-weight:700;text-transform:uppercase;color:#9a4105}
+#hint[data-report=true] #kind{color:#066e64}
+#stage>p{padding:10px 14px 0;margin:0;text-align:center;font-size:13px}
+#check{color:#153739}#check:not(:empty){border-left:3px solid #78aca7;padding-left:10px}
+article{position:relative;overflow:hidden}
+article:after{content:'';position:absolute;bottom:0;left:0;height:4px;width:var(--played,0%);background:var(--ink)}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><b>A<span>X</span>IA</b><a href="iphone.html">Usar mi propio audio →</a></header>
+<h1>¿Qué cambió al reparar el auto?</h1>
+<p>Elige un caso y escucha ambos fragmentos. Puedes probar AXIA sin activar el micrófono.</p>
+<nav aria-label="Casos de reparación">
+<button>Honda Civic</button><button>TestingAutos</button><button>Audi A4</button>
+</nav>
+<div class="source"><h2 id="title"></h2><a id="source" target="_blank" rel="noopener"></a></div>
+<div id="pair">
+<article><div><strong>Antes</strong><span></span></div><canvas width="720" height="170" aria-label="Amplitud antes de reparar"></canvas><button aria-label="Escuchar antes"></button></article>
+<article><div><strong>Después</strong><span></span></div><canvas width="720" height="170" aria-label="Amplitud después de reparar"></canvas><button aria-label="Escuchar después"></button></article>
+</div>
+<div id="player"></div>
+<p role="status" id="status"></p>
+<button id="run">Analizar con AXIA</button>
+<section id="stage" tabindex="-1" aria-label="Mapa de inspección">
+<div id="hint" aria-live="polite">
+<span id="kind"></span><strong id="piece"></strong>
+<p id="why"></p><p id="check"></p>
+</div>
+<p id="gesture">Arrastra para girar el coche o usa las flechas.</p>
+<canvas id="model" tabindex="0" aria-label="Coche 3D interactivo"></canvas>
+<div id="controls"><button id="home">Centrar</button><button id="shell">Quitar carrocería</button><button id="zoom" hidden>Acercar</button></div>
+</section>
+<details><summary>Ver qué repararon</summary><p id="repair"></p></details>
+<section id="results" hidden tabindex="-1" aria-live="polite">
+<h2 id="change"></h2>
+<table><thead><tr><th>Medición · 4 s</th><th>Antes</th><th>Después</th></tr></thead><tbody></tbody></table>
+<p id="finding"></p>
+<p>La prominencia mide cuánto destaca un tono entre frecuencias cercanas. Un tono más marcado puede oírse en una grabación más silenciosa.</p>
+</section>
+<p id="method">AXIA ejecuta el clasificador aquí con características extraídas de los clips reales. Los picos y tonos se midieron previamente. El audio se reproduce desde la fuente externa al pulsar Escuchar.</p>
+</main>
+<script>
+/*classifier*/
+/*inspection*/
+/*tone.js*/
+/*measure*/
+/*car*/
+const clips=null;
+const model=MODEL_JSON;
+const measurements=EXAMPLES_JSON;
+const cases=[
+  {title:'Honda Civic FK2 · Traqueteo',symptom:'engine',reported:'guide',part:'Distribución y válvulas',provider:'Informe de Pico e Interworld',source:'https://www.interworldna.com/pico/Auto/honda_rattle_idle.php',
+   audio:['https://www.interworldna.com/images/pico_automotive/AR531_Audio_of_engine_start-up_symptoms.wav','https://www.interworldna.com/images/pico/Auto/ar531_test_2_-_post-fix_ch.d.wav'],times:[16,32],
+   repair:'El taller cambió el kit de distribución, el árbol de levas y ocho válvulas de admisión. Variaron las RPM y las condiciones de arranque. No se puede aislar una pieza.'},
+  {title:'Zumbido en marcha',symptom:'rolling',reported:'rear',part:'Rodamiento trasero · lado sin precisar',provider:'TestingAutos',video:'SdskUMHc7wQ',times:[21,74],external:1,
+   repair:'TestingAutos reportó el cambio de un rodamiento trasero. No indicó de qué lado. El relato del editor es la fuente del diagnóstico.'},
+  {title:'Audi A4 B8 · Zumbido en marcha',symptom:'rolling',reported:'frontRight',part:'Rodamiento delantero derecho',provider:'Arnee Teaches Tech',video:'9n0q44GNlSs',times:[8,28],
+   repair:'El propietario reportó cambiar el rodamiento delantero derecho. Las condiciones de carretera variaron. No hay verificación independiente.'}
+];
+const el=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('nav button')],cards=[...document.querySelectorAll('article')];
+const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let current,active=-1,audio;
+/*view*/
+function stop(){
+  if(audio){if(clips) URL.revokeObjectURL(audio.src);audio.pause();audio.removeAttribute('src');audio.load();audio=null}
+  el('player').replaceChildren();
+  active=-1;
+  for(const card of cards){
+    card.style.removeProperty('--played');
+    const button=card.querySelector('button');
+    button.textContent='▶  Escuchar';
+    button.setAttribute('aria-pressed','false');
+  }
+  el('status').textContent='';
+}
+function listen(i){
+  const playing=active===i;
+  stop();
+  if(playing) return;
+  active=i;
+  const c=cases[current],start=c.times[i],button=cards[i].querySelector('button');
+  button.setAttribute('aria-pressed','true');
+  button.textContent='■  Detener';
+  if(clips)return playClip(i);
+  const link=document.createElement('a');
+  link.target='_blank';link.rel='noopener';
+  link.href=c.video?el('source').href+'&t='+start+'s':c.audio[i]+'#t='+start+','+(start+4);
+  link.textContent='Abrir original en '+time(start)+' ↗';
+  const player=el('player');
+  if(c.video){
+    const video=document.createElement('iframe');
+    video.title=c.title+(i?' después':' antes');
+    video.allow='autoplay; encrypted-media; fullscreen';
+    video.referrerPolicy='strict-origin-when-cross-origin';
+    video.src='https://www.youtube-nocookie.com/embed/'+c.video+'?playsinline=1&autoplay=1&start='+start+'&end='+(start+4);
+    player.append(video);
+    el('status').textContent='Si el reproductor no inicia, abre el original en el segundo indicado.';
+  }else{
+    const track=audio=new Audio(link.href);
+    el('status').textContent='Cargando audio…';
+    track.onplaying=()=>{if(audio===track) el('status').textContent='Reproduciendo '+(i?'después':'antes')+' · 4 s'};
+    track.ontimeupdate=()=>{if(audio===track && track.currentTime>=start+4) stop()};
+    track.onended=()=>{if(audio===track) stop()};
+    track.play().catch(()=>{
+      if(audio!==track) return;
+      stop();player.append(link);
+      el('status').textContent='No se pudo reproducir aquí. Usa el enlace al original.';
+    });
+  }
+  player.append(link);
+}
+function select(i){
+  stop();
+  current=i;
+  const c=cases[i],pair=measurements[i];
+  tabs.forEach((tab,k)=>tab.setAttribute('aria-pressed',i===k));
+  el('title').textContent=c.title;
+  el('source').href=c.source||'https://www.youtube.com/watch?v='+c.video;
+  el('source').textContent=c.provider+' ↗';
+  el('run').hidden=false;el('results').hidden=true;
+  report.open=false;clue=null;showMap();
+  el('repair').textContent=c.repair;
+  const scale=78/Math.max(...pair[0].level,...pair[1].level);
+  cards.forEach((card,k)=>{
+    const button=card.querySelector('button');
+    card.querySelector('a')?.remove();
+    button.hidden=!clips && c.external===k;
+    if(button.hidden){
+      const link=document.createElement('a');
+      link.target='_blank';link.rel='noopener';
+      link.href=el('source').href+'&t='+c.times[k]+'s';
+      link.textContent='▶  YouTube ↗';
+      link.setAttribute('aria-label','Escuchar después en YouTube desde '+time(c.times[k]));
+      link.onclick=stop;
+      card.append(link);
+    }
+    card.querySelector('span').textContent=time(c.times[k])+' a '+time(c.times[k]+4);
+    const ctx=card.querySelector('canvas').getContext('2d');
+    ctx.clearRect(0,0,720,170);
+    ctx.fillStyle=getComputedStyle(card).getPropertyValue('--ink');
+    pair[k].level.forEach((v,n)=>{
+      const height=Math.max(1,v*scale);
+      ctx.fillRect(7.2*n,85-height,4.5,height*2);
+    });
+  });
+}
+function analyzePair(){
+  let pair=measurements[current];
+  if(clips){
+    try{pair=clips[current].map(readClip)}
+    catch{el('method').textContent='No se pudo ejecutar el motor local. Se muestran las mediciones previas de estos mismos fragmentos.'}
+  }
+  const diff=pair[0].db-pair[1].db;
+  el('change').textContent=Math.abs(diff)<3?'La prominencia cambió poco':'El tono sobresalió más '+(diff>0?'antes':'después');
+  const body=document.querySelector('tbody');
+  body.replaceChildren();
+  for(const [title,value] of [['Nivel digital',m=>fmt(m.rmsDb)+' dBFS'],['Picos de volumen',m=>m.count],['Ritmo de volumen',m=>m.pulseHz?fmt(m.pulseHz)+' Hz':'Sin patrón'],['Tono dominante',m=>m.hz+' Hz'],['Prominencia',m=>fmt(m.db)+' dB']]){
+    const row=body.insertRow();
+    const key=document.createElement('th');key.scope='row';key.textContent=title;row.append(key);
+    for(const m of pair) row.insertCell().textContent=value(m);
+  }
+  const labels=pair.map(m=>m.windows?classifyWindows(model,m.windows)?.name:m.label);
+  report.open=false;
+  clue=inspection(cases[current].symptom,pair);
+  showMap();
+  const result=labels.some(Boolean)?'Antes, '+(labels[0]||'sin coincidencia')+'. Después, '+(labels[1]||'sin coincidencia')+'.':'El clasificador se abstuvo en ambas tomas.';
+  el('finding').textContent='Diferencia de prominencia de '+fmt(Math.abs(diff))+' dB. '+result+' El modelo no distingue distribución ni rodamientos. No confirma la pieza.';
+  el('run').hidden=true;el('results').hidden=false;el('stage').focus({preventScroll:true});el('stage').scrollIntoView({block:'start'});
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>select(i));
+cards.forEach((card,i)=>card.querySelector('button').onclick=()=>listen(i));
+el('run').onclick=analyzePair;
+window.addEventListener('pagehide',stop);
+select(0);
+</script></html>

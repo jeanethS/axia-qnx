@@ -57,11 +57,30 @@ def audio_page():
     return ROOT / 'qnx/dist/audio.html'
 
 
+@app.get('/audio.html')
 @app.get('/audio')
 def audio():
     if not audio_page().is_file():
         return JSONResponse({'error': 'Inspección acústica no disponible.'}, status_code=404)
     return FileResponse(audio_page())
+
+
+@app.get('/iphone.html')
+def stethoscope():
+    page = audio_page().with_name('iphone.html')
+    if not page.is_file():
+        return JSONResponse({'error': 'Estetoscopio no disponible.'}, status_code=404)
+    return FileResponse(page)
+
+
+@app.get('/casos.html')
+def repair_examples():
+    page = audio_page().parent / 'demo/casos.html'
+    if not page.is_file():
+        page = audio_page().with_name('casos.html')
+    if not page.is_file():
+        return JSONResponse({'error': 'Casos no disponibles.'}, status_code=404)
+    return FileResponse(page)
 
 
 @app.get('/api/health')

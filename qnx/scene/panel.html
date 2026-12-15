@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141514">
+<link rel="icon" href="data:,">
+<title>AXIA · Diagnóstico acústico</title>
+<style>/*style*/</style>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5q0-2 2-1l13 7.5q1.6 1 0 2L8 20.5q-2 1-2-1Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="14" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-7v10m4-14v18m4-13v8m4-11v14m4-9v4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="head" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 1 1 18 0v5m-2 2q0 3-7 3"/><rect x="3" y="12" width="5" height="7" rx="2"/><rect x="16" y="12" width="5" height="7" rx="2"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zm0 5 10 5 10-5M3 17l9 5 9-5"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+</svg>
+<main>
+<section class="hero">
+<header>
+<div class="brand"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="currentColor" stroke="none" d="M1 31 15 4a5 5 0 0 1 9 0l13 27H26L19 15l-7 16zm15 0 4-8 4 8z"/></svg>AXIA</div>
+<div class="picker"><svg><use href="#wave"/></svg><select id="pick" aria-label="Grabación activa"></select><span id="length">4 s · Mono</span><button id="upload"><svg><use href="#up"/></svg>Subir audio</button></div>
+<div class="links"><a href="iphone.html" aria-label="Estetoscopio" title="Estetoscopio"><svg><use href="#mic"/></svg></a><a href="audio.html" aria-label="Inspección y costos" title="Inspección y costos"><svg><use href="#head"/></svg></a><button id="help" aria-label="Cómo funciona">?</button></div>
+</header>
+<div class="dashboard">
+<div class="intro"><h1>ANÁLISIS <small>Solo audio</small><br>ACÚSTICO</h1>
+<div class="graph"><div class="line"><h2>Señal de audio</h2><button class="disc listen" aria-label="Escuchar toma"><svg><use href="#play"/></svg></button></div>
+<div id="timeline"><canvas id="signal" width="680" height="180" aria-label="Amplitud de la toma"></canvas><b id="needle"></b><span id="stamp">0,0 s</span></div>
+<div class="ticks"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div></div>
+</div>
+<div class="space">
+<canvas id="model" aria-label="Coche 3D. Arrastra o usa las flechas para girar" tabindex="0"></canvas>
+<button id="location" hidden></button>
+<p id="fallback" hidden>Vista 3D no disponible en este navegador.</p>
+<div id="tools"><button id="shell" aria-label="Quitar carrocería" title="Carrocería"><svg><use href="#layers"/></svg></button><button id="home" title="Centrar" aria-label="Centrar coche"><svg><use href="#focus"/></svg></button><button id="zoom" hidden>Acercar</button></div>
+</div>
+<div class="metrics">
+<div class="glass overview"><div class="line"><h2 id="source">Toma original</h2><button id="info" class="disc" aria-label="Cómo leer las mediciones">i</button></div>
+<div class="numbers"><div><strong id="freq"></strong> Hz<small>Tono</small></div><div><strong id="gain"></strong> dB<small>Prominencia</small></div><div><strong id="hits"></strong><small>Picos</small></div></div>
+<div class="switch"><div><button id="before" aria-pressed="true">Antes</button><button id="after" disabled><svg><use href="#lock"/></svg>Después</button></div><button class="listen lime"><svg><use href="#play"/></svg><span>Oír</span></button></div></div>
+<div class="glass minor"><h2>Nivel RMS</h2><div><strong id="rms"></strong> dBFS</div><div id="meter"></div></div>
+<div class="glass minor"><h2>Amplitud pico</h2><div><strong id="peak"></strong> %</div><div id="bars"></div></div>
+<button id="run" class="lime">Analizar solo el antes <svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+</section>
+<section class="lower">
+<div class="bar"><div class="filters"><button id="library" aria-pressed="true">Casos reales</button><button id="predictions" aria-pressed="false" disabled>Similitudes</button><button id="results">Prueba ciega <span>21</span></button></div><div class="pager"><button id="prev" class="disc" aria-label="Caso anterior"><svg><use href="#arrow"/></svg></button><span><b id="position">01</b> / 03</span><button id="next" class="disc" aria-label="Caso siguiente"><svg><use href="#arrow"/></svg></button></div></div>
+<div role="status" id="status" hidden></div>
+<div id="readout" role="status" tabindex="-1" hidden><div><small id="kind"></small><h2 id="piece"></h2><p id="why"></p></div><div><p id="check"></p><button id="report" hidden>Ver qué repararon ↗</button> <a target="_blank" rel="noopener" id="credit" hidden></a></div></div>
+<div id="cards"></div>
+<footer><span id="legend"></span> <button id="sources">Fuentes y método ↗</button></footer>
+</section>
+</main>
+<input type="file" id="file" accept="audio/*" hidden>
+<dialog id="modal"><form method="dialog"><button class="disc" aria-label="Cerrar">×</button></form><div id="copy"></div></dialog>
+<template id="method"><h2>Prueba a ciegas</h2>
+<p>Escucha una toma o sube un archivo de 4 segundos o más. AXIA procesa localmente los primeros 4 segundos en mono a 16 kHz. No usa el nombre, el vehículo, las RPM, la reparación ni el después para elegir la pieza.</p>
+<p>Se comparan tres ventanas de 1,5 segundos con referencias de nueve categorías. Para mostrar una pista, las tres deben coincidir y superar los filtros de distancia. Puedes explorar las similitudes en el coche incluso cuando AXIA se abstiene.</p>
+<p>El tono indica la frecuencia que más sobresale entre 40 y 400 Hz. El nivel RMS es energía media en escala digital. No determina la gravedad de una avería.</p>
+<p>El botón Después se habilita al registrar el resultado. No uses esta demo para autorizar reparaciones ni determinar si es seguro circular.</p></template>
+<template id="evaluation"><h2>21 tomas reservadas</h2>
+<p>La primera categoría coincidió con la etiqueta en 3 de 21 archivos. Con los filtros, AXIA respondió en 4 y acertó en 1, una toma etiquetada como normal.</p>
+<p><b>0 de 14 fallas identificadas con el filtro.</b> En dos controles normales sugirió bomba de agua. En una toma de inyector eligió la referencia normal. Se abstuvo en las otras 17.</p>
+<p>14 archivos de <a href="https://github.com/AwaisSabit/Car-Engine-Sounds-Dataset" target="_blank" rel="noopener">AwaisSabit</a> y 7 de <a href="https://github.com/safa39652/Car-Engine-Fault-Detection" target="_blank" rel="noopener">safa39652</a>. Las etiquetas no certifican reparaciones. Tres archivos de taqués no tienen clase equivalente. No se verificó que cada toma sea de un vehículo distinto.</p></template>
+<script>
+/*classifier*/
+/*tone.js*/
+/*measure*/
+/*blind*/
+/*car*/
+const clips=null;
+const bank=BANK_JSON;
+/*app*/
+</script></html>
