@@ -22,3 +22,5 @@ demo/escaneo.mp3
 demo/escaneo.json
 
 .vercel
+
+runs/audio/
