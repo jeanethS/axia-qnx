@@ -85,11 +85,20 @@ npm ci --prefix scene
 make demo SAMPLES=/ruta/de/audios
 node --test classifier.test.cjs
 node scene/check.cjs
+node --test scene/english.test.cjs
 ```
 
 El último comando usa Playwright y Chromium. Con FULL=1 comprueba los seis clips hasta el final. El directorio dist/demo contiene el sitio estático, con el motor WebAssembly, el modelo y seis extractos de cuatro segundos. El HTML contiene audio recuperable. Mantén los archivos de entrada y dist fuera de Git. La imagen del coche es esquemática y usa Three.js con licencia MIT incluida en la compilación.
 
 La demo clasifica únicamente los primeros cuatro segundos de audio. La predicción se conserva al explorar otras piezas o revelar el reporte. El verde lima marca una hipótesis o una referencia elegida manualmente. El verde oscuro marca lo que describe la fuente. Los tres casos ya eran conocidos y quedan fuera de la evaluación.
+
+## Demo en inglés
+
+`make demo` incluye `dist/demo/en/casos.html`, `en/iphone.html` y `en/audio.html`. En Vercel abre `/en/casos`. El selector EN/ES cambia el idioma y vuelve a cargar la página. Guarda las tomas antes de cambiarlo.
+
+Si tienes un paquete que ya incluye el mapa y los costos, haz una copia de la carpeta que contiene los tres HTML y `vercel.json`. Desde `qnx` ejecuta `python3 scene/english.py /ruta/a/la/copia` y luego `DEMO=/ruta/a/la/copia node --test scene/english.test.cjs`. El paso es local y no publica el sitio. Los campos de presupuesto empiezan vacíos en USD para inglés y en MXN para español. No se convierten importes. El paso no agrega el mapa a una versión que no lo incluya.
+
+El panel Camera + LiDAR describe las vistas de cámara y el ejemplo de profundidad de la aplicación completa. Para comprobar la medida del panel sintético, ejecuta `uv run python demo/depth/dent_depth.py public/assets/panel-prueba.glb` desde la raíz. La demo estática analiza audio. Un tono destacado no basta para confirmar resonancia ni una falla.
 
 ## Prueba ciega
 

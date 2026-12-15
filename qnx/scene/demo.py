@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import wave
+from english import build
 
 samples = Path(sys.argv[1])
 data = json.loads(Path('examples.json').read_text())
@@ -46,3 +47,4 @@ out.mkdir(exist_ok=True)
 for name in ('audio.html','iphone.html'):
     (out / name).write_bytes((Path('dist') / name).read_bytes())
 (out / 'vercel.json').write_bytes(Path('vercel.json').read_bytes())
+build(out)
