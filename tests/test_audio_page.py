@@ -17,3 +17,7 @@ def test_audio_only_when_built(tmp_path, monkeypatch):
     phone = page.with_name('iphone.html')
     phone.write_text('<title>Estetoscopio</title>')
     assert client.get('/iphone.html').text == phone.read_text()
+    assert client.get('/casos.html').status_code == 404
+    cases = page.with_name('casos.html')
+    cases.write_text('<title>Casos</title>')
+    assert client.get('/casos.html').text == cases.read_text()

@@ -41,12 +41,17 @@ function rankWindow(model,x){
 }
 
 function classify(model,pcm){
-  const results=[];
+  const windows=[];
   for(let i=0;i+24000<=Math.min(pcm.length,96000);i+=24000){
     const x=features(pcm.subarray(i,i+24000));
-    if(!x) return null;
-    results.push(rankWindow(model,x));
+    windows.push(x);
   }
+  return classifyWindows(model,windows);
+}
+
+function classifyWindows(model,windows){
+  if(windows.some(x=>!x)) return null;
+  const results=windows.map(x=>rankWindow(model,x));
   return results.length && results.every(r=>r.accepted && r.row===results[0].row)
     ? results[0].row : null;
 }
@@ -58,4 +63,4 @@ function describeMatch(row,phase){
   return 'Sonido parecido a la categoría «'+row.name+'». No confirma una avería ni descarta daños.';
 }
 
-if(typeof module!=='undefined') module.exports={features,rankWindow,classify,describeMatch};
+if(typeof module!=='undefined') module.exports={features,rankWindow,classify,classifyWindows,describeMatch};

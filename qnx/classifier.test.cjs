@@ -30,3 +30,14 @@ test('una ventana inválida impide mostrar una coincidencia parcial',()=>{
   assert.equal(classify(fixture,pair),null);
   assert.equal(classify(model,wave),null);
 });
+
+test('los seis fragmentos de reparación usan el modelo sin la etiqueta del taller',()=>{
+  const {classifyWindows}=require('./classifier.js');
+  const pairs=require('./examples.json');
+  const labels=pairs.flat().map(({windows,level})=>{
+    assert.equal(level.length,100);
+    assert.equal(windows.length,2);
+    return classifyWindows(model,windows)?.label;
+  });
+  assert.deepEqual(labels,[undefined,'normal_engine_idle',undefined,undefined,undefined,undefined]);
+});
