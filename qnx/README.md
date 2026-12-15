@@ -18,19 +18,6 @@ Graba con el auto estacionado y el teléfono inmóvil, o abre un audio de al men
 
 Descarga la traza y guárdala como `axia.ax01`. Puedes contrastar el resultado con `./dist/axia < axia.ax01`. Para probar sin grabación, genera una entrada sintética de 10 Hz con `python3 -c 'from test import trace; import sys; sys.stdout.buffer.write(trace(motion=True))' > prueba.ax01`. El resultado esperado es `engine_order`, 60 picos y 100 % de coincidencia.
 
-## Estetoscopio en iPhone
-
-`make web` también genera `dist/iphone.html`. Ábrelo desde el enlace de /audio o sirve el HTML por HTTPS y usa Safari para habilitar el micrófono. Se puede abrir un archivo de audio sin dar permiso a los sensores.
-
-1. Elige **Antes** y graba seis segundos con el auto estacionado. También puedes importar un audio de 1 a 6 segundos. El límite es de 12 MB y se recorta el excedente de tiempo.
-2. Registra posición, estado, distancia y RPM. Para la [comparación con nueve categorías](clasificador.md), indica arranque, ralentí o frenado. Para frenado usa un archivo existente. El análisis comienza a los 1,5 segundos. La traza AX01 requiere cuatro.
-3. Repite en **Después** en condiciones comparables. Anota qué cambió el taller y qué evidencia tienes. La diferencia en dB depende del micrófono, su ganancia y la posición. No demuestra una reparación.
-4. Guarda el JSON antes de cerrar. Incluye audio, fotos, movimiento y notas sin cifrar. El navegador permite recuperarlo localmente. La exportación WAV conserva el sonido y AX01 contiene solo la traza.
-
-Cuando hay permiso, se capturan aceleración y velocidad angular del teléfono con marcas de tiempo aproximadas. Las RPM son manuales. La foto sirve de referencia visual. No hay calibración física ni sincronización con el vehículo.
-
-Para probar en Chromium con Playwright disponible ejecuta `make test web` y luego `node iphone/check.cjs` desde qnx. Acepta rutas opcionales a WAV de 4 a 6 segundos. El ensayo usa permisos y sensores simulados. Se comprobó el arranque y un tono de 164 Hz en WebKit de macOS. Quedan pendientes las pruebas en iPhone físico. La captura usa ScriptProcessorNode, obsoleto en navegadores modernos.
-
 ## QNX OS 8.0 en QEMU x86_64
 
 En un host con QNX SDP 8.0 activa el entorno del SDK. Define QNX_SDP con la ruta de instalación.
@@ -65,3 +52,16 @@ AX01 contiene cuatro bytes ASCII, RPM uint16 little endian (0 sin lectura), situ
 El detector separa picos por 30 ms y busca al menos seis durante tres segundos. Si los intervalos varían demasiado, prueba la autocorrelación del volumen en dos retardos. La coincidencia de movimiento usa ±20 ms y 0.15 m/s². El desfase del dispositivo y la mano pueden sesgarla. Los umbrales son exploratorios. El resultado no certifica una pieza ni la seguridad del vehículo. La [guía de TrakMotive](https://www.trakmotive.com/2017/02/13/22017-tech-bulletin-top-5-noise-symptoms-of-a-worn-cv-shaft/) describe los clics en giro como motivo para revisar una junta exterior.
 
 Los tests de señal usan datos sintéticos. No incluyen grabaciones privadas ni requieren claves de servicios.
+
+## Estetoscopio en iPhone
+
+`make web` también genera `dist/iphone.html`. Ábrelo desde el enlace de /audio o sirve el HTML por HTTPS y usa Safari para habilitar el micrófono. Se puede abrir un archivo de audio sin dar permiso a los sensores.
+
+1. Elige **Antes** y graba seis segundos con el auto estacionado. También puedes importar un audio de 1 a 6 segundos. El límite es de 12 MB y se recorta el excedente de tiempo.
+2. Registra posición, estado, distancia y RPM. Para la [comparación con nueve categorías](clasificador.md), indica arranque, ralentí o frenado. Para frenado usa un archivo existente. El análisis comienza a los 1,5 segundos. La traza AX01 requiere cuatro.
+3. Repite en **Después** en condiciones comparables. Anota qué cambió el taller y qué evidencia tienes. La diferencia en dB depende del micrófono, su ganancia y la posición. No demuestra una reparación.
+4. Guarda el JSON antes de cerrar. Incluye audio, fotos, movimiento y notas sin cifrar. El navegador permite recuperarlo localmente. La exportación WAV conserva el sonido y AX01 contiene solo la traza.
+
+Cuando hay permiso, se capturan aceleración y velocidad angular del teléfono con marcas de tiempo aproximadas. Las RPM son manuales. La foto sirve de referencia visual. No hay calibración física ni sincronización con el vehículo.
+
+Para probar en Chromium con Playwright disponible ejecuta `make test web` y luego `node iphone/check.cjs` desde qnx. Acepta rutas opcionales a WAV de 4 a 6 segundos. El ensayo usa permisos y sensores simulados. Se comprobó el arranque y un tono de 164 Hz en WebKit de macOS. Quedan pendientes las pruebas en iPhone físico. La captura usa ScriptProcessorNode, obsoleto en navegadores modernos.
