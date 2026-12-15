@@ -1,0 +1,32 @@
+/* Shared palette for the English stethoscope and workshop. */
+:root { color-scheme:dark; --lime:#c8fa17; --line:#383d37; --muted:#c3c8c0 }
+body { background:#090a09; color:#f5f7f1; font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif }
+header { border-color:var(--line) }
+header b { display:flex; align-items:center; gap:10px; font:650 19px "Helvetica Neue",Arial,sans-serif; letter-spacing:.09em }
+header svg { width:30px; height:28px; fill:currentColor }
+header a[hreflang] { text-decoration:none; border:1px solid #626861; border-radius:50%; padding:0; width:38px; height:38px; min-height:38px; flex:none; display:grid; place-items:center; font-size:13px; color:white }
+h1,h2 { font-weight:500; letter-spacing:-.045em }
+p,small,dt,label,footer,.insp ul,details,header small { color:var(--muted) }
+h1 span,.tag,a,#seconds,#result,summary { color:var(--lime) }
+section,details { background:#171917; border-color:var(--line); color:white }
+nav,aside { background:#222622 }
+figure,#meter { background:#101210; border:1px solid var(--line); color:var(--muted) }
+button,input,select,#openAudio,.row a,header a[hreflang] { background:#232723; border-color:#50574e; color:#f4f6f1 }
+nav button[aria-pressed=false] { color:#eef0e9 }
+.car text { fill:#e6ebe1 }
+.car .arrow { fill:var(--lime) }
+.car .ref text { fill:#ffba86 }
+.insp button[aria-pressed=true],.insp .pin { background:var(--lime); color:#141803; border-color:var(--lime) }
+.insp [data-zone=unknown][aria-pressed=false] { background:#232723; color:white; border-color:#50574e }
+input::placeholder { color:#a2a9a0 }
+dl div,.insp input:disabled { border-color:var(--line) }
+.insp input:disabled { background:#212421; color:#aaafa7 }
+input[type=range] { accent-color:var(--lime) }
+main a[href="casos.html"],.row #record:not(.live),button#save,nav button[aria-pressed=true] { background:var(--lime) !important; border-color:var(--lime); color:#141803 !important }
+#record.live { color:#21160c }
+#pair { border-color:var(--lime) }
+#reset,#note { color:#ffba86 }
+#caseid { display:none }
+#save[href] { color:var(--lime); background:none }
+.insp :focus-visible,:focus-visible { outline:3px solid var(--lime); outline-offset:3px }
+@media(max-width:450px) { header small { flex:1; font-size:12px; text-align:center } }

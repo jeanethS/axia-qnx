@@ -49,6 +49,8 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <main>
 <h1>¿Qué suena en tu auto<span>?</span></h1>
 <p>Graba con el auto estacionado o usa un archivo existente. No manipules el teléfono al conducir.</p>
+<p><a style="display:inline-block;padding:12px 16px;border-radius:12px;background:#055bdd;color:white;font-weight:600;text-decoration:none" href="casos.html">Probar con 3 reparaciones reales →</a></p>
+<p><a href="iphone.html">Comparar antes y después con el estetoscopio de iPhone</a></p>
 <div class="grid"><section>
 <div class="tag">01 / SONIDO Y MOVIMIENTO</div>
 <figure><div class="row"><span>AMPLITUD</span><span id="source">Sin señal</span></div>
@@ -62,7 +64,7 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <input id="file" type="file" accept="audio/*" hidden style="display:none">
 <small id="status" role="status">Desde 1,5 s para comparar sonidos y 4 s para medir el ritmo. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
 <label>Situación de la grabación
-<select id="mode"><option value="0">Sin especificar</option><option value="1">Estacionado, motor estable</option><option value="2">En movimiento, al girar</option></select></label>
+<select id="mode" autocomplete="off"><option value="0">Sin especificar</option><option value="1">Estacionado, motor estable</option><option value="2">En movimiento, al girar</option></select></label>
 <label>RPM estables del tablero u OBD (opcional)
 <input id="rpm" autocomplete="off" type="number" min="300" max="12000" placeholder="Sin lectura"></label>
 <small>El acelerómetro es opcional y solo se usa al grabar. El audio se procesa en este dispositivo.</small>
@@ -125,7 +127,7 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <h2 id="conf-h">Hallazgo y costos</h2>
 <p>Usa los importes del taller. Si la revisión ya está incluida, escribe 0. Cambiar la zona, la toma o las condiciones borra el dictamen y los importes.</p>
 <label>Revisión adicional con IVA (MXN)<input id="inspection-fee" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato"></label>
-<label>Dictamen del taller<select id="verdict"><option value="pending">Pendiente</option><option value="confirmed">Confirmado</option><option value="rejected">No confirmado</option></select></label>
+<label>Dictamen del taller<select id="verdict" autocomplete="off"><option value="pending">Pendiente</option><option value="confirmed">Confirmado</option><option value="rejected">No confirmado</option></select></label>
 <label>Pieza y trabajo confirmados por el taller<input id="finding" disabled maxlength="120" autocomplete="off" placeholder="Lo que confirmó el taller"></label>
 <label>Refacciones, IVA incluido (MXN)<input id="parts" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato" disabled></label>
 <label>Mano de obra, IVA incluido (MXN)<input id="labor" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Sin dato" disabled></label>

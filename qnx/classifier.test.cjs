@@ -30,3 +30,37 @@ test('una ventana inválida impide mostrar una coincidencia parcial',()=>{
   assert.equal(classify(fixture,pair),null);
   assert.equal(classify(model,wave),null);
 });
+
+test('los seis fragmentos de reparación usan el modelo sin la etiqueta del taller',()=>{
+  const {classifyWindows}=require('./classifier.js');
+  const pairs=require('./examples.json');
+  const labels=pairs.flat().map(({windows,level})=>{
+    assert.equal(level.length,100);
+    assert.equal(windows.length,2);
+    return classifyWindows(model,windows)?.label;
+  });
+  assert.deepEqual(labels,[undefined,'normal_engine_idle',undefined,undefined,undefined,undefined]);
+});
+
+test('las pistas requieren contexto y cambio acústico, sin usar la reparación',()=>{
+  const inspect=require('./inspection.js');
+  const [motor,road,audi]=require('./examples.json');
+  assert.equal(inspect('engine',motor).zone,'guide');
+  assert.equal(inspect('rolling',road).zone,'wheels');
+  assert.equal(inspect('rolling',audi).zone,'');
+  assert.equal(inspect('engine',road).zone,'');
+  assert.equal(inspect('engine',[...motor].reverse()).zone,'');
+  assert.equal(inspect('rolling',[road[0],road[0]]).zone,'');
+});
+
+const {matchSound,segments}=require('./blind.js');
+test('solo acepta tres ventanas concordantes, cercanas y sin empate',()=>{
+  const bank={scale:[1],refs:[{label:'belt',x:[0]},{label:'rod',x:[1]}]};
+  const run=xs=>matchSound(bank,xs.map(v=>[v])).pick;
+  assert.equal(run([0,.1,.2]),'belt');
+  assert.equal(run([0,0,.6]),null);
+  assert.equal(run([.5,.5,.5]),null);
+  assert.equal(run([4,4,4]),null);
+  assert.equal(matchSound(bank,segments(new Float32Array(64000),features)).pick,null);
+  assert.deepEqual(segments(new Float32Array(95000),x=>x.byteOffset/4),[0,20000,40000]);
+});

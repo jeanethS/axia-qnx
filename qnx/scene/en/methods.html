@@ -1,0 +1,77 @@
+<style>
+#show-methods{padding:8px 14px;margin-left:6px;border:1px solid #ffffff73;color:white;font:500 14px/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:0}
+#show-methods span+span{display:none}
+@media(max-width:1080px){#show-methods span:first-child{display:none}#show-methods span+span{display:inline}}
+@media(max-width:710px){#show-methods{padding:7px 9px;font-size:12px;margin:0}.brand{gap:6px}.links{gap:4px}.links a,.links button{width:32px;height:32px}}
+#methods { box-sizing:border-box; width:min(1120px,calc(100% - 32px)); max-width:none; max-height:min(90dvh,980px); padding:clamp(22px,4vw,48px); color:#f5f7f1; background:#141714; border:1px solid #485044; border-radius:26px; font:15px/1.5 "Avenir Next","Helvetica Neue",Arial,sans-serif; }
+#methods *,#methods *::before,#methods *::after { box-sizing:border-box; }
+#methods::backdrop { background:#050705d9; backdrop-filter:blur(5px); }
+#methods .methods-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+#methods .methods-kicker,#methods .methods-label { color:#c8fa17; font-size:11px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; }
+#methods h2 { margin:7px 0 12px; font-size:clamp(30px,4vw,50px); line-height:1; letter-spacing:-.05em; font-weight:500; }
+#methods .methods-intro { max-width:670px; margin:0; color:#d4d9d0; font-size:15px; }
+#methods form { flex:none; margin:0; }
+#methods form button { width:42px; height:42px; padding:0; display:grid; place-items:center; background:#2b302b; color:#fff; border:1px solid #687063; border-radius:50%; font:24px/1 Arial,sans-serif; cursor:pointer; }
+#methods form button:hover { color:#151a07; background:#c8fa17; }
+#methods form button:focus-visible { outline:3px solid #c8fa17; outline-offset:3px; }
+#methods .methods-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:29px; background:#475047; border:1px solid #475047; border-radius:18px; overflow:hidden; }
+#methods article { min-width:0; padding:22px; background:#1c211c; }
+#methods article h3 { margin:0; font-size:22px; font-weight:500; letter-spacing:-.035em; }
+#methods article p { margin:11px 0 0; color:#d6dbd3; font-size:14px; line-height:1.5; }
+#methods .methods-visual { height:150px; margin:14px 0 17px; display:grid; place-items:center; border-block:1px solid #ffffff20; }
+#methods .methods-visual svg { display:block; width:100%; height:132px; fill:none; stroke:#c8fa17; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
+#methods .methods-visual .muted { stroke:#9ba69b; opacity:.7; }
+#methods .methods-result { display:flex; gap:20px; margin-top:14px; padding-top:12px; border-top:1px solid #ffffff25; }
+#methods .methods-result strong { display:block; color:#fff; font-size:22px; font-weight:500; line-height:1.1; }
+#methods .methods-result span { display:block; margin-top:4px; color:#b8c1b5; font-size:11px; }
+#methods .methods-note { margin:20px 0 0; color:#bfc8bc; font-size:13px; }
+@media (max-width:700px) {
+  #methods { padding:22px; max-height:90dvh; }
+  #methods .methods-grid { grid-template-columns:1fr; }
+  #methods article { padding:18px; }
+  #methods .methods-visual { height:120px; margin:10px 0 14px; }
+  #methods .methods-visual svg { height:105px; }
+}
+</style>
+<dialog id="methods" aria-labelledby="methods-title" aria-describedby="methods-intro">
+  <div class="methods-head">
+    <div><div class="methods-kicker">AXIA / Methods</div><h2 id="methods-title">How AXIA inspects a car</h2>
+      <p class="methods-intro" id="methods-intro">Try the sound analysis here. The full app adds guided photography and LiDAR scans.</p></div>
+    <form method="dialog"><button type="submit" aria-label="Close methods">×</button></form>
+  </div>
+  <div class="methods-grid">
+    <article>
+      <div class="methods-label">01 / Full application</div><h3>Camera</h3>
+      <div class="methods-visual" aria-hidden="true"><svg viewBox="0 0 260 140">
+        <path class="muted" d="M75 40 Q75 29 86 29 H174 Q185 29 185 40 L195 54 V100 H65 V54 Z M78 55 H182 M78 100 V109 M182 100 V109"/>
+        <path class="muted" d="M65 72 H195 M86 38 H174 M87 84 H105 M155 84 H173"/>
+        <path d="M43 44 Q52 23 75 18 M185 18 Q208 23 217 44 M217 96 Q208 117 185 122 M75 122 Q52 117 43 96"/>
+        <path d="M69 14 L76 18 L70 23 M213 38 L217 45 L222 39 M191 117 L184 122 L191 126 M48 101 L43 95 L39 101"/>
+        <circle cx="130" cy="77" r="4"/><path d="M130 63 V53 M116 77 H106 M144 77 H154 M130 91 V101"/>
+      </svg></div>
+      <p>A guided walk around the front, sides, and rear helps identify visible damage.</p>
+    </article>
+    <article>
+      <div class="methods-label">02 / Full application</div><h3>LiDAR</h3>
+      <div class="methods-visual" aria-hidden="true"><svg viewBox="0 0 260 140">
+        <path class="muted" d="M29 38 L175 20 L231 55 L85 77 Z M29 38 V93 L85 119 V77 M85 119 L231 96 V55"/>
+        <path class="muted" d="M53 35 L110 68 M78 32 L136 65 M103 29 L160 61 M128 26 L185 58 M153 23 L210 54"/>
+        <path class="muted" d="M43 47 L188 29 M57 56 L202 38 M71 65 L216 47 M40 44 V100 M57 54 V107 M72 65 V114"/>
+        <path d="M87 55 Q110 54 119 67 Q128 79 146 70 Q155 63 172 58 M101 45 Q121 45 128 56 Q136 68 154 61 Q165 54 185 51"/>
+        <path d="M199 81 V111 M194 86 L199 81 L204 86 M194 106 L199 111 L204 106"/>
+      </svg></div>
+      <p>Measure a dent against the surrounding surface. This example uses a <strong>synthetic panel</strong>.</p>
+      <div class="methods-result"><div><strong>14.7 mm</strong><span>depth</span></div><div><strong>150 cm²</strong><span>estimated area</span></div></div>
+    </article>
+    <article>
+      <div class="methods-label">03 / Available here</div><h3>Resonance</h3>
+      <div class="methods-visual" aria-hidden="true"><svg viewBox="0 0 260 140">
+        <path class="muted" d="M26 28 V110 H235 M26 82 H235 M26 55 H235 M68 28 V110 M110 28 V110 M152 28 V110 M194 28 V110"/>
+        <path d="M31 98 H49 L53 97 L57 85 L61 98 H80 L85 97 L89 40 L93 98 H119 L123 96 L127 68 L131 98 H156 L160 97 L164 79 L168 98 H230"/>
+        <path class="muted" d="M31 119 H229 M38 116 V122 M73 116 V122 M108 116 V122 M143 116 V122 M178 116 V122 M213 116 V122"/>
+      </svg></div>
+      <p>Compare tones between 40 and 400 Hz with vibration timing. A strong tone alone cannot establish resonance or diagnose a fault.</p>
+    </article>
+  </div>
+  <p class="methods-note">Synthetic panel measurements are from a depth-analysis demonstration, not a vehicle assessment.</p>
+</dialog>

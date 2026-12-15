@@ -181,3 +181,15 @@ def test_inactive_families_do_not_receive_credit():
     _, records = train(dev, adaptive=True, seed=5, rounds=3)
     assert all(not step["meta_after"] and step["strategy"]["arm"] == "explore"
                for step in records)
+
+
+def test_one_chance_repeat_does_not_block_learning():
+    clean = [(dict(signal(), support=i, balance=80), i >= 50) for i in range(0, 100, 5)]
+    dev = [(clean[0][0], True)] + clean[1:]
+    cases = [(dict(signal(), support=i, balance=80), i >= 50) for i in range(2, 100, 5)]
+    for adaptive in (False, True):
+        for seed in (0, 1, 2):
+            policy, log = train(dev, adaptive=adaptive, seed=seed, rounds=12)
+            assert any(step["accepted"] for step in log)
+            assert sum(y and not keep(policy, x) for x, y in dev) <= 1
+            assert loop.evaluate(policy, cases)["balanced_accuracy"] >= .8
