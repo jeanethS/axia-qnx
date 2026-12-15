@@ -34,11 +34,7 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 <input id="file" type="file" accept="audio/*" hidden style="display:none">
 <small id="status" role="status">Desde 1,5 s para comparar sonidos y 4 s para medir el ritmo. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
 <label>Situación de la grabación
-<select id="mode" autocomplete="off"><option value="0">Sin especificar</option>
-<option value="1">Estacionado, al ralentí</option>
-<option value="startup">Arranque</option><option value="braking">Frenado</option>
-<option value="steady">Estacionado, motor estable por encima del ralentí</option>
-<option value="2">En movimiento, al girar</option><option value="other">Otra situación</option></select></label>
+<select id="mode"><option value="0">Sin especificar</option><option value="1">Estacionado, motor estable</option><option value="2">En movimiento, al girar</option></select></label>
 <label>RPM estables del tablero u OBD (opcional)
 <input id="rpm" autocomplete="off" type="number" min="300" max="12000" placeholder="Sin lectura"></label>
 <small>El acelerómetro es opcional y solo se usa al grabar. El audio se procesa en este dispositivo.</small>
@@ -63,6 +59,11 @@ footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}sum
 const model=MODEL_JSON;
 let match;
 const el = id => document.getElementById(id);
+const situation=el('mode');
+situation.autocomplete='off';
+situation.add(new Option('Estacionado, al ralentí','idle'),1);
+situation.add(new Option('Arranque','startup'),2);
+situation.add(new Option('Frenado','braking'),3);
 const {instance:{exports:engine}} = await WebAssembly.instantiate(Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0)));
 const trace = new Uint8Array(engine.memory.buffer, engine.buffer(), 2408);
 trace.set([65,88,48,49]);
@@ -97,19 +98,19 @@ const notes = [
 ];
 function reset(){
   ready=false;
-  match=undefined;
-  el('match').textContent='Sin audio para comparar.';
   URL.revokeObjectURL(el('save').href);
   el('save').hidden=true;
   audio.fill(0); motion.fill(255); draw();
   for(const id of ['count','hz','regular','motion']) el(id).textContent='Sin datos';
   el('title').textContent='En espera de audio';
   el('source').textContent='Sin señal';
+  match=undefined;
+  el('match').textContent='Sin audio para comparar.';
   el('why').textContent=el('next').textContent='';
 }
 function update(){
-  const mode=el('mode').value;
-  if(match!==undefined) el('match').textContent=describeMatch(match,mode==='1'?'idle':mode==='0'?'':mode);
+  const mode=situation.value;
+  if(match!==undefined) el('match').textContent=describeMatch(match,mode==='0'?'':mode);
   if(!ready) return;
   URL.revokeObjectURL(el('save').href);
   el('save').hidden=true;
@@ -121,7 +122,7 @@ function update(){
     return;
   }
   new DataView(trace.buffer,trace.byteOffset).setUint16(4,Number(rpm.value),true);
-  trace[6]=({steady:1,1:1,2:2})[mode] || 0;
+  trace[6]=mode==='idle'?1:Number(mode)||0;
   const [code,n,mhz,regular,vibration]=new Int32Array(engine.memory.buffer,engine.inspect(),5);
   [el('title').textContent,el('why').textContent,el('next').textContent]=notes[code];
   el('count').textContent=code<3?'Sin datos':n;
