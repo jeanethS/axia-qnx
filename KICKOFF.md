@@ -13,9 +13,9 @@ Reglas del reto (de la plática inaugural):
 - Recomendación del jurado: arriesgarse, hablar con el equipo de Kavak y OpenAI, y tener una versión simple temprano.
 
 FASE 1: junta el contexto. Usa subagentes `gpt-luna` en paralelo para cada fuente y que cada uno regrese un resumen de máximo 15 líneas con su fuente citada.
-1. Granola (MCP `granola`): la reunión e3cf4c38-3c00-4ba1-ab59-22aed4db109d (kickoff y taller de Codex) y cualquier reunión de hoy posterior. Busca en el transcript los criterios de evaluación, lo que dijeron sobre Kavak y la idea de predicción de fallas automotrices.
-2. Buzón de agentes: `gh api "repos/G10hdz/agent-hq-mailbox/contents/<carpeta>?ref=mailbox"` sobre `inbox/` y `processed/` de hoy. Busca el reporte de Grok sobre quejas de Kavak en X y lo que haya mandado Muse. Solo lectura.
-3. WhatsApp del equipo (MCP `wa-work`): `search_messages_semantic` con `chat_jid` "120363433135261761@g.us", `after` "2026-11-07", límite 20 por consulta. Busca ideas de producto, quejas de clientes de Kavak que haya scrapeado Jean con Gemini y decisiones del equipo. Solo lectura.
+1. Granola (MCP `granola`): la reunión <ID_REUNION> (kickoff y taller de Codex) y cualquier reunión de hoy posterior. Busca en el transcript los criterios de evaluación, lo que dijeron sobre Kavak y la idea de predicción de fallas automotrices.
+2. Buzón de agentes: `gh api "repos/<organizacion>/<buzon>/contents/<carpeta>?ref=mailbox"` sobre `inbox/` y `processed/` de hoy. Busca el reporte de Grok sobre quejas de Kavak en X y lo que haya mandado Muse. Solo lectura.
+3. WhatsApp del equipo (MCP `wa-work`): `search_messages_semantic` con `chat_jid` "<ID_GRUPO>", `after` "2026-11-07", límite 20 por consulta. Busca ideas de producto, quejas de clientes de Kavak que haya scrapeado Jean con Gemini y decisiones del equipo. Solo lectura.
 4. Papers (MCP `rsi-wiki`): `get_doc projects`, `get_doc traps`, `get_doc map` y `list_papers` con deliverable 2 y 3 que tengan código. Las cifras se citan solo desde `get_paper`.
 5. Herramientas: lista los MCP que tienes conectados, los subagentes de `~/.codex/agents` (`gpt-luna`, `gpt-terra`, `gpt-astra`) y el MCP `claude` (tool `Agent`, solo para review final). Di cuáles sirven para el build.
 6. Repos: `~/projects/rsi-wiki` es interno (investigación, no se presenta). `~/projects/deus-ex-machina` es el que ve el jurado.
