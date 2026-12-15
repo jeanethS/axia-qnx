@@ -53,9 +53,21 @@ def configuration():
             'Falta configurar OPENAI_API_KEY en el servidor. En Vercel: Settings → Environment Variables → agrega la clave y vuelve a desplegar.'}
 
 
+def audio_page():
+    return ROOT / 'qnx/dist/audio.html'
+
+
+@app.get('/audio')
+def audio():
+    if not audio_page().is_file():
+        return JSONResponse({'error': 'Inspección acústica no disponible.'}, status_code=404)
+    return FileResponse(audio_page())
+
+
 @app.get('/api/health')
 def health():
-    return {'status': 'ok', 'inspector': configuration(), 'max_image_bytes': MAX_IMAGE_BYTES}
+    return {'status': 'ok', 'inspector': configuration(), 'max_image_bytes': MAX_IMAGE_BYTES,
+            'audio': audio_page().is_file()}
 
 
 @app.get('/api/runs')

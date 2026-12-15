@@ -50,6 +50,10 @@ uv run python app.py   # http://127.0.0.1:8082
 - El escaneo 3D (`POST /api/depth`) mide profundidad y área de una abolladura en un GLB de LiDAR con `demo/depth/dent_depth.py`. Asume un panel casi plano, como una puerta; el panel de ejemplo de la app es sintético.
 - El modelo local se probó en una Jetson Orin Nano con `qwen3-vl:2b-instruct`: tarda entre 9 y 23 segundos por foto, pero inventa y omite daños. Los resultados de abajo salen de `gpt-4.1-mini`.
 
+## Inspección acústica local
+
+Con Zig y Python 3, ejecuta `make -C qnx web` y abre `qnx/dist/audio.html`. La app de `app.py` también ofrece el enlace en Mi evaluación, sin pedir foto. La señal se procesa en el dispositivo y no altera el descuento. Consulta la [guía para QNX 8.0](qnx/README.md).
+
 ## Resultados
 
 ![Macro-F1 en 20 fotos de test, 3 seeds: base constante 0.36; template v1 0.51 y v2 0.32; LLM v1 0.45 y v2 0.46; calibrado v1 0.47 y v2 0.43](docs/assets/resultados-20.png)

@@ -75,6 +75,7 @@ async function request(path, options={}) {
 }
 async function health() {
   try { const data=await request('/api/health'); const config=data.inspector;
+    $('audio-link').hidden=!data.audio;
     $('server-status').textContent=config.ready?'El servicio está preparado para recibir tus fotos.':'El servicio de evaluación aún no está disponible. Puedes preparar tus fotos y volver a intentar más tarde.';
     $('server-status').className='server-status '+(config.ready?'ready':'warning');
     $('connection-title').textContent=config.ready?'Servicio de evaluación disponible':'Evaluación no disponible por ahora';

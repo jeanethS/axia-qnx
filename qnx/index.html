@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>AXIA · Inspección acústica</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#0b1425;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(1080px,92%);margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #d7dfe9}header b{font:bold 24px Arial;letter-spacing:2px}header b span,h1 span,a{color:#055bdd}
+small,p,label{font-size:14px;color:#485a72}h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-.055em;margin:36px 0 12px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.035em;margin:12px 0}p{margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:20px;margin:26px 0}
+section{background:white;border:1px solid #dde4ee;border-radius:20px;padding:clamp(16px,2.4vw,30px);min-width:0}
+.tag{font:600 12px ui-monospace,monospace;letter-spacing:1.2px;color:#055bdd}
+figure{margin:18px 0;background:#0b192e;border-radius:14px;padding:14px 18px;font:12px ui-monospace,monospace;color:#b9cfe9}
+canvas{width:100%;height:128px;display:block}button,input,select{font:inherit;color:inherit;background:#fff;border-radius:10px;padding:12px;border:1px solid #cad5e4;max-width:100%}
+button{flex:1;font-size:15px;cursor:pointer;font-weight:600}button:hover{border-color:#065ddb}
+button:first-child{background:#055bdd;color:#fff;border-color:#055bdd}button:disabled{opacity:.55;cursor:wait}
+label{display:block;margin:14px 0;font-weight:600}input,select{margin-top:5px;display:block;width:100%;font-weight:400;color:#0b1425}
+#status{display:block;margin:12px 0;min-height:22px}dl{margin:22px 0}dl div{border-bottom:1px solid #e2e8f0;padding:13px 0;display:flex;justify-content:space-between;gap:10px}
+dt{color:#485a72;font-size:14px}dd{font-weight:600;margin:0;text-align:right;font-variant-numeric:tabular-nums}
+aside{background:#eef4ff;padding:18px;border-radius:12px;font-size:14px}aside p{margin:6px 0 0}a{font-size:14px;font-weight:600}
+footer{padding:0 0 28px}details{margin-top:18px;font-size:14px;color:#485a72}summary{cursor:pointer}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header small{font-size:12px}h1{margin-top:24px}.row{gap:8px}button{font-size:14px;padding:12px 6px}}
+</style>
+<header><b>A<span>X</span>IA</b><small>Inspección acústica · Procesamiento local</small></header>
+<main>
+<h1>¿Qué suena en tu auto<span>?</span></h1>
+<p>Graba con el auto estacionado o usa un archivo existente. No manipules el teléfono al conducir.</p>
+<div class="grid"><section>
+<div class="tag">01 / SONIDO Y MOVIMIENTO</div>
+<figure><div class="row"><span>AMPLITUD</span><span id="source">Sin señal</span></div>
+<canvas width="960" height="240" aria-label="Picos de volumen en seis segundos"></canvas>
+<div class="row"><span>0 s</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 s</span></div></figure>
+<div class="row"><button id="record">Grabar 6 s</button><button id="upload">Abrir audio</button></div>
+<input id="file" type="file" accept="audio/*" hidden style="display:none">
+<small id="status" role="status">Audio de 4 a 6 s. Si dura más, usamos los primeros 6 s. Máximo 10 MB.</small>
+<label>Situación de la grabación
+<select id="mode"><option value="0">Sin especificar</option><option value="1">Estacionado, motor estable</option><option value="2">En movimiento, al girar</option></select></label>
+<label>RPM estables del tablero u OBD (opcional)
+<input id="rpm" type="number" min="300" max="12000" placeholder="Sin lectura"></label>
+<small>El acelerómetro es opcional y solo se usa al grabar. El audio se procesa en este dispositivo.</small>
+</section><section aria-live="polite">
+<div class="tag">02 / PISTAS PARA EL TALLER</div>
+<h2 id="title">En espera de audio</h2>
+<p id="why">Buscamos golpes que se repitan y comparamos su ritmo con las RPM que indiques.</p>
+<dl><div><dt>Picos aislados</dt><dd id="count">Sin datos</dd></div>
+<div><dt>Frecuencia</dt><dd id="hz">Sin datos</dd></div>
+<div><dt>Intervalos regulares</dt><dd id="regular">Sin datos</dd></div>
+<div><dt>Vibración coincidente</dt><dd id="motion">Sin datos</dd></div></dl>
+<aside><strong>Qué revisar</strong><p id="next">Un patrón acústico orienta la revisión. No confirma una avería ni indica que sea seguro circular.</p></aside>
+<details><summary>Cómo leer la medición</summary><p>Para sonidos suaves buscamos repeticiones del volumen a uno y dos periodos. Contamos ataques de volumen separados al menos 30 ms. La regularidad indica cuántos intervalos se acercan al promedio. La vibración indica cuántos golpes medidos coinciden con movimiento del teléfono. También puede deberse a la mano.</p></details>
+<a id="save" hidden download="axia.ax01">Descargar traza para QNX</a>
+</section></div>
+<footer><small>La traza incluye amplitudes, movimiento y contexto. No contiene la grabación. Compártela solo con quien elijas.</small></footer>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const {instance:{exports:engine}} = await WebAssembly.instantiate(Uint8Array.from(atob("WASM_BASE64"), c => c.charCodeAt(0)));
+const trace = new Uint8Array(engine.memory.buffer, engine.buffer(), 2408);
+trace.set([65,88,48,49]);
+const audio = trace.subarray(8,1208), motion = trace.subarray(1208);
+const ctx = document.querySelector('canvas').getContext('2d');
+function draw(){
+  ctx.clearRect(0,0,960,240);
+  ctx.fillStyle='#273f5c';
+  for(let x=0;x<960;x+=160) ctx.fillRect(x,10,2,220);
+  ctx.fillRect(0,119,960,2);
+  if(ready && trace[7]<60){
+    ctx.fillStyle='#344257';
+    ctx.fillRect(16*trace[7],10,960-16*trace[7],220);
+  }
+  ctx.fillStyle='#50d7ff';
+  for(let i=0;i<240;i++){
+    const h=Math.max(...audio.subarray(i*5,i*5+5))*.44;
+    ctx.fillRect(i*4,120-h,3,2*h);
+  }
+}
+let ready=false;
+draw();
+const notes = [
+  [],
+  ['Señal muy baja','El volumen no permite distinguir golpes.','Comprueba el micrófono y usa una toma más clara.'],
+  ['Audio saturado','Se perdió información en los picos.','Repite desde mayor distancia o baja la ganancia.'],
+  ['Sin patrón concluyente','No hay suficientes golpes regulares. Puede haber ruidos continuos que esta prueba no detecta.','Describe cuándo aparece el ruido y pide una revisión si persiste.'],
+  ['Golpes periódicos','Hay un ritmo repetido. No podemos atribuirlo a una pieza.','Compara otra toma y anota si cambia con las RPM o con el movimiento del auto.'],
+  ['Ritmo compatible con el motor','Los golpes coinciden con una vuelta del motor dentro de un margen del 10 %. Puede ser casual.','Pide al taller comparar las vibraciones del motor y sus accesorios. Un solo régimen no permite identificar la causa.'],
+  ['Clics durante el giro','Detectamos pulsos repetidos en una grabación que marcaste como giro.','Pide revisar las juntas homocinéticas exteriores y sus guardapolvos. Hay otras causas posibles.'],
+  ['Variación periódica del volumen','El volumen sube y baja a un ritmo estable. No distinguimos golpes individuales regulares.','Compara con una toma anterior al mismo régimen. El motor en buen estado también produce ritmos periódicos.']
+];
+function reset(){
+  ready=false;
+  URL.revokeObjectURL(el('save').href);
+  el('save').hidden=true;
+  audio.fill(0); motion.fill(255); draw();
+  for(const id of ['count','hz','regular','motion']) el(id).textContent='Sin datos';
+  el('title').textContent='En espera de audio';
+  el('source').textContent='Sin señal';
+  el('why').textContent=el('next').textContent='';
+}
+function update(){
+  if(!ready) return;
+  URL.revokeObjectURL(el('save').href);
+  el('save').hidden=true;
+  const rpm=el('rpm');
+  if(!rpm.validity.valid){
+    el('title').textContent='Revisa las RPM';
+    el('why').textContent='Indica un entero entre 300 y 12 000 o deja el campo vacío.';
+    el('next').textContent='';
+    return;
+  }
+  new DataView(trace.buffer,trace.byteOffset).setUint16(4,Number(rpm.value),true);
+  trace[6]=Number(el('mode').value);
+  const [code,n,mhz,regular,vibration]=new Int32Array(engine.memory.buffer,engine.inspect(),5);
+  [el('title').textContent,el('why').textContent,el('next').textContent]=notes[code];
+  el('count').textContent=code<3?'Sin datos':n;
+  el('hz').textContent=mhz?(mhz/1000).toFixed(2)+' Hz':'Sin patrón';
+  el('regular').textContent=regular?regular+' %':'Sin datos';
+  el('motion').textContent=vibration<0?'Sin lectura':vibration+' %';
+  el('save').href=URL.createObjectURL(new Blob([trace]));
+  el('save').hidden=false;
+}
+for(const id of ['mode','rpm']) el(id).oninput=update;
+function movement({acceleration:a}){
+  const i=Math.floor((performance.now()-start)/5);
+  if(i>=0 && i<1200 && a && [a.x,a.y,a.z].every(Number.isFinite))
+    motion[i]=Math.min(254,Math.round(100*Math.hypot(a.x,a.y,a.z)));
+}
+let start;
+async function capture(){
+  const permission=window.DeviceMotionEvent?.requestPermission?.().catch(()=>null);
+  await permission;
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  try{
+    const recorder=new MediaRecorder(stream), chunks=[];
+    return await new Promise((resolve,reject)=>{
+      recorder.ondataavailable=e=>chunks.push(e.data);
+      recorder.onerror=()=>reject(new Error());
+      recorder.onstop=()=>resolve(new Blob(chunks));
+      start=performance.now();
+      window.addEventListener('devicemotion',movement);
+      recorder.start();
+      el('status').textContent='Grabando… Mantén el teléfono inmóvil.';
+      setTimeout(()=>{if(recorder.state==='recording')recorder.stop()},6300);
+    });
+  }finally{
+    window.removeEventListener('devicemotion',movement);
+    stream.getTracks().forEach(t=>t.stop());
+  }
+}
+async function read(file){
+  if(ready){
+    el('mode').value='0';
+    el('rpm').value='';
+  }
+  reset();
+  el('record').disabled=el('upload').disabled=true;
+  el('status').textContent=file?'Leyendo audio…':'Esperando permiso del micrófono…';
+  try{
+    const blob=file || await capture();
+    if(blob.size>10000000){el('status').textContent='Elige un archivo de hasta 10 MB.';return}
+    const decoded=await new OfflineAudioContext(1,1,16000).decodeAudioData(await blob.arrayBuffer());
+    if(decoded.duration<4){el('status').textContent='Se necesitan al menos 4 segundos.';return}
+    trace[7]=Math.min(60,Math.floor(decoded.duration*10));
+    for(let c=0;c<decoded.numberOfChannels;c++){
+      const samples=decoded.getChannelData(c);
+      for(let i=0;i<trace[7]*1600;i++){
+        const k=Math.floor(i/80);
+        audio[k]=Math.max(audio[k],Math.min(255,Math.round(255*Math.abs(samples[i]))));
+      }
+    }
+    el('source').textContent=file?'Archivo · '+trace[7]/10+' s':'Micrófono';
+    el('status').textContent='Análisis local listo. Puedes ajustar el contexto.';
+    ready=true;draw();update();
+  }catch{
+    reset();
+    el('status').textContent=file?'No se pudo leer. Prueba con un WAV.':'Revisa el permiso del micrófono o abre un archivo de audio.';
+  }finally{el('record').disabled=el('upload').disabled=false}
+}
+el('record').onclick=()=>read();
+el('upload').onclick=()=>el('file').click();
+el('file').onchange=e=>{const file=e.target.files[0];if(file)read(file);e.target.value=''};
+</script></html>

@@ -1,0 +1,15 @@
+from fastapi.testclient import TestClient
+
+import app
+
+
+def test_audio_only_when_built(tmp_path, monkeypatch):
+    monkeypatch.setattr(app, 'ROOT', tmp_path)
+    client = TestClient(app.app)
+    assert client.get('/api/health').json().get('audio') is False
+    assert client.get('/audio').status_code == 404
+    page = tmp_path / 'qnx/dist/audio.html'
+    page.parent.mkdir(parents=True)
+    page.write_text('<title>AXIA</title>')
+    assert client.get('/api/health').json()['audio'] is True
+    assert client.get('/audio').text == page.read_text()
