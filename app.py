@@ -64,6 +64,14 @@ def audio():
     return FileResponse(audio_page())
 
 
+@app.get('/iphone.html')
+def stethoscope():
+    page = audio_page().with_name('iphone.html')
+    if not page.is_file():
+        return JSONResponse({'error': 'Estetoscopio no disponible.'}, status_code=404)
+    return FileResponse(page)
+
+
 @app.get('/api/health')
 def health():
     return {'status': 'ok', 'inspector': configuration(), 'max_image_bytes': MAX_IMAGE_BYTES,
