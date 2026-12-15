@@ -65,3 +65,13 @@ Los tests de señal usan datos sintéticos. No incluyen grabaciones privadas ni 
 Cuando hay permiso, se capturan aceleración y velocidad angular del teléfono con marcas de tiempo aproximadas. Las RPM son manuales. La foto sirve de referencia visual. No hay calibración física ni sincronización con el vehículo.
 
 Para probar en Chromium con Playwright disponible ejecuta `make test web` y luego `node iphone/check.cjs` desde qnx. Acepta rutas opcionales a WAV de 4 a 6 segundos. El ensayo usa permisos y sensores simulados. Se comprobó el arranque y un tono de 164 Hz en WebKit de macOS. Quedan pendientes las pruebas en iPhone físico. La captura usa ScriptProcessorNode, obsoleto en navegadores modernos.
+
+## Comparar reparaciones sin micrófono
+
+Abre `/casos.html` o elige “Probar con 3 reparaciones reales”. Escucha antes y después, pulsa “Analizar con AXIA” y abre la intervención reportada. La página reproduce los originales desde Interworld y YouTube. La escucha requiere conexión. La segunda toma de TestingAutos se abre en YouTube en el segundo 74. El análisis funciona sin acceder al reproductor.
+
+Se comparan cuatro segundos por toma. En el [Honda Civic](https://www.interworldna.com/pico/Auto/honda_rattle_idle.php) se usan 0:16 y 0:32 de los respectivos WAV para evitar el silencio inicial de la segunda toma. Esto difiere de la [prueba inicial](clasificador.md). Los tramos de [TestingAutos](https://www.youtube.com/watch?v=SdskUMHc7wQ) comienzan aproximadamente en 0:21 y 1:14. Los del [Audi A4](https://www.youtube.com/watch?v=9n0q44GNlSs) empiezan en 0:08 y 0:28. La grabación y las RPM pueden variar entre tomas. Solo el Honda tiene informe técnico y hubo varias intervenciones.
+
+El navegador ejecuta el clasificador sobre dos ventanas completas de 1,5 s por fragmento. Los gráficos, picos, niveles y tonos se calcularon antes de publicar. La gráfica comparte escala dentro de cada par. La diferencia de prominencia usa 3 dB como umbral exploratorio. No se infiere una pieza a partir de la reparación reportada.
+
+Para reproducir las mediciones desde qnx se necesitan FFmpeg, Node y los seis WAV de investigación fuera de Git. Conserva las tomas completas del Honda como a1.wav y a2.wav. Para los videos usa los recortes de TestingAutos (w1.wav, w2.wav) y Audi (au1.wav, au2.wav), a 16 kHz mono. Ejecuta `make test`, `node examples.cjs /ruta/de/audios > dist/examples.json` y compara con `examples.json`. Las cifras dependen de los recortes y del decodificador. El archivo de mediciones carece de audio reproducible.

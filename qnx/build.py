@@ -3,7 +3,9 @@ import sys
 from pathlib import Path
 
 name = sys.argv[1]
-if name == 'iphone':
+if name == 'casos':
+    page = Path('casos.html').read_text().replace('EXAMPLES_JSON', Path('examples.json').read_text())
+elif name == 'iphone':
     page = Path('iphone/index.html').read_text()
     for script in ('tone.js', 'capture.js', 'app.js'):
         page = page.replace('/*' + script + '*/', (Path('iphone') / script).read_text())

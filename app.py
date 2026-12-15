@@ -72,6 +72,14 @@ def stethoscope():
     return FileResponse(page)
 
 
+@app.get('/casos.html')
+def repair_examples():
+    page = audio_page().with_name('casos.html')
+    if not page.is_file():
+        return JSONResponse({'error': 'Casos no disponibles.'}, status_code=404)
+    return FileResponse(page)
+
+
 @app.get('/api/health')
 def health():
     return {'status': 'ok', 'inspector': configuration(), 'max_image_bytes': MAX_IMAGE_BYTES,

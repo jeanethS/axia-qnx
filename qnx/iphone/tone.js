@@ -35,3 +35,5 @@ function tone(clip,pcm){
  tonalCache.set(clip,result);
  return result;
 }
+
+if(typeof module!=='undefined') module.exports={tone};
