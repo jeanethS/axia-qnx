@@ -62,3 +62,7 @@ AX01 contiene cuatro bytes ASCII, RPM uint16 little endian (0 sin lectura), situ
 El detector separa picos por 30 ms y busca al menos seis durante tres segundos. Si los intervalos varían demasiado, prueba la autocorrelación del volumen en dos retardos. La coincidencia de movimiento usa ±20 ms y 0.15 m/s². El desfase del dispositivo y la mano pueden sesgarla. Los umbrales son exploratorios. El resultado no certifica una pieza ni la seguridad del vehículo. La [guía de TrakMotive](https://www.trakmotive.com/2017/02/13/22017-tech-bulletin-top-5-noise-symptoms-of-a-worn-cv-shaft/) describe los clics en giro como motivo para revisar una junta exterior.
 
 Los tests de señal usan datos sintéticos. No incluyen grabaciones privadas ni requieren claves de servicios.
+
+## Automejora acústica
+
+[Compara la práctica uniforme y adaptativa con grabaciones locales](RSI.md).
